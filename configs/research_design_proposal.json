@@ -1,0 +1,206 @@
+{
+  "approvals_requested": [
+    "adopt B_prime as primary design",
+    "authorize or decline downloading HC-225 (Panel 24) for design C",
+    "authorize or decline downloading HC-234 (Panel 25)",
+    "authorize or decline downloading HC-036 (not required for panels >= 24)",
+    "approve sex, age and census region in the primary feature policy",
+    "approve constant-2024-dollar PCE-Health as the primary monetary unit"
+  ],
+  "confirmatory_family": [
+    "H1",
+    "H2",
+    "H3",
+    "H4"
+  ],
+  "deferred_to_phase_2b": [
+    "structural reconciliation of documented vs observed counts (development panels only)",
+    "price-index retrieval",
+    "codebook checks of reserved-code usage",
+    "decision on single-PSU stratum rule"
+  ],
+  "descriptive": [
+    "H5"
+  ],
+  "designs": {
+    "A": {
+      "calendar_overlap": "2022 (P26/P27), 2023 (P27/P28)",
+      "description": "adjacent panels",
+      "development": [
+        "HC-244"
+      ],
+      "holdout": [
+        "HC-257"
+      ],
+      "label": "later-cohort holdout, retrospective",
+      "requires_new_files": [],
+      "validation": [
+        "HC-252"
+      ]
+    },
+    "B_prime": {
+      "calendar_overlap": "2023 shared by development outcome year and holdout predictor year",
+      "description": "pooled development of Panels 26 and 27 with household-clustered CV and a P26->P27 temporal check; Panel 28 holdout",
+      "development": [
+        "HC-244",
+        "HC-252"
+      ],
+      "holdout": [
+        "HC-257"
+      ],
+      "label": "later-cohort holdout, retrospective",
+      "recommended": true,
+      "requires_new_files": [],
+      "validation": "household-clustered cross-validation within development plus P26->P27 temporal check"
+    },
+    "C": {
+      "calendar_overlap": "none",
+      "description": "strict non-overlapping calendar periods",
+      "development": [
+        "HC-225"
+      ],
+      "holdout": [
+        "HC-257"
+      ],
+      "label": "calendar-separated, still retrospective",
+      "requires_new_files": [
+        "HC-225"
+      ],
+      "validation": [
+        "HC-244"
+      ]
+    }
+  },
+  "documentation_retrieved_at_utc": "2026-12-02T18:46:55Z",
+  "documented_inconsistencies": [
+    "HC-244 and HC-252 Table 2 column header reads N=6,078; counts/percentages are consistent with each file's own N (6,741 and 8,292).",
+    "AHRQ price-index guidance Sec. 3 Guideline 1 attributes PCE-Health to BLS; Sec. 2 and Table 1 attribute it to BEA."
+  ],
+  "estimands": {
+    "A": "unweighted within-cohort predictive performance",
+    "B": "survey-weighted predictive performance",
+    "C": "population mean/aggregate expenditure",
+    "D": "hypothetical portfolio risk (simulation estimand)"
+  },
+  "feature_policies": {
+    "demographic_sensitivity": "adds socioeconomic and SAQ variables",
+    "fairness_audit": "race, ethnicity, nativity, language: stratification only",
+    "primary": "configs/variable_registry.json policy_membership contains 'primary'"
+  },
+  "files": {
+    "HC-244": {
+      "documented_both_years": 6579,
+      "documented_persons": 6741,
+      "panel": 26,
+      "released": "2024-09-27",
+      "years": [
+        2021,
+        2022
+      ]
+    },
+    "HC-252": {
+      "documented_both_years": 8109,
+      "documented_persons": 8292,
+      "panel": 27,
+      "released": "2025-09-26",
+      "years": [
+        2022,
+        2023
+      ]
+    },
+    "HC-257": {
+      "documented_both_years": 8709,
+      "documented_persons": 8872,
+      "panel": 28,
+      "released": "2026-09-18",
+      "years": [
+        2023,
+        2024
+      ]
+    }
+  },
+  "financial_risk": {
+    "assume_independence": false,
+    "components": [
+      "individual variability",
+      "conditional-mean estimation uncertainty",
+      "aggregate predictive uncertainty",
+      "survey sampling uncertainty",
+      "model misspecification",
+      "systematic risk"
+    ],
+    "never_sum_individual_quantiles": true,
+    "status": "design_only"
+  },
+  "freeze_requires": "explicit human approval; no partition, threshold, metric or feature set in this file is in force",
+  "frozen": false,
+  "high_cost_definitions": [
+    "fixed constant-dollar threshold from development",
+    "development-defined quantile",
+    "capacity-based top-k by predicted risk",
+    "probability estimation against fixed threshold"
+  ],
+  "inflation": {
+    "future_inflation_as_predictor": false,
+    "index_values_retrieved": false,
+    "primary": "constant 2024 dollars using PCE-Health (BEA), applied by each variable's own calendar year",
+    "sensitivities": [
+      "nominal",
+      "CMS PHC",
+      "GDP price index"
+    ]
+  },
+  "mae_note": "MAE targets the conditional median and is descriptive only for mean prediction",
+  "multiplicity": "Holm at family-wise 0.05 over the four confirmatory contrasts",
+  "no_thresholds_from_holdout_outcomes": true,
+  "out_of_time_claims": {
+    "later_cohort_holdout": true,
+    "out_of_calendar_period": false,
+    "strictly_prospective": false
+  },
+  "outcomes": {
+    "never_outcomes": [
+      "TOTTCHY2"
+    ],
+    "primary": "TOTEXPY2",
+    "secondary": "TOTPRVY2 conditional on a population and coverage definition to be fixed"
+  },
+  "phase": "2A",
+  "population": {
+    "caveat": "conditions on Year-2 presence; eligibility is known only retrospectively",
+    "primary": "YEARIND == 1 and LONGWT > 0",
+    "sensitivities": [
+      "ALL5RDS == 1",
+      "exclude DIED == 1",
+      "include YEARIND in {1,2}"
+    ]
+  },
+  "prediction_date": "after the Round 3 interview (second calendar year); Year-1 annual aggregates complete only then",
+  "primary_metrics": {
+    "H1": "RMSE difference",
+    "H2": "RMSE difference",
+    "H3": "RMSE difference",
+    "H4": "captured share of realized spending in top-k flagged by each ranking",
+    "H5": "relative aggregate error (descriptive)"
+  },
+  "recommended_design": "B_prime",
+  "schema_version": 1,
+  "status": "proposed_not_frozen",
+  "survey_design": {
+    "caveat": "PSUs/strata shared across panels; panels not independent for variance",
+    "household_cluster": "DUID",
+    "pooling_rule": "panels >= 24 pool with VARSTR/VARPSU; HC-036 only if pooling with earlier panels",
+    "psu": "VARPSU",
+    "strata": "VARSTR",
+    "weight": "LONGWT"
+  },
+  "unresolved": [
+    "Which YEARIND/ALL5RDS groups have LONGWT > 0",
+    "Round 3 interview-date window",
+    "Whether priority-condition flags can change within Year 1 after Round 1",
+    "Whether households can recur across panels (not testable with public IDs)",
+    "Treatment of weights when pooling two panels",
+    "Expenditure top-coding/perturbation status",
+    "Price-index series retrieval"
+  ]
+}

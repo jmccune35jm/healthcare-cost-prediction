@@ -2,19 +2,22 @@
 
 Status: **PROVISIONAL.** Phases, ordering and scope may change by recorded
 decision. Each phase ends with a human review; no phase begins without approval.
-Hypothesis wording is in `research_protocol.md`; none has been tested.
+Hypothesis wording is in `research_protocol.md`; none has been tested. Nothing is
+FROZEN. Phase 1 was approved at checkpoint `acccb36`; **Phase 2A is complete and
+awaiting human review.**
 
 | Phase | Theme | Gate to leave the phase |
 |---|---|---|
 | 1 | Repository initialization and mathematical foundations | Phase 1 acceptance criteria met; human review |
-| 2 | Data eligibility audit and protocol freeze (no modeling) | Frozen specification v1 approved |
+| 2A | Documentation verification, acquisition, proposed research design | Human review of the proposals (this commit) |
+| 2B | Structural checks on development files and protocol freeze (no modeling) | Frozen specification v1 approved |
 | 3 | Data pipeline and leakage-tested feature construction | Development-panel pipeline reviewed |
 | 4 | Traditional benchmarks (history baseline, linear, Tweedie/two-part) | Benchmark selected on development/validation only |
 | 5 | Machine-learning models | Candidate set and tuning results reviewed |
 | 6 | Evaluation: high-cost ranking, aggregate forecasting, financial risk, calibration and fairness | Validation-based conclusions reviewed |
 | 7 | Single final holdout scoring and write-up | Holdout scored once; report reviewed |
 
-## Phase 1 - Foundations (this phase)
+## Phase 1 - Foundations (approved)
 
 * Independent repository, project-local `.venv`, hash-pinned dependency lock.
 * Pure mathematical utilities with synthetic-input tests: prediction metrics,
@@ -25,22 +28,46 @@ Hypothesis wording is in `research_protocol.md`; none has been tested.
 * **Out of scope:** any data download or inspection, empirical estimators,
   simulation, underwriting or pricing.
 
-## Phase 2 - Data eligibility audit and protocol freeze
+## Phase 2A - Provenance and research design (done; awaiting review)
 
-* Verify the catalog entries, files, terms of use and citation; record provenance.
-* Read documentation and codebooks; verify survey design variables, household
-  structure, expenditure definitions and sentinel codes.
-* Verify the panel partition, cohort independence and calendar-year overlap;
-  propose changes for approval if needed.
-* Variable-level admission policy (default exclude) and eligibility rules.
-* Choose estimands (weighted/unweighted) per research question; pick metrics and
-  the benchmark-selection protocol; settle price adjustment.
-* Decide the freeze content and cut a tagged FROZEN specification **before** any
-  model is fit.
+* Verified IDs, titles, panels, release dates, terms, citation request and
+  documented counts for HC-244, HC-252, HC-257 from official AHRQ pages.
+* Downloaded the three approved archives and documentation; recorded SHA-256 and
+  sizes (`configs/data_manifest.json`); no person-level record opened.
+* Acquisition, layout-parsing and registry-validation utilities with synthetic
+  tests.
+* Proposed (not frozen): Design B' cohort partition, outcomes, default-exclude
+  feature registry, survey estimands, inflation unit, refined H1-H5, financial
+  risk methodology.
+* Clarified Phase 1 conventions (zero totals, undefined ratios, individual versus
+  aggregate risk) with tests; additive helpers only.
+
+## Phase 2B - Structural checks and freeze (proposed procedure)
+
+Requires approval of the Phase 2A proposals and any download decisions first.
+
+1. Record the human decisions: partition (B' / A / C), HC-225/HC-234/HC-036,
+   primary feature policy, monetary unit.
+2. Retrieve the price index series (BEA PCE-Health; CMS PHC and GDP sensitivities)
+   with vintage, URL and date; commit the series (not data).
+3. Verify archive integrity again against the pins; extract **development
+   panels only** (HC-244, HC-252) into git-ignored storage.
+4. Structure-only checks (counts, field widths, reserved-code *presence* by
+   variable, `YEARIND`/`ALL5RDS`/`LONGWT>0` consistency, record count versus the
+   documented N, accounting identity of payment sources) without outcome
+   analysis; log every check. Panel 28 is not extracted; if shape checks are
+   needed they are done on file metadata only.
+5. Resolve the [UNRESOLVED] items in the Phase 2A documents that these checks can
+   settle (Round 3 window, priority-condition timing, single-PSU rule, weight
+   handling when pooling); record the rest as limitations.
+6. Write the FROZEN specification v1 (partition, population, outcomes, feature
+   policy, estimands, metrics, thresholds from development rules, multiplicity)
+   with a commit hash and tag, after explicit human approval; only then begin
+   Phase 3.
 
 ## Phase 3 - Pipeline and features
 
-* Loaders and recoding of sentinel codes; development panel only at first.
+* Loaders and recoding of sentinel codes; development panels only at first.
 * Feature construction with synthetic leakage tests; preprocessing fitted on
   development data only.
 

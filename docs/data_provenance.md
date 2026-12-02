@@ -1,64 +1,156 @@
 # Data Provenance
 
-Status: **PROVISIONAL. No data have been downloaded, opened, inspected,
-summarized or modeled.** Everything below is a record of the *proposal*, not of
-verified facts.
+Status as of Phase 2A (documentation retrieved **2026-12-02T18:46:55Z**):
 
-## Proposed source
+* **Verified documentation** - facts read from the official AHRQ MEPS pages and
+  file documentation listed below. These are statements about what AHRQ
+  documents, not about what the data contain.
+* **Proposed decisions** - design choices awaiting human approval; nothing here
+  is FROZEN.
+* **Observed counts** - **none.** Person-level records have not been opened,
+  parsed, summarized or inspected. Every sample size below is the *documented*
+  value copied from the official documentation.
 
-| Item | Value | Verification status |
+Machine-readable counterparts: `configs/data_sources.json` (sources, URLs,
+pins), `configs/data_manifest.json` (first-retrieval record),
+`configs/research_design_proposal.json`.
+
+## 1. Verified sources (documentation read)
+
+| Item | Value |
+|---|---|
+| Publisher | Agency for Healthcare Research and Quality (AHRQ), Medical Expenditure Panel Survey (MEPS), Household Component longitudinal files |
+| Catalog | <https://meps.ahrq.gov/mepsweb/data_stats/download_data_files.jsp> |
+| Detail pages | `https://meps.ahrq.gov/mepsweb/data_stats/download_data_files_detail.jsp?cboPufNumber=HC-xxx` |
+| Documentation retrieval time | 2026-12-02T18:46:55Z (`data/raw/meps/docs/DOCS_RETRIEVED_AT.txt`, git-ignored copy) |
+| Archive retrieval times | 2026-12-02T19:12:46Z / 19:12:53Z / 19:13:00Z (HC-244 / HC-252 / HC-257) |
+
+### Approved candidate files (downloaded; archives only)
+
+| ID | Title (catalog) | Panel | Reference years | Release | Documented N | Both years (YEARIND=1) | All 5 rounds (ALL5RDS=1) |
+|---|---|---|---|---|---|---|---|
+| HC-244 | MEPS Panel 26 Longitudinal Data File | 26 | 2021-2022 | 2024-09-27 | 6,741 | 6,579 | 6,295 |
+| HC-252 | MEPS Panel 27 Longitudinal Data File | 27 | 2022-2023 | 2025-09-26 | 8,292 | 8,109 | 7,812 |
+| HC-257 | MEPS Panel 28 Longitudinal Data File | 28 | 2023-2024 | 2026-09-18 | 8,872 | 8,709 | 8,389 |
+
+All three IDs exist with the documented titles and panels; none was substituted.
+Documented variable counts: 2,737 / 2,648 / 2,837; record lengths 7,756 / 7,499 /
+8,141. Population: U.S. civilian noninstitutionalized persons in the survey
+population for all or part of the two-year period. Release formats listed on the
+detail pages: ASCII with SAS, SPSS, Stata and R programming statements, SAS
+transport, SAS V9, XLSX and Stata. **Only the ASCII archive and its documentation
+were retrieved.**
+
+Documented counts are **not** observed counts. As a file-size consistency check
+only (ZIP central-directory metadata, no member opened): uncompressed member size
+equals (documented record length + 2) x documented N exactly for all three files
+(e.g. 7,758 x 6,741 = 52,296,678), i.e. consistent with fixed-width records
+terminated by a two-byte line ending. This is arithmetic on file metadata, not an
+inspection of any record, and does not replace the Phase 2B structural checks.
+
+### Documentation inconsistencies recorded
+
+* HC-244 and HC-252 documentation Table 2 carries a column header "N=6,078". The
+  cell contents are consistent with each file's own N (6,741 and 8,292), so this is
+  treated as a documentation typo. Phase 2B must not rely on 6,078.
+* AHRQ's price-index guidance attributes PCE-Health to BLS in one passage and to
+  BEA elsewhere; BEA is used in this project (see `evaluation_design.md`).
+* **No revision history, errata or checksum list** was found on the pages
+  reviewed. Absence of evidence is recorded as such; the retrieval date is the
+  only version identifier available.
+
+### Candidates proposed for approval (not downloaded)
+
+| ID | Why proposed | Status |
 |---|---|---|
-| Publisher | Agency for Healthcare Research and Quality (AHRQ), Medical Expenditure Panel Survey (MEPS) | named in the research brief; not yet checked against the catalog |
-| Official catalog | <https://meps.ahrq.gov/mepsweb/data_stats/download_data_files.jsp> | not yet opened |
+| HC-225 (Panel 24, 2019-2020) | needed only for the strictly calendar-separated design C | `download_authorized: false` |
+| HC-234 (Panel 25, 2020-2021) | optional additional development/sensitivity panel | `download_authorized: false` |
+| HC-036 (1996-2024 pooled linkage file) | needed only if pooling Panels 24+ with earlier panels for variance | `download_authorized: false` |
 
-## Proposed files and partition
+The acquisition utility refuses to fetch an unauthorized source even if named.
 
-The identifiers, panel numbers and calendar spans below are **as stated in the
-Phase 1 research brief** and have not been checked against the catalog or
-documentation.
+## 2. Terms of use, citation and license
 
-| Proposed role | File (as proposed) | Panel / years (as proposed) | Status |
-|---|---|---|---|
-| Development | HC-244 | Panel 26, 2021-2022 | unverified |
-| Validation | HC-252 | Panel 27, 2022-2023 | unverified |
-| Final temporal holdout | HC-257 | Panel 28, 2023-2024 | unverified (including whether the file exists in the proposed form) |
+Verified text (HC-244 / HC-252 / HC-257 documentation, Sec. A "Data Use
+Agreement"; same for all three):
 
-The role assignment is **provisional** until Phase 2 verifies eligibility, timing,
-cohort independence, household clustering, survey design, variable harmonization
-and expenditure definitions. No substitute dataset may be used without explicit
-approval.
+* Individual identifiers have been removed; under sections 308(d) and 903(c) of
+  the Public Health Service Act, the data "may not be used for any purpose other
+  than for the purpose for which they were supplied"; any effort to determine the
+  identity of reported cases is prohibited by law.
+* Use only for statistical reporting and analysis; inadvertent identification
+  must be reported to AHRQ and no use made of it; **no linkage** with
+  individually identifiable records from data sets other than MEPS or the
+  National Health Interview Survey (and MEPS-NHIS linkage only inside AHRQ/NCHS/Census
+  data centers).
+* Use of the data signifies agreement to the above.
+* **Citation request:** cite AHRQ and the Medical Expenditure Panel Survey as the
+  data source in publications or research based on the data.
 
-## Explicitly not yet established
+The AHRQ copyright page (last revised 2011-01-19) states that material published
+by AHRQ is in the public domain and requests citation of AHRQ and MEPS.
 
-The following are **not asserted anywhere in this repository** and must be taken
-from primary documentation in Phase 2:
+**License position.** No open-source or Creative Commons license is assigned to
+the data. The Data Use Agreement above governs use. The repository's MIT license
+covers repository code and prose only, **not** the data, and the data are not
+redistributed through this repository.
 
-* Licensing, terms of use, redistribution and citation requirements.
-* Variable names, codings, reserved/negative codes and their meanings.
-* Sample counts, response and attrition rates.
-* Definitions of expenditure measures (what is included, payer sources,
-  nominal-dollar basis, any top-coding or imputation).
-* Survey weight, stratum and PSU variable definitions and their panel-specific
-  applicability.
-* File format, size, checksums and release/revision dates.
+Suggested attribution used in this project's documents: "Agency for Healthcare
+Research and Quality, Medical Expenditure Panel Survey (MEPS) Household Component
+Longitudinal Data Files HC-244, HC-252 and HC-257, public use files, retrieved
+2026-12-02." The year/version wording should be revisited before any publication.
 
-## Phase 2 provenance record (to be completed)
+## 3. Acquisition record
 
-For each file, record at retrieval time: access date; exact download URL;
-documentation, codebook and any errata versions consulted; file size and SHA-256
-checksum; the text or link of the terms of use in force; the recommended citation.
-Store this in this document (or a linked file) and commit it; never commit the
-data themselves.
+* Downloaded under `data/raw/meps/h244|h252|h257/` (git-ignored; mode 0600):
+  `h###dat.zip`, `h###su.txt` (SAS programming statements), `h###ru.txt` (R
+  statements), `h###cb.pdf` (codebook) and `h###doc.pdf` (documentation).
+* Documentation copies (HTML/text of catalog, detail, price-index, weights and
+  data-use pages, plus the HC-225/HC-234 documentation read for the design
+  comparison) are in `data/raw/meps/docs/` (git-ignored). **No HC-225 or HC-234
+  data archive exists locally.**
+* SHA-256, byte size and ZIP member metadata (name, uncompressed size, CRC-32)
+  of each archive are in `configs/data_manifest.json` and pinned in
+  `configs/data_sources.json`. Archive members were listed from the ZIP central
+  directory only; **no `.dat` member was extracted or opened.**
+* Checksums are **trust-on-first-use**: AHRQ publishes no checksums on the pages
+  reviewed, so the pins record what was received on 2026-12-02 and detect later
+  change, not original authenticity. A hash mismatch on a later run is an error,
+  not an overwrite.
+* Retrieval used HTTPS to `meps.ahrq.gov` only, with host and path allow-listing,
+  redirect checks, atomic writes, size caps and idempotent verification
+  (`healthcare_cost.data.acquisition`; tests use synthetic fixtures only).
 
-## Handling rules
+## 4. Variable registry
+
+`configs/variable_registry.json` (142 variables, status `proposed_not_frozen`)
+was built from the **official SAS layout** files (names, positions, labels) and
+cross-checked against all three panels. It contains no record-level values.
+Default admission is `exclude`; see `variable_dictionary.md`.
+
+## 5. Handling rules
 
 * Raw files live only in `data/raw/`; derived observation-level tables only in
-  `data/processed/`. Both directories are git-ignored apart from a placeholder.
-* Person-level predictions, scores and model binaries go to `artifacts/`, which is
-  git-ignored.
+  `data/processed/`. Both are git-ignored apart from placeholders.
+* Person-level predictions, scores and model binaries go to `artifacts/`
+  (git-ignored).
 * Only public-use data are in scope. No employer data, proprietary data or
-  protected health information (PHI) will be used; there are no credentials,
-  paid APIs or external cloud resources in this project.
-* Repository code and documentation are MIT-licensed (see `LICENSE`). **That
-  licence does not extend to MEPS data**, whose terms are separate and pending
-  verification; data must not be redistributed through this repository.
+  protected health information (PHI); no credentials, paid APIs or external
+  cloud resources.
+* Do not link these files with individually identifiable records from any other
+  data set; do not attempt re-identification.
+* The final holdout (HC-257 under the recommended design) must not be inspected
+  before the frozen protocol is approved; Phase 2A did not open it.
+* The repository must never contain raw data, extracts or row-level tables;
+  `tests/test_phase2a_governance.py` enforces ignore patterns, absence of data
+  file types and absence of personal absolute paths.
+
+## 6. Tiers of statements in this document
+
+| Tier | Content |
+|---|---|
+| Verified documentation | Sections 1 and 2 (read on 2026-12-02) |
+| Proposed decisions | design choices and candidate downloads (Sec. 1 tables; `cohort_design.md`) |
+| Unresolved | revision history; checksum provenance beyond first retrieval; observed counts; reserved-code usage in expenditure fields |
+| Deferred to Phase 2B | reconciling documented and observed structure on development panels only (`roadmap.md`) |
+| Frozen | **none** |

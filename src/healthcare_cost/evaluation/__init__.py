@@ -7,6 +7,7 @@ from healthcare_cost.evaluation.intervals import (
 )
 from healthcare_cost.evaluation.metrics import (
     aggregate_error,
+    aggregate_ratio_status,
     mean_absolute_error,
     mean_squared_error,
     prediction_bias,
@@ -16,6 +17,7 @@ from healthcare_cost.evaluation.metrics import (
 
 __all__ = [
     "aggregate_error",
+    "aggregate_ratio_status",
     "interval_coverage",
     "mean_absolute_error",
     "mean_interval_width",

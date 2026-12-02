@@ -21,6 +21,7 @@ negative except where stated (linear models can predict negative spending).
 from __future__ import annotations
 
 import math
+from typing import Literal
 
 import numpy as np
 from numpy.typing import ArrayLike
@@ -102,6 +103,26 @@ def aggregate_error(
     return weighted_sum(p, w) - weighted_sum(t, w)
 
 
+def aggregate_ratio_status(
+    y_true: ArrayLike,
+    y_pred: ArrayLike,
+    sample_weight: ArrayLike | None = None,
+) -> Literal["defined", "zero_over_zero", "undefined"]:
+    """Classify the relative aggregate error without changing its value.
+
+    * ``"defined"``: the observed aggregate is nonzero; the ratio is a genuine
+      relative error (which may itself be a meaningful ``0.0``).
+    * ``"zero_over_zero"``: observed and predicted aggregates are both exactly
+      zero; :func:`relative_aggregate_error` returns the convention ``0.0``.
+    * ``"undefined"``: observed aggregate is zero but the prediction is not;
+      :func:`relative_aggregate_error` returns ``nan``.
+    """
+    t, p, w = _prepare(y_true, y_pred, sample_weight, nonnegative_true=True)
+    if weighted_sum(t, w) != 0.0:
+        return "defined"
+    return "zero_over_zero" if weighted_sum(p, w) == 0.0 else "undefined"
+
+
 def relative_aggregate_error(
     y_true: ArrayLike,
     y_pred: ArrayLike,
@@ -114,9 +135,16 @@ def relative_aggregate_error(
 
     Zero-denominator behaviour (observed aggregate exactly 0):
 
-    * predicted aggregate also exactly 0  ->  ``0.0`` (a perfect forecast);
+    * predicted aggregate also exactly 0  ->  ``0.0``;
     * predicted aggregate nonzero          ->  ``nan`` (relative error is
       undefined; no infinite or sentinel value is invented).
+
+    Mathematically the relative error is undefined whenever the observed
+    aggregate is zero, including 0/0. The ``0.0`` returned for 0/0 is a
+    *convention* (a forecast of zero for a zero total has zero absolute error),
+    not a measured relative error. Use :func:`aggregate_ratio_status` to tell a
+    genuinely defined ratio apart from the 0/0 convention and from the
+    undefined x/0 case when reporting.
     """
     t, p, w = _prepare(y_true, y_pred, sample_weight, nonnegative_true=True)
     actual = weighted_sum(t, w)

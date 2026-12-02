@@ -4,13 +4,23 @@ These are descriptive functions of a vector of nonnegative expenditures, using
 *unweighted* sample units. Survey-weighted concentration measures are not
 implemented in Phase 1; their definition is a Phase 2 protocol decision.
 
-Zero-total convention
----------------------
-If every expenditure is zero there is no expenditure to concentrate. The
-project convention is *equal shares*: each unit holds ``1/n`` of the (empty)
+Zero-total convention (computational, not an observed share)
+-------------------------------------------------------------
+If every expenditure is zero the share of the total held by any subgroup is
+mathematically undefined (0/0): there is no expenditure to concentrate. The
+project adopts the *equal-shares* convention so that the functions stay total
+and numerically well behaved: each unit is assigned ``1/n`` of the (empty)
 total. Consequently ``top_k_share`` is ``k / n``, the Lorenz curve is the
 diagonal (line of equality) and the Gini coefficient is ``0.0``. No NaN is
 returned for this case.
+
+These values are *conventions*, not measurements. Empirical reporting must not
+present them as observed concentration: call :func:`concentration_is_defined`
+first and report an undefined/not-applicable status when it is ``False``. A
+Gini of ``0.0`` from a population that genuinely has equal positive
+expenditures is a meaningful zero; a Gini of ``0.0`` from an all-zero
+population is the convention. The two are distinguishable only through
+:func:`concentration_is_defined`.
 
 Ties
 ----
@@ -37,6 +47,17 @@ from healthcare_cost._validation import (
 )
 
 RoundingRule = Literal["ceil", "floor", "nearest"]
+
+
+def concentration_is_defined(expenditures: ArrayLike) -> bool:
+    """Return ``True`` iff the total expenditure is strictly positive.
+
+    When ``False``, ``top_k_share``, ``lorenz_curve`` and ``gini_coefficient``
+    return documented conventions rather than observed shares (see module
+    docstring). Additive helper; it does not change any other function.
+    """
+    x = as_vector(expenditures, "expenditures", nonnegative=True)
+    return math.fsum(x.tolist()) > 0.0
 
 
 def top_k_indices(values: ArrayLike, k: int) -> NDArray[np.intp]:

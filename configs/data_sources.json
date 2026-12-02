@@ -1,0 +1,247 @@
+{
+  "documentation_retrieved_at_utc": "2026-12-02T18:46:55Z",
+  "license_statement": "No open-source or Creative Commons license is assigned to the data. Use is governed by the AHRQ/NCHS data use agreement quoted in the official documentation (Sec. A).",
+  "schema_version": 1,
+  "sources": [
+    {
+      "artifacts": [
+        {
+          "artifact_id": "h244dat",
+          "description": "ASCII fixed-width data file (zip); preserves identifiers as text, numbers as documented fixed-width fields and negative reserved codes verbatim",
+          "expected_sha256": "62b534515602f88b197aea547b55bc73ef8b77edf5e92d00e822e9a3c90009ad",
+          "expected_size_bytes": 3369660,
+          "filename": "h244dat.zip",
+          "first_retrieved_at_utc": "2026-12-02T19:12:46Z",
+          "role": "data",
+          "url": "https://meps.ahrq.gov/mepsweb/data_files/pufs/h244/h244dat.zip"
+        },
+        {
+          "artifact_id": "h244su",
+          "description": "SAS INPUT/LABEL/FORMAT statements (file layout and value labels)",
+          "expected_sha256": "71966649b60461444ec4fe122cee993f6b9f90f0273bac0a1d760c9987afeed9",
+          "expected_size_bytes": 1083064,
+          "filename": "h244su.txt",
+          "first_retrieved_at_utc": "2026-12-02T19:12:47Z",
+          "role": "programming_statements",
+          "url": "https://meps.ahrq.gov/mepsweb/data_stats/download_data/pufs/h244/h244su.txt"
+        },
+        {
+          "artifact_id": "h244ru",
+          "description": "R programming statements",
+          "expected_sha256": "a49960f7cbbe7fb5be605dfd24286ee167fc989c31d2042f7d1f03626d70b9eb",
+          "expected_size_bytes": 87877,
+          "filename": "h244ru.txt",
+          "first_retrieved_at_utc": "2026-12-02T19:12:47Z",
+          "role": "programming_statements",
+          "url": "https://meps.ahrq.gov/mepsweb/data_stats/download_data/pufs/h244/h244ru.txt"
+        },
+        {
+          "artifact_id": "h244cb",
+          "description": "Official codebook",
+          "expected_sha256": "4b5818ca63875321eb6b535595c5be02ac084e6fab5937305694c6833ee2e83a",
+          "expected_size_bytes": 6804911,
+          "filename": "h244cb.pdf",
+          "first_retrieved_at_utc": "2026-12-02T19:12:51Z",
+          "role": "codebook",
+          "url": "https://meps.ahrq.gov/mepsweb/data_stats/download_data/pufs/h244/h244cb.pdf"
+        },
+        {
+          "artifact_id": "h244doc",
+          "description": "Official documentation (PDF)",
+          "expected_sha256": "8b3fcbd85e3848f9c0cb5d0e69207bd7eccfca5e303c2187f6b3b279c6b84afc",
+          "expected_size_bytes": 283449,
+          "filename": "h244doc.pdf",
+          "first_retrieved_at_utc": "2026-12-02T19:12:51Z",
+          "role": "documentation",
+          "url": "https://meps.ahrq.gov/mepsweb/data_stats/download_data/pufs/h244/h244doc.pdf"
+        }
+      ],
+      "dest_subdir": "h244",
+      "detail_page": "https://meps.ahrq.gov/mepsweb/data_stats/download_data_files_detail.jsp?cboPufNumber=HC-244",
+      "download_authorized": true,
+      "panel": 26,
+      "reference_years": [
+        2021,
+        2022
+      ],
+      "release_date": "2024-09-27",
+      "source_id": "HC-244",
+      "status": "approved_candidate_downloaded",
+      "title": "MEPS Panel 26 Longitudinal Data File"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "h252dat",
+          "description": "ASCII fixed-width data file (zip); preserves identifiers as text, numbers as documented fixed-width fields and negative reserved codes verbatim",
+          "expected_sha256": "1914e93ef11de514681b2dcaeccbc2eaa81378bc67687556cf0e08c31162f24e",
+          "expected_size_bytes": 3894573,
+          "filename": "h252dat.zip",
+          "first_retrieved_at_utc": "2026-12-02T19:12:53Z",
+          "role": "data",
+          "url": "https://meps.ahrq.gov/mepsweb/data_files/pufs/h252/h252dat.zip"
+        },
+        {
+          "artifact_id": "h252su",
+          "description": "SAS INPUT/LABEL/FORMAT statements (file layout and value labels)",
+          "expected_sha256": "e2eae9d86e8a83eac242cbc8dd748a05e3fb406004bd921c8dc49fd885c8ad26",
+          "expected_size_bytes": 1047633,
+          "filename": "h252su.txt",
+          "first_retrieved_at_utc": "2026-12-02T19:12:54Z",
+          "role": "programming_statements",
+          "url": "https://meps.ahrq.gov/mepsweb/data_stats/download_data/pufs/h252/h252su.txt"
+        },
+        {
+          "artifact_id": "h252ru",
+          "description": "R programming statements",
+          "expected_sha256": "05886d3eda91b10bb35533d25a580d072d5260a6a83958995fd187b1d9b789d9",
+          "expected_size_bytes": 85060,
+          "filename": "h252ru.txt",
+          "first_retrieved_at_utc": "2026-12-02T19:12:55Z",
+          "role": "programming_statements",
+          "url": "https://meps.ahrq.gov/mepsweb/data_stats/download_data/pufs/h252/h252ru.txt"
+        },
+        {
+          "artifact_id": "h252cb",
+          "description": "Official codebook",
+          "expected_sha256": "b72afefab2811c0a19f3654e19bc4494f16bad26af1f8e276b5c5260915a0b2e",
+          "expected_size_bytes": 11368575,
+          "filename": "h252cb.pdf",
+          "first_retrieved_at_utc": "2026-12-02T19:12:57Z",
+          "role": "codebook",
+          "url": "https://meps.ahrq.gov/mepsweb/data_stats/download_data/pufs/h252/h252cb.pdf"
+        },
+        {
+          "artifact_id": "h252doc",
+          "description": "Official documentation (PDF)",
+          "expected_sha256": "f0a883f605ebf0959916368a234eac982b17596a39295a576dfbc93ee906387b",
+          "expected_size_bytes": 283833,
+          "filename": "h252doc.pdf",
+          "first_retrieved_at_utc": "2026-12-02T19:12:58Z",
+          "role": "documentation",
+          "url": "https://meps.ahrq.gov/mepsweb/data_stats/download_data/pufs/h252/h252doc.pdf"
+        }
+      ],
+      "dest_subdir": "h252",
+      "detail_page": "https://meps.ahrq.gov/mepsweb/data_stats/download_data_files_detail.jsp?cboPufNumber=HC-252",
+      "download_authorized": true,
+      "panel": 27,
+      "reference_years": [
+        2022,
+        2023
+      ],
+      "release_date": "2025-09-26",
+      "source_id": "HC-252",
+      "status": "approved_candidate_downloaded",
+      "title": "MEPS Panel 27 Longitudinal Data File"
+    },
+    {
+      "artifacts": [
+        {
+          "artifact_id": "h257dat",
+          "description": "ASCII fixed-width data file (zip); preserves identifiers as text, numbers as documented fixed-width fields and negative reserved codes verbatim",
+          "expected_sha256": "07727bb87e8400cbf735ee539b738e5eee668ebe010668f3eb3031561b526cb8",
+          "expected_size_bytes": 4593805,
+          "filename": "h257dat.zip",
+          "first_retrieved_at_utc": "2026-12-02T19:13:00Z",
+          "role": "data",
+          "url": "https://meps.ahrq.gov/mepsweb/data_files/pufs/h257/h257dat.zip"
+        },
+        {
+          "artifact_id": "h257su",
+          "description": "SAS INPUT/LABEL/FORMAT statements (file layout and value labels)",
+          "expected_sha256": "b5ad465bec26b94fe3df9b1f25923208a4f2a85afedb1695997193ffa5f15c74",
+          "expected_size_bytes": 1120620,
+          "filename": "h257su.txt",
+          "first_retrieved_at_utc": "2026-12-02T19:13:00Z",
+          "role": "programming_statements",
+          "url": "https://meps.ahrq.gov/mepsweb/data_stats/download_data/pufs/h257/h257su.txt"
+        },
+        {
+          "artifact_id": "h257ru",
+          "description": "R programming statements",
+          "expected_sha256": "136e53f930c4332a47de3869b34e87e067b1aaf2512b79265a2a8558dd1bf007",
+          "expected_size_bytes": 90976,
+          "filename": "h257ru.txt",
+          "first_retrieved_at_utc": "2026-12-02T19:13:00Z",
+          "role": "programming_statements",
+          "url": "https://meps.ahrq.gov/mepsweb/data_stats/download_data/pufs/h257/h257ru.txt"
+        },
+        {
+          "artifact_id": "h257cb",
+          "description": "Official codebook",
+          "expected_sha256": "91048e58fdcaf42001f9dd4d20fea57d39bad8eba1b20c34ec562b2bb82e47c7",
+          "expected_size_bytes": 12206311,
+          "filename": "h257cb.pdf",
+          "first_retrieved_at_utc": "2026-12-02T19:13:06Z",
+          "role": "codebook",
+          "url": "https://meps.ahrq.gov/mepsweb/data_stats/download_data/pufs/h257/h257cb.pdf"
+        },
+        {
+          "artifact_id": "h257doc",
+          "description": "Official documentation (PDF)",
+          "expected_sha256": "b1770bcd1f537763c2e7e7f7b663245f38496ecb177e0e9bde7e634e6e585dd7",
+          "expected_size_bytes": 353397,
+          "filename": "h257doc.pdf",
+          "first_retrieved_at_utc": "2026-12-02T19:13:07Z",
+          "role": "documentation",
+          "url": "https://meps.ahrq.gov/mepsweb/data_stats/download_data/pufs/h257/h257doc.pdf"
+        }
+      ],
+      "dest_subdir": "h257",
+      "detail_page": "https://meps.ahrq.gov/mepsweb/data_stats/download_data_files_detail.jsp?cboPufNumber=HC-257",
+      "download_authorized": true,
+      "panel": 28,
+      "reference_years": [
+        2023,
+        2024
+      ],
+      "release_date": "2026-09-18",
+      "source_id": "HC-257",
+      "status": "approved_candidate_downloaded",
+      "title": "MEPS Panel 28 Longitudinal Data File"
+    },
+    {
+      "artifacts": [],
+      "detail_page": "https://meps.ahrq.gov/mepsweb/data_stats/download_data_files_detail.jsp?cboPufNumber=HC-234",
+      "download_authorized": false,
+      "panel": 25,
+      "reference_years": [
+        2020,
+        2021
+      ],
+      "release_date": "2023-10-13",
+      "source_id": "HC-234",
+      "status": "proposed_for_human_approval_not_downloaded",
+      "title": "MEPS Panel 25 Longitudinal Data File"
+    },
+    {
+      "artifacts": [],
+      "detail_page": "https://meps.ahrq.gov/mepsweb/data_stats/download_data_files_detail.jsp?cboPufNumber=HC-225",
+      "download_authorized": false,
+      "panel": 24,
+      "reference_years": [
+        2019,
+        2020
+      ],
+      "release_date": "2022-09-23",
+      "source_id": "HC-225",
+      "status": "proposed_for_human_approval_not_downloaded",
+      "title": "MEPS Panel 24 Longitudinal Data File"
+    },
+    {
+      "artifacts": [],
+      "detail_page": "https://meps.ahrq.gov/mepsweb/data_stats/download_data_files_detail.jsp?cboPufNumber=HC-036",
+      "download_authorized": false,
+      "panel": null,
+      "reference_years": [
+        1996,
+        2024
+      ],
+      "release_date": "2026-08-28",
+      "source_id": "HC-036",
+      "status": "proposed_for_human_approval_not_downloaded",
+      "title": "1996-2024 Pooled Linkage File for Common Variance Structure"
+    }
+  ]
+}

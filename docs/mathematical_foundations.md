@@ -1,6 +1,14 @@
 # Mathematical Foundations
 
-Status: **implemented and unit-tested in Phase 1 on synthetic inputs only.**
+Status: **implemented and unit-tested on synthetic inputs only** (Phase 1;
+clarified in Phase 2A). Nothing in this document is a FROZEN research
+specification; the frozen/unfrozen status of the research design is tracked in
+`research_protocol.md`.
+
+Phase 2A added two additive helpers (`concentration_is_defined`,
+`aggregate_ratio_status`) and the clarifications in sections A, C and G. **No
+existing function's numerical behavior was changed**; the regression and
+convention tests are in `tests/test_conventions.py`.
 
 Everything here is a *mathematical utility*: a deterministic function of a vector
 the caller supplies. None of it is an *empirical estimator* (nothing is fit,
@@ -28,7 +36,9 @@ requires benefit-design and payer-source information that Phase 1 does not model
 
 Module map and dependency direction: `evaluation` and `models` import
 `financial_risk.aggregate_expenditure`; `statistics` and `financial_risk` are
-otherwise independent; `data` and `features` are intentionally empty.
+otherwise independent. `data` holds the Phase 2A acquisition, layout-parsing and
+registry-validation utilities (metadata only, no mathematics); `features` is
+intentionally empty.
 
 ## A. Expenditure prediction metrics (`healthcare_cost.evaluation.metrics`)
 
@@ -50,12 +60,20 @@ $|\mathrm{Bias}|\le\mathrm{MAE}\le\mathrm{RMSE}$; $\mathrm{AE}=W\,\mathrm{Bias}$
 integer weights equal row replication; means are invariant to weight rescaling,
 totals scale linearly, RAE is scale-free.
 
-**RAE zero denominator** ($\sum w_iy_i=0$; $y$ must be non-negative):
+**RAE zero denominator** ($\sum w_iy_i=0$; $y$ must be non-negative). The relative
+aggregate error is **mathematically undefined whenever the observed aggregate is
+zero, including $0/0$**. The implementation returns values for these cases only
+so that code stays total:
 
-| Predicted aggregate | Result | Rationale |
-|---|---|---|
-| exactly 0 | `0.0` | perfect forecast of a zero total |
-| non-zero | `nan` | relative error undefined; no infinity or sentinel is invented |
+| Predicted aggregate | Result | Status (`aggregate_ratio_status`) | Nature of the value |
+|---|---|---|---|
+| exactly 0 | `0.0` | `zero_over_zero` | **convention** (zero absolute error); not a measured relative error |
+| non-zero | `nan` | `undefined` | relative error undefined; no infinity or sentinel is invented |
+| (observed total non-zero) | the ratio | `defined` | a genuine relative error, which may itself be a meaningful `0.0` |
+
+Empirical reports must not mix the three: a `0.0` with status `zero_over_zero` is
+different from a `0.0` with status `defined`. `aggregate_ratio_status` (added in
+Phase 2A) is additive; it leaves `relative_aggregate_error` unchanged.
 
 ## B. Two-part models (`healthcare_cost.models.two_part`)
 
@@ -75,7 +93,7 @@ validated even when $p_i=0$.
 
 Unweighted, for non-negative $x_i$ with order statistics
 $x_{(1)}\le\dots\le x_{(n)}$ and total $T=\sum x_i$. Survey-weighted
-concentration is deferred to Phase 2.
+concentration remains deferred (a weighted definition has not been approved).
 
 **Top-$k$ share.** $S_k=\sum_{j=n-k+1}^{n}x_{(j)}/T$ for integer $0\le k\le n$.
 Ties at the cut cannot change $S_k$ because tied values are equal.
@@ -105,9 +123,16 @@ under $L$ is $\frac1{2n}\sum_i(L_{i-1}+L_i)$, giving the last equality. This is 
 plain sample version: its maximum is $(n-1)/n$, not 1; no $n/(n-1)$ correction.
 Numerator and denominator are exact rationals, rounded once.
 
-**Zero total (equal-share convention).** If $T=0$ there is nothing to concentrate;
-each unit is assigned $1/n$: $S_k=k/n$, Lorenz = diagonal, $G=0$. No NaN is
-produced. A single unit has $G=0$.
+**Zero total (equal-share convention).** If $T=0$ the share of the total held by
+any group is mathematically undefined ($0/0$). To keep the functions total the
+project **assigns** each unit $1/n$ of the empty total: $S_k=k/n$, Lorenz =
+diagonal, $G=0$. No NaN is produced. A single unit has $G=0$. These are
+computational *conventions*, not observed shares: $k/n$ is what an equal split
+would give, not something measured. A zero Gini from genuinely equal positive
+expenditures is a meaningful zero; a zero Gini from an all-zero population is
+this convention. `concentration_is_defined` (added in Phase 2A; additive) returns
+`True` iff $T>0$, and empirical reporting must report an undefined/not-applicable
+status when it is `False`.
 
 ## D. Financial risk (`healthcare_cost.financial_risk.measures`)
 
@@ -183,10 +208,36 @@ Not mathematics, but a numerical convention: thread variables
 effect if set before NumPy is first imported; importing `healthcare_cost` first
 ensures that.
 
-## G. Known limitations
+## G. Individual versus aggregate risk (Phase 2A clarification; design only)
+
+The Phase 1 `value_at_risk` and `expected_shortfall` act on a supplied vector,
+optionally with person weights, and describe **the distribution of individual
+expenditure across people** (a weighted cross-section). That is *not* the
+distribution of an aggregate $S_n=\sum_{i=1}^nY_i$ over a portfolio.
+
+* Weights $w_i$ in the individual measures are *population representation*
+  weights: the weighted quantile asks "what spending level is exceeded by a
+  given share of the represented population".
+* An aggregate predictive distribution requires a joint model for
+  $(Y_1,\dots,Y_n)$. Per-person quantiles cannot be summed to get an aggregate
+  quantile: with $Y\in\{0,100\}$ equally likely, $Q_{0.7}(Y)=100$, so
+  $\sum_{i=1}^2Q_{0.7}(Y_i)=200$, yet for two independent draws the sum takes
+  $0,100,100,200$ with equal probability and $Q_{0.7}(S_2)=100$. (Independence
+  is used here only to *illustrate* non-additivity; real work does not assume
+  it.) The test `tests/test_conventions.py::test_individual_var_is_not_the_aggregate_var`
+  records this.
+* Dependence (household clustering, common year-level shocks), parameter and
+  model uncertainty, survey sampling uncertainty and systematic trend risk enter
+  the aggregate risk and are **separate** components; see `evaluation_design.md`
+  Sec. 5. None is estimated in Phase 2A.
+* Excess-of-loss: the per-person layer $E[(Y_i-a)_+]$ and the aggregate layer
+  $E[(S_n-A)_+]$ are different objects; `excess_of_loss` implements only the
+  per-person pointwise $(x-a)_+$.
+
+## H. Known limitations
 
 * Utilities are unweighted for concentration measures; weighted versions need an
-  agreed survey estimand.
+  agreed survey estimand (see `survey_methodology.md`).
 * VaR/ES treat the supplied vector as the *entire* distribution. They do not
   quantify sampling uncertainty, survey design effects or household clustering.
 * Exact rational arithmetic is slower than floating point; fine for survey-sized

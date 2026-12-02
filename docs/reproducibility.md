@@ -112,6 +112,58 @@ explicit seeds recorded in configuration.
 
 ## Data and artifacts
 
-No data are part of Phase 1. Raw and processed data, person-level outputs, model
-binaries and arrays are git-ignored by design (`.gitignore`); see
-`data_provenance.md`.
+Raw and processed data, person-level outputs, model binaries and arrays are
+git-ignored by design (`.gitignore`); see `data_provenance.md`. Nothing in CI or
+the test suite needs the downloaded data: the tests use synthetic fixtures and the
+committed JSON configs only.
+
+### Acquiring the approved archives (Phase 2A)
+
+Sources, official URLs, pinned SHA-256 and sizes are in `configs/data_sources.json`;
+the first-retrieval record is `configs/data_manifest.json`. Only sources with
+`download_authorized: true` can be fetched (HC-244, HC-252, HC-257).
+
+```bash
+SSL_CERT_FILE=/etc/ssl/cert.pem OMP_NUM_THREADS=2 \
+  .venv/bin/python -m healthcare_cost.data.acquisition \
+  --config configs/data_sources.json --dest data/raw/meps \
+  --manifest configs/data_manifest.json
+```
+
+* `SSL_CERT_FILE` was needed on the python.org macOS build used here, whose bundled
+  Python does not use the system trust store by default (first run failed with
+  `CERTIFICATE_VERIFY_FAILED`). It is an environment setting for that command only;
+  no global setting was changed.
+* The utility refuses non-HTTPS URLs, hosts other than `meps.ahrq.gov`, paths
+  outside the official PUF directories and cross-host redirects; it writes through a
+  temporary file and `os.replace`, verifies pins, and is idempotent (an existing,
+  matching file is not downloaded again; a mismatching file is an error).
+* Integrity is trust-on-first-use (AHRQ publishes no checksums on the pages
+  reviewed). Archives are listed from the ZIP central directory only; extraction
+  (`safe_extract`) is implemented and tested on synthetic archives but has **not**
+  been applied to the real files.
+* The data are not committed and the repository license does not apply to them.
+
+### Rebuilding the variable registry
+
+```bash
+.venv/bin/python -m healthcare_cost.data.registry_spec \
+  --layout-dir data/raw/meps/docs --out configs/variable_registry.json
+```
+
+This reads the official SAS layout text files only (names, positions, labels), not
+data records. The committed registry is validated by the test suite without the
+layout files.
+
+### Phase 2A test files
+
+| File | Purpose |
+|---|---|
+| `tests/test_acquisition.py` | URL/path policy, hashing, atomic writes, idempotence, archive safety, CLI (synthetic) |
+| `tests/test_registry_and_layout.py` | layout parsing, registry validation, governance invariants of the committed registry |
+| `tests/test_conventions.py` | zero-total concentration, undefined ratios, individual vs. aggregate risk |
+| `tests/test_phase2a_governance.py` | config validity and pins, license statement, not-frozen status, no data files, no personal paths |
+
+Dependencies were not changed in Phase 2A; `requirements.lock` is unchanged and
+the acquisition code uses only the standard library. Thread variables remain
+bounded at 2 for every command above.

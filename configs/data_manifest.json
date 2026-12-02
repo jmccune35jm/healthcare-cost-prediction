@@ -1,0 +1,203 @@
+{
+  "artifacts": [
+    {
+      "archive_members": [
+        {
+          "compressed_bytes": 3369510,
+          "crc32": "8080dc62",
+          "is_directory": false,
+          "name": "h244.dat",
+          "size_bytes": 52296678
+        }
+      ],
+      "checksum_pinned": false,
+      "filename": "h244dat.zip",
+      "retrieved_or_verified_at": "2026-12-02T19:12:46Z",
+      "role": "data",
+      "sha256": "62b534515602f88b197aea547b55bc73ef8b77edf5e92d00e822e9a3c90009ad",
+      "size_bytes": 3369660,
+      "source_id": "HC-244",
+      "status": "downloaded",
+      "url": "https://meps.ahrq.gov/mepsweb/data_files/pufs/h244/h244dat.zip"
+    },
+    {
+      "checksum_pinned": false,
+      "filename": "h244su.txt",
+      "retrieved_or_verified_at": "2026-12-02T19:12:47Z",
+      "role": "programming_statements",
+      "sha256": "71966649b60461444ec4fe122cee993f6b9f90f0273bac0a1d760c9987afeed9",
+      "size_bytes": 1083064,
+      "source_id": "HC-244",
+      "status": "downloaded",
+      "url": "https://meps.ahrq.gov/mepsweb/data_stats/download_data/pufs/h244/h244su.txt"
+    },
+    {
+      "checksum_pinned": false,
+      "filename": "h244ru.txt",
+      "retrieved_or_verified_at": "2026-12-02T19:12:47Z",
+      "role": "programming_statements",
+      "sha256": "a49960f7cbbe7fb5be605dfd24286ee167fc989c31d2042f7d1f03626d70b9eb",
+      "size_bytes": 87877,
+      "source_id": "HC-244",
+      "status": "downloaded",
+      "url": "https://meps.ahrq.gov/mepsweb/data_stats/download_data/pufs/h244/h244ru.txt"
+    },
+    {
+      "checksum_pinned": false,
+      "filename": "h244cb.pdf",
+      "retrieved_or_verified_at": "2026-12-02T19:12:51Z",
+      "role": "codebook",
+      "sha256": "4b5818ca63875321eb6b535595c5be02ac084e6fab5937305694c6833ee2e83a",
+      "size_bytes": 6804911,
+      "source_id": "HC-244",
+      "status": "downloaded",
+      "url": "https://meps.ahrq.gov/mepsweb/data_stats/download_data/pufs/h244/h244cb.pdf"
+    },
+    {
+      "checksum_pinned": false,
+      "filename": "h244doc.pdf",
+      "retrieved_or_verified_at": "2026-12-02T19:12:51Z",
+      "role": "documentation",
+      "sha256": "8b3fcbd85e3848f9c0cb5d0e69207bd7eccfca5e303c2187f6b3b279c6b84afc",
+      "size_bytes": 283449,
+      "source_id": "HC-244",
+      "status": "downloaded",
+      "url": "https://meps.ahrq.gov/mepsweb/data_stats/download_data/pufs/h244/h244doc.pdf"
+    },
+    {
+      "archive_members": [
+        {
+          "compressed_bytes": 3894423,
+          "crc32": "3bb398b5",
+          "is_directory": false,
+          "name": "h252.dat",
+          "size_bytes": 62198292
+        }
+      ],
+      "checksum_pinned": false,
+      "filename": "h252dat.zip",
+      "retrieved_or_verified_at": "2026-12-02T19:12:53Z",
+      "role": "data",
+      "sha256": "1914e93ef11de514681b2dcaeccbc2eaa81378bc67687556cf0e08c31162f24e",
+      "size_bytes": 3894573,
+      "source_id": "HC-252",
+      "status": "downloaded",
+      "url": "https://meps.ahrq.gov/mepsweb/data_files/pufs/h252/h252dat.zip"
+    },
+    {
+      "checksum_pinned": false,
+      "filename": "h252su.txt",
+      "retrieved_or_verified_at": "2026-12-02T19:12:54Z",
+      "role": "programming_statements",
+      "sha256": "e2eae9d86e8a83eac242cbc8dd748a05e3fb406004bd921c8dc49fd885c8ad26",
+      "size_bytes": 1047633,
+      "source_id": "HC-252",
+      "status": "downloaded",
+      "url": "https://meps.ahrq.gov/mepsweb/data_stats/download_data/pufs/h252/h252su.txt"
+    },
+    {
+      "checksum_pinned": false,
+      "filename": "h252ru.txt",
+      "retrieved_or_verified_at": "2026-12-02T19:12:55Z",
+      "role": "programming_statements",
+      "sha256": "05886d3eda91b10bb35533d25a580d072d5260a6a83958995fd187b1d9b789d9",
+      "size_bytes": 85060,
+      "source_id": "HC-252",
+      "status": "downloaded",
+      "url": "https://meps.ahrq.gov/mepsweb/data_stats/download_data/pufs/h252/h252ru.txt"
+    },
+    {
+      "checksum_pinned": false,
+      "filename": "h252cb.pdf",
+      "retrieved_or_verified_at": "2026-12-02T19:12:57Z",
+      "role": "codebook",
+      "sha256": "b72afefab2811c0a19f3654e19bc4494f16bad26af1f8e276b5c5260915a0b2e",
+      "size_bytes": 11368575,
+      "source_id": "HC-252",
+      "status": "downloaded",
+      "url": "https://meps.ahrq.gov/mepsweb/data_stats/download_data/pufs/h252/h252cb.pdf"
+    },
+    {
+      "checksum_pinned": false,
+      "filename": "h252doc.pdf",
+      "retrieved_or_verified_at": "2026-12-02T19:12:58Z",
+      "role": "documentation",
+      "sha256": "f0a883f605ebf0959916368a234eac982b17596a39295a576dfbc93ee906387b",
+      "size_bytes": 283833,
+      "source_id": "HC-252",
+      "status": "downloaded",
+      "url": "https://meps.ahrq.gov/mepsweb/data_stats/download_data/pufs/h252/h252doc.pdf"
+    },
+    {
+      "archive_members": [
+        {
+          "compressed_bytes": 4593655,
+          "crc32": "6e3d8b39",
+          "is_directory": false,
+          "name": "h257.dat",
+          "size_bytes": 72244696
+        }
+      ],
+      "checksum_pinned": false,
+      "filename": "h257dat.zip",
+      "retrieved_or_verified_at": "2026-12-02T19:13:00Z",
+      "role": "data",
+      "sha256": "07727bb87e8400cbf735ee539b738e5eee668ebe010668f3eb3031561b526cb8",
+      "size_bytes": 4593805,
+      "source_id": "HC-257",
+      "status": "downloaded",
+      "url": "https://meps.ahrq.gov/mepsweb/data_files/pufs/h257/h257dat.zip"
+    },
+    {
+      "checksum_pinned": false,
+      "filename": "h257su.txt",
+      "retrieved_or_verified_at": "2026-12-02T19:13:00Z",
+      "role": "programming_statements",
+      "sha256": "b5ad465bec26b94fe3df9b1f25923208a4f2a85afedb1695997193ffa5f15c74",
+      "size_bytes": 1120620,
+      "source_id": "HC-257",
+      "status": "downloaded",
+      "url": "https://meps.ahrq.gov/mepsweb/data_stats/download_data/pufs/h257/h257su.txt"
+    },
+    {
+      "checksum_pinned": false,
+      "filename": "h257ru.txt",
+      "retrieved_or_verified_at": "2026-12-02T19:13:00Z",
+      "role": "programming_statements",
+      "sha256": "136e53f930c4332a47de3869b34e87e067b1aaf2512b79265a2a8558dd1bf007",
+      "size_bytes": 90976,
+      "source_id": "HC-257",
+      "status": "downloaded",
+      "url": "https://meps.ahrq.gov/mepsweb/data_stats/download_data/pufs/h257/h257ru.txt"
+    },
+    {
+      "checksum_pinned": false,
+      "filename": "h257cb.pdf",
+      "retrieved_or_verified_at": "2026-12-02T19:13:06Z",
+      "role": "codebook",
+      "sha256": "91048e58fdcaf42001f9dd4d20fea57d39bad8eba1b20c34ec562b2bb82e47c7",
+      "size_bytes": 12206311,
+      "source_id": "HC-257",
+      "status": "downloaded",
+      "url": "https://meps.ahrq.gov/mepsweb/data_stats/download_data/pufs/h257/h257cb.pdf"
+    },
+    {
+      "checksum_pinned": false,
+      "filename": "h257doc.pdf",
+      "retrieved_or_verified_at": "2026-12-02T19:13:07Z",
+      "role": "documentation",
+      "sha256": "b1770bcd1f537763c2e7e7f7b663245f38496ecb177e0e9bde7e634e6e585dd7",
+      "size_bytes": 353397,
+      "source_id": "HC-257",
+      "status": "downloaded",
+      "url": "https://meps.ahrq.gov/mepsweb/data_stats/download_data/pufs/h257/h257doc.pdf"
+    }
+  ],
+  "generated_at": "2026-12-02T19:13:07Z",
+  "schema_version": 1,
+  "skipped_unauthorized": [
+    "HC-234",
+    "HC-225",
+    "HC-036"
+  ]
+}

@@ -1,0 +1,83 @@
+# ---- Python environments, caches, build products ----
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# ---- Raw and processed data (never committed) ----
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Survey/statistical-package data formats, wherever they appear
+*.dat
+*.dta
+*.sas7bdat
+*.xpt
+*.ssp
+*.sav
+*.zip
+*.gz
+*.tar
+*.7z
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.parquet
+*.feather
+*.arrow
+*.sqlite
+*.db
+
+# ---- Run artifacts: account/person-level outputs, predictions, models ----
+artifacts/*
+!artifacts/.gitkeep
+person_level/
+account_level/
+*_predictions.*
+*_scores.*
+
+# ---- Model binaries and arrays ----
+*.pkl
+*.pickle
+*.joblib
+*.npy
+*.npz
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.onnx
+*.ubj
+*.bin
+
+# ---- Credentials and secrets ----
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*
+secrets*
+*.token
+.netrc
+
+# ---- OS / editor ----
+.DS_Store
+.idea/
+.vscode/

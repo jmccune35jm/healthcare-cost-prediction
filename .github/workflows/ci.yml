@@ -1,0 +1,61 @@
+# Phase 1 CI: static checks and synthetic-input unit tests only.
+# This workflow downloads no empirical data, fits no research model, scores no
+# holdout and uploads no artifacts. It has NOT been executed on GitHub-hosted
+# runners; it has only been prepared locally (see docs/reproducibility.md).
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  # Bound native-library threads to two (project policy).
+  OMP_NUM_THREADS: "2"
+  OPENBLAS_NUM_THREADS: "2"
+  MKL_NUM_THREADS: "2"
+  VECLIB_MAXIMUM_THREADS: "2"
+  NUMEXPR_NUM_THREADS: "2"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+jobs:
+  checks:
+    # Explicit runner image (not ubuntu-latest). The actions/python-versions
+    # manifest lists CPython 3.12.6 for ubuntu-24.04 x64.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      # actions/checkout v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # actions/setup-python v7.1.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12.6"
+          check-latest: false
+
+      - name: Show interpreter
+        run: python --version
+
+      - name: Install hash-pinned dependencies
+        run: |
+          python -m pip install --require-hashes -r requirements.lock
+          python -m pip install --no-deps --no-build-isolation -e .
+
+      - name: pip check
+        run: python -m pip check
+
+      - name: Ruff lint
+        run: ruff check .
+
+      - name: Ruff format check
+        run: ruff format --check .
+
+      - name: Tests
+        run: pytest

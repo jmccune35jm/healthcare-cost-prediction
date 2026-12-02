@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "healthcare-cost-prediction"
+version = "0.1.0"
+description = "Research study: healthcare expenditure prediction, actuarial statistics and financial risk modeling (Phase 1: mathematical foundations)."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Joseph McCune" }]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+]
+# Runtime dependencies are intentionally minimal. pandas, SciPy, statsmodels,
+# scikit-learn and matplotlib were evaluated for wheel availability on
+# macOS arm64 and Linux x86-64 (see docs/reproducibility.md) but are NOT added
+# until a phase demonstrably needs them.
+dependencies = [
+    "numpy>=2.5,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9,<10",
+    "ruff>=0.17,<0.18",
+    # Needed so the package can be installed with --no-build-isolation against
+    # a hash-pinned build backend (see docs/reproducibility.md).
+    "setuptools>=77",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+minversion = "9.0"
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "C4", "PT", "RUF"]

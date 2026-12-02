@@ -1,0 +1,1306 @@
+{
+  "affected_decisions": [
+    {
+      "area": "cohorts for estimands B and C",
+      "id": "D1",
+      "original": "A_R3 and R7_documented_all5_or_died_in_both_years as primary, with an ALL5RDS-only sensitivity (BC_all5rds_sensitivity)",
+      "revised": "A_R3 and ALL5RDS == 1 as primary; the original R7 definition becomes the sensitivity; the roles are exchanged and no new cohort is introduced"
+    },
+    {
+      "area": "confirmatory inference for H1 to H4",
+      "id": "D4",
+      "original": "paired household-cluster bootstrap (B = 20000, seed 2026120202, centered one-sided p-values, Holm) with mandatory Rao-Wu PSU robustness; the label 'robust' required both to reject",
+      "revised": "PSU-clustered stratified linearized t test with design df, Holm over the four comparisons; the household bootstrap and the person-level Rao-Wu are reported sensitivities"
+    },
+    {
+      "area": "cross-validation grouping",
+      "id": "D5",
+      "original": "5 outer / 3 inner household-grouped folds",
+      "revised": "unchanged and primary; a PSU-grouped development sensitivity is added (model families and the 12-configuration limit are untouched)"
+    },
+    {
+      "area": "lonely PSU",
+      "id": "D6",
+      "original": "average rule with centered sensitivity for the secondary linearization variance",
+      "revised": "unchanged in rule; the same average factor also enters the confirmatory linearized variance"
+    }
+  ],
+  "amendment_id": "v1-amendment-001",
+  "amends_version": "v1",
+  "approved_at": null,
+  "approved_by": null,
+  "change": "weighted estimands B and C use ALL5RDS == 1 within the estimand-A cohort; the confirmatory test for H1 to H4 becomes a PSU-clustered stratified linearized t procedure with a prespecified fallback to descriptive reporting; a PSU-grouped development sensitivity is added; the effective frozen status of the price-index file is clarified",
+  "clause": "survey eligibility (D1), inference under PSU dependence (D5 and hypotheses), cross-validation sensitivity (D4) and price-index status wording",
+  "cv_sensitivity": {
+    "added": "PSU-grouped development sensitivity keyed on the shared (VARSTR, VARPSU) cell across panels",
+    "assignment": "SHA-256 of '<seed>|<n_folds>|<cell key>' reduced modulo n_folds; deterministic, outcome-independent and independent of the household folds",
+    "balance": {
+      "A_R3": {
+        "cells_crossing_folds": 0,
+        "n_folds": 5,
+        "per_fold": {
+          "0": {
+            "households": 1789,
+            "persons": 3631,
+            "psu_cells": 84
+          },
+          "1": {
+            "households": 1369,
+            "persons": 2649,
+            "psu_cells": 65
+          },
+          "2": {
+            "households": 1362,
+            "persons": 2780,
+            "psu_cells": 66
+          },
+          "3": {
+            "households": 1504,
+            "persons": 3008,
+            "psu_cells": 78
+          },
+          "4": {
+            "households": 1311,
+            "persons": 2620,
+            "psu_cells": 71
+          }
+        },
+        "seed": 2026120205,
+        "smallest_to_largest_persons": 0.7216
+      },
+      "BC_ALL5RDS_primary_v2": {
+        "cells_crossing_folds": 0,
+        "n_folds": 5,
+        "per_fold": {
+          "0": {
+            "households": 1763,
+            "persons": 3482,
+            "psu_cells": 84
+          },
+          "1": {
+            "households": 1352,
+            "persons": 2550,
+            "psu_cells": 65
+          },
+          "2": {
+            "households": 1343,
+            "persons": 2663,
+            "psu_cells": 66
+          },
+          "3": {
+            "households": 1485,
+            "persons": 2896,
+            "psu_cells": 78
+          },
+          "4": {
+            "households": 1299,
+            "persons": 2516,
+            "psu_cells": 71
+          }
+        },
+        "seed": 2026120205,
+        "smallest_to_largest_persons": 0.7226
+      }
+    },
+    "household_nesting": "checked, not assumed: no household spans two cells in either development panel",
+    "hyperparameters": "a frozen-hyperparameter sensitivity is acceptable; scores of any run whose hyperparameters were selected on the full development sample are post-selection descriptive diagnostics, never confirmatory",
+    "inner_folds": 3,
+    "inner_seed_rule": "inner_seed(k) = PSU_FOLD_SEED * 10 + k for outer fold k",
+    "no_models_fitted_in_phase_2d": true,
+    "outer_folds": 5,
+    "primary_unchanged": "5 outer / 3 inner household-grouped folds (seeds 2026120201 and the inner-fold derivation)",
+    "seed": 2026120205
+  },
+  "document": "research_spec_amendment",
+  "eligibility": {
+    "common_population_comparison": {
+      "rule": "weighted versus unweighted results are compared on the same persons: A and not primary-BC is reported as its own stratum, so a difference between estimands A and B/C is decomposed rather than attributed to the cohort change",
+      "stratum": "A_not_BC_primary_v2"
+    },
+    "guard_check": {
+      "HC-244": {
+        "ALL5RDS1_persons_failing_R3": 0,
+        "R3_persons_failing_expenditure_applicability": 0,
+        "additional_restriction_introduced": false,
+        "cases_match_documentation": true,
+        "cohort_persons_ALL5RDS1_and_A": 6295,
+        "documented_cases": 6295,
+        "documented_population_millions": "311.5",
+        "population_matches_documentation": true,
+        "source": "HC-244",
+        "weighted_population_millions": "311.540"
+      },
+      "HC-252": {
+        "ALL5RDS1_persons_failing_R3": 0,
+        "R3_persons_failing_expenditure_applicability": 0,
+        "additional_restriction_introduced": false,
+        "cases_match_documentation": true,
+        "cohort_persons_ALL5RDS1_and_A": 7812,
+        "documented_cases": 7812,
+        "documented_population_millions": "316.7",
+        "population_matches_documentation": true,
+        "source": "HC-252",
+        "weighted_population_millions": "316.722"
+      }
+    },
+    "guard_conclusion": "adding the estimand-A restrictions to ALL5RDS == 1 removes no person in either development panel: the ALL5RDS1-and-A case counts and LONGWT totals equal the AHRQ-documented ones, so no undocumented restriction is introduced and the primary weighted cohort represents the documented ALL5RDS == 1 population (restricted only by what the documentation itself defines)",
+    "secondary_payer": {
+      "primary_base": "BC_ALL5RDS_primary_v2",
+      "rule": "base cohort and PRVEVY1 == 1 and TOTPRVY2 applicable",
+      "sensitivity_base": "BC_R7_sensitivity_v2",
+      "unweighted_base": "A_R3"
+    },
+    "structural_counts_per_panel": {
+      "HC-244": {
+        "households": {
+          "A_R3": 3330,
+          "A_not_BC_primary_v2": 247,
+          "BC_ALL5RDS_primary_v2": 3293,
+          "BC_R7_sensitivity_v2": 3318,
+          "secondary_payer|A_R3": 2073,
+          "secondary_payer|BC_ALL5RDS_primary_v2": 2055,
+          "secondary_payer|BC_R7_sensitivity_v2": 2066
+        },
+        "longwt_total_millions": {
+          "A_R3": "329.214",
+          "A_not_BC_primary_v2": "17.674",
+          "BC_ALL5RDS_primary_v2": "311.540",
+          "BC_R7_sensitivity_v2": "314.345",
+          "secondary_payer|A_R3": "210.069",
+          "secondary_payer|BC_ALL5RDS_primary_v2": "200.301",
+          "secondary_payer|BC_R7_sensitivity_v2": "200.911"
+        },
+        "persons": {
+          "A_R3": 6579,
+          "A_not_BC_primary_v2": 284,
+          "BC_ALL5RDS_primary_v2": 6295,
+          "BC_R7_sensitivity_v2": 6362,
+          "secondary_payer|A_R3": 3868,
+          "secondary_payer|BC_ALL5RDS_primary_v2": 3726,
+          "secondary_payer|BC_R7_sensitivity_v2": 3742
+        }
+      },
+      "HC-252": {
+        "households": {
+          "A_R3": 4005,
+          "A_not_BC_primary_v2": 271,
+          "BC_ALL5RDS_primary_v2": 3949,
+          "BC_R7_sensitivity_v2": 3984,
+          "secondary_payer|A_R3": 2494,
+          "secondary_payer|BC_ALL5RDS_primary_v2": 2476,
+          "secondary_payer|BC_R7_sensitivity_v2": 2485
+        },
+        "longwt_total_millions": {
+          "A_R3": "330.551",
+          "A_not_BC_primary_v2": "13.829",
+          "BC_ALL5RDS_primary_v2": "316.722",
+          "BC_R7_sensitivity_v2": "319.288",
+          "secondary_payer|A_R3": "207.501",
+          "secondary_payer|BC_ALL5RDS_primary_v2": "201.358",
+          "secondary_payer|BC_R7_sensitivity_v2": "202.137"
+        },
+        "persons": {
+          "A_R3": 8109,
+          "A_not_BC_primary_v2": 297,
+          "BC_ALL5RDS_primary_v2": 7812,
+          "BC_R7_sensitivity_v2": 7873,
+          "secondary_payer|A_R3": 4686,
+          "secondary_payer|BC_ALL5RDS_primary_v2": 4568,
+          "secondary_payer|BC_R7_sensitivity_v2": 4584
+        }
+      }
+    },
+    "structural_counts_pooled_development": {
+      "A_R3": {
+        "households": 7335,
+        "persons": 14688,
+        "pooled_psu_cells": 364,
+        "pooled_strata": 105,
+        "pooled_strata_with_1_psu": 0,
+        "psu_cells_shared_by_both_panels": 256
+      },
+      "A_not_BC_primary_v2": {
+        "households": 518,
+        "persons": 581,
+        "pooled_psu_cells": 258,
+        "pooled_strata": 105,
+        "pooled_strata_with_1_psu": 16,
+        "psu_cells_shared_by_both_panels": 80
+      },
+      "BC_ALL5RDS_primary_v2": {
+        "households": 7242,
+        "persons": 14107,
+        "pooled_psu_cells": 364,
+        "pooled_strata": 105,
+        "pooled_strata_with_1_psu": 0,
+        "psu_cells_shared_by_both_panels": 256
+      },
+      "BC_R7_sensitivity_v2": {
+        "households": 7302,
+        "persons": 14235,
+        "pooled_psu_cells": 364,
+        "pooled_strata": 105,
+        "pooled_strata_with_1_psu": 0,
+        "psu_cells_shared_by_both_panels": 256
+      },
+      "secondary_payer|A_R3": {
+        "households": 4567,
+        "persons": 8554,
+        "pooled_psu_cells": 359,
+        "pooled_strata": 105,
+        "pooled_strata_with_1_psu": 0,
+        "psu_cells_shared_by_both_panels": 253
+      },
+      "secondary_payer|BC_ALL5RDS_primary_v2": {
+        "households": 4531,
+        "persons": 8294,
+        "pooled_psu_cells": 359,
+        "pooled_strata": 105,
+        "pooled_strata_with_1_psu": 0,
+        "psu_cells_shared_by_both_panels": 253
+      },
+      "secondary_payer|BC_R7_sensitivity_v2": {
+        "households": 4551,
+        "persons": 8326,
+        "pooled_psu_cells": 359,
+        "pooled_strata": 105,
+        "pooled_strata_with_1_psu": 0,
+        "psu_cells_shared_by_both_panels": 253
+      }
+    },
+    "unweighted_estimand_A": {
+      "change": "none",
+      "cohort": "A_R3",
+      "definition": "YEARIND == 1 and LONGWT > 0 and TOTEXPY1 applicable and TOTEXPY2 applicable"
+    },
+    "unweighted_primary_cohort_preserved": true,
+    "weighted_estimands_B_and_C": {
+      "original": "A_R3 and R7 (ALL5RDS == 1 or (DIED == 1 and YEARIND == 1))",
+      "reason": "AHRQ documents a weighted population only for ALL5RDS == 1; second-year decedents are outside the documented weighted population, so the original definition could not be claimed to represent it",
+      "retained_sensitivity": {
+        "boolean": "(ALL5RDS == 1 or (DIED == 1 and YEARIND == 1)) and YEARIND == 1 and LONGWT > 0 and TOTEXPY1 applicable and TOTEXPY2 applicable",
+        "equals_v1_cohort": "BC_R7_within_R3",
+        "estimand": "B/C sensitivity with second-year decedents retained",
+        "future_dependencies": [
+          "presence in the second calendar year",
+          "participation in rounds 4 and 5, or death",
+          "longitudinal weight constructed from whole-panel participation"
+        ],
+        "no_documented_weighted_population": true
+      },
+      "revised_primary": {
+        "boolean": "ALL5RDS == 1 and YEARIND == 1 and LONGWT > 0 and TOTEXPY1 applicable and TOTEXPY2 applicable",
+        "documented_weighted_population": "AHRQ: LONGWT applied to ALL5RDS == 1 cases (311.5 million, Panel 26; 316.7 million, Panel 27)",
+        "estimand": "B (weighted performance) and C (population mean/aggregate), primary",
+        "future_dependencies": [
+          "participation in rounds 4 and 5",
+          "survival and in-scope status to round 5",
+          "presence in the second calendar year"
+        ],
+        "replaces": "BC_R7_within_R3"
+      }
+    }
+  },
+  "file_hashes": {
+    "evidence": {
+      "reports/cohort_counts_phase2d.json": "36f7dca267df832675b8948c1a83231363403c60e79ee6c762e5cb95904de4e9",
+      "reports/inference_amendment_design.json": "c1a6a24c1e035c0fd2baa20ac8af0d7a22b308c60ee7df864dfead551bea6006",
+      "reports/inference_amendment_diagnostics.json": "c2d519d90b4723fdba894698eac4ed6275c204831eb453bc14ace95c3686a1b4",
+      "reports/inference_amendment_validation.json": "3fe82fe7b84c2ed118749758f7060c45f487f1b7550421cb79e698bce6ea7f2c"
+    },
+    "new_code": {
+      "src/healthcare_cost/data/amendment_001.py": "9a2bbb4fcccf2b40c57f1234ec4355842014a02916bd5bc6f20b2af1da8ebb83",
+      "src/healthcare_cost/data/cohort_counts_amendment.py": "c1f70f67c64ca309f647066f65e975eec2b99d0a0827d044baa852418567241c",
+      "src/healthcare_cost/data/cohorts_amendment.py": "a68af6256b4ea88e14cdb98a49accfe189870f95cd43d85b18d53ca7c03b327c",
+      "src/healthcare_cost/data/psu_folds.py": "0f8e577fd8fba2d49f413a85db1c19d170b182b8f63d8da49bf28dceb7a8131a",
+      "src/healthcare_cost/governance/amendment_integrity.py": "fd4f807a66f703cc738658859b8b3460fd8796178d3e2beaa666683a85cfd107",
+      "src/healthcare_cost/inference/amendment_diagnostics.py": "a6c265c0b55ea2c01dc95c231279d3a3121af97a9ab5f638ccdf0dfda7cfbf10",
+      "src/healthcare_cost/inference/amendment_methods.py": "00c4ce88cb4ff8c90e8cc89614394e4544c2893a610a6ab14ecd432f1b52040a",
+      "src/healthcare_cost/inference/amendment_sim.py": "3375582e2d383841f657401254a215ae7a49877f2eba0d2c0e7f2fc0e3126909",
+      "src/healthcare_cost/inference/amendment_validation.py": "fac07187147e50545c499fdc48d1a47432718e17bf90d1e3315f329f093c113c"
+    },
+    "unchanged_artifacts": {
+      "configs/data_manifest.json": "c4da222bb8b766224e7e8665235706895766fd3e3bdc7fe796ec696e634008cc",
+      "configs/data_sources.json": "75fe3dcfe199f4dabdc23bcc06d3948c221e15e59450efd23a2a6e9c3a7edf77",
+      "configs/documentation_checksums.json": "1f2c1c7d8347fbb7899a62770f70d14c268bb482dce14310b2e5c5e06af2c931",
+      "configs/price_index.json": "af1548205e20409e2257978360567d871d0e7598989ea0163bf1f06b9b871f8c",
+      "configs/research_specification_proposed.json": "7f8bbe36e6f86e693ee145df79031d6f695deb4ddea13d44f03a41d7d374da77",
+      "configs/research_specification_v1.json": "aaca3d9755f12fa81ab34ca223147bfd9f8985e1849912395ed20851e1bad868",
+      "configs/specification_manifest.json": "201e956e264cd99ba43f6d84ea58544d1be4bb0638175398751b676499941a68",
+      "configs/variable_registry.json": "30d8291d71533e5af0afc6fbd32b63427e5add5201ca8b43fd915a1c2fb258fb",
+      "reports/cohort_counts_phase2c.json": "a48593b43b91cc1b651ca5c1694a3d72fa5b96ad65f454a4eeb0658ef7e461b2",
+      "reports/inference_synthetic_validation.json": "d2a7bd5b224f38e4d84fd94f1d1f56695769790e7152122f6630b53a64c1a380",
+      "reports/structural_verification.json": "edd3027e09d1ee2b306fd5bf06dc53ed5fe7d41419d8e7d2c917976f4845c685",
+      "requirements.lock": "829237ec3d726dad66191cb6c8db26f1a1d412c5c78fad809a6d2aec49790424",
+      "src/healthcare_cost/data/cohorts.py": "c30501fc451b51482b764234ebb879de28af6fe76b7dbdf35ec4fcbc44a47999",
+      "src/healthcare_cost/data/households.py": "45a59d14728e31d421ad89eddb2e7885b1dc661a4ff677cc5ffa2d4ee00f6b38",
+      "src/healthcare_cost/data/price_index.py": "b981f0205abdb490234534c3d36668962153baa0208b2bf9fdaf92b2d08c74a6",
+      "src/healthcare_cost/evaluation/high_cost.py": "933aa24d315a40d0e7307d37ac3d2ca2a6ff1d267ad9491ba9f39da501101dab",
+      "src/healthcare_cost/evaluation/metrics.py": "cf4186799f2fc8456c2eb9384d837128f0823d385131429719c9b87ce82b9c52",
+      "src/healthcare_cost/evaluation/pooling.py": "3fdad2d0a0a3ff0066641d5946344ec2adb67ba46adc92d67a80e4fcc8cddc72",
+      "src/healthcare_cost/inference/bootstrap.py": "246d6c93a08638732a828776961c85387ed733b021f10d19b740d4f599d180a9",
+      "src/healthcare_cost/inference/confirmatory.py": "31e170f8d703cce7e7e10aa792fd637fd3fe99e95f7bb8f161d2f6269ae9aa95",
+      "src/healthcare_cost/inference/lonely_psu.py": "2f2ced20a14a32067d2c233b6984d43f9dd0b70f09e1d29532674d4c970116a4",
+      "src/healthcare_cost/inference/multiplicity.py": "0c06059d229943b81cba83481f563aaae5371142d3e9a98330890a140810a3a4"
+    }
+  },
+  "freeze_tag": null,
+  "governance": {
+    "extraction_authorized": false,
+    "freeze_tag_created": false,
+    "holdout_access_changed": false,
+    "holdout_state": "sealed",
+    "next_step": "human review; approval would be recorded in a separate signed commit and a new tag",
+    "remote": null
+  },
+  "inference_policy": {
+    "H1_H2_H3": {
+      "clustering_unit": "the PSU cell (VARSTR, VARPSU); households are nested in it and need no separate level",
+      "conditional_interpretation": "inference is conditional on the fitted models and on the development-time choices (features, hyperparameters, winner selection); it does not reflect refitting variability",
+      "confidence_interval": "one-sided and two-sided Student-t limits for theta; the dollar RMSE interval is the monotone transform sqrt(M_c) - sqrt(M_c - theta) at the observed comparator MSE M_c, which ignores the sampling variability of M_c, is descriptive and is not separately validated",
+      "decision": "formal confirmatory inference retained",
+      "effect_size": "the reported effect remains the dollar RMSE improvement RMSE(comparator) - RMSE(candidate); the test is on the MSE difference, which is equivalent in direction",
+      "known_failure_conditions": [
+        "very few PSUs or many single-PSU strata (design df far below the validated range)",
+        "weights that are strongly unequal; the validated estimand is unweighted",
+        "a few observations dominating the squared-error difference (influence); heavy tails were validated only up to the stated scenarios",
+        "dependence beyond the PSU, for example across strata or across time",
+        "extreme model disagreement concentrated in a handful of PSUs"
+      ],
+      "method": "PSU-clustered, stratified linearized one-sided t test of the paired squared-error difference (lin_t)",
+      "multiplicity": "Holm step-down at 0.05 over the four prespecified comparisons H1 to H4 using the same procedure's p-values; no simultaneous interval is claimed",
+      "null": "theta = 0 (the paired squared-error difference has mean zero); one-sided against theta > 0",
+      "reference_distribution": "Student t with design df = (number of PSUs) - (number of strata)",
+      "statistic": "theta = sum_c N_c / sum_c D_c over PSU totals; N_c is the PSU total of (squared error of the comparator minus squared error of the candidate), D_c the PSU count; estimand A is unweighted",
+      "validated_range": "design df about 105 to 143, 5.4 thousand to 7.5 thousand persons, up to 8 single-PSU strata, lognormal shape up to 2.2, ties, sparse catastrophic outcomes",
+      "variance": "V = L_s * sum_h n_h/(n_h-1) sum_j (z_hj - zbar_h)^2 with z the linearized PSU scores (N_c - theta D_c)/D and L_s the 'average' lonely-PSU factor of D6"
+    },
+    "H4": {
+      "decision": "formal confirmatory inference retained, conditional on the validated approximation",
+      "justification": "the ranking uses only predictions fixed before the outcomes are seen, and k is a deterministic function of n; the capture share is then a ratio of PSU totals, so the same linearization applies.  The plug-in treats the rank cut-off as fixed and ignores the (second-order) variability of the cut-off, which the synthetic validation supports in the tested scenarios but does not prove",
+      "known_failure_conditions": [
+        "a very small k, or capture dominated by a handful of persons",
+        "ranking scores that depend on the outcomes of the evaluation sample",
+        "heavy ties at the boundary of the top-k set"
+      ],
+      "method": "the same PSU-clustered linearized t procedure applied to the per-person difference in captured realized spending, with the top-k sets treated as fixed once ranked",
+      "resampling_alternative": "a person-level Rao-Wu with full recomputation of ranks, ties, k and the denominator in every replicate (rw_full) is retained as a reported sensitivity, not as the test: its null rejection rates rise to about 7 to 8 percent under PSU dependence",
+      "statistic": "theta = [sum_i y_i (1{i in top-k of model ranking} - 1{i in top-k of comparator ranking})] / sum_i y_i; k = ceil(0.05 n); ties by ascending original index",
+      "why_not_a_squared_error_linearization": "H4 is a ranking functional; the linearization is applied to the capture-share ratio, not to squared errors, and was validated for that functional separately (ties, sparse high-cost outcomes, a few extreme outcomes)"
+    },
+    "evidence_summary": {
+      "familywise_error": {
+        "hh_full": {
+          "T0_global_null": {
+            "max": 0.0317,
+            "max_mc_se": 0.0071,
+            "max_wilson_upper": 0.0489,
+            "mean": 0.0168,
+            "min": 0.0067,
+            "n_cells": 12,
+            "simulations_per_cell": 600
+          },
+          "T2_partial_null": {
+            "max": 0.0275,
+            "max_mc_se": 0.0082,
+            "max_wilson_upper": 0.0486,
+            "mean": 0.0169,
+            "min": 0.0075,
+            "n_cells": 12,
+            "simulations_per_cell": 400
+          }
+        },
+        "lin_t": {
+          "T0_global_null": {
+            "max": 0.0467,
+            "max_mc_se": 0.0086,
+            "max_wilson_upper": 0.0666,
+            "mean": 0.0267,
+            "min": 0.0167,
+            "n_cells": 12,
+            "simulations_per_cell": 600
+          },
+          "T2_partial_null": {
+            "max": 0.0325,
+            "max_mc_se": 0.0089,
+            "max_wilson_upper": 0.0548,
+            "mean": 0.0171,
+            "min": 0.0025,
+            "n_cells": 12,
+            "simulations_per_cell": 400
+          }
+        },
+        "rw_full": {
+          "T0_global_null": {
+            "max": 0.0417,
+            "max_mc_se": 0.0082,
+            "max_wilson_upper": 0.0608,
+            "mean": 0.0296,
+            "min": 0.0133,
+            "n_cells": 12,
+            "simulations_per_cell": 600
+          },
+          "T2_partial_null": {
+            "max": 0.0375,
+            "max_mc_se": 0.0095,
+            "max_wilson_upper": 0.0609,
+            "mean": 0.0235,
+            "min": 0.0075,
+            "n_cells": 12,
+            "simulations_per_cell": 400
+          }
+        },
+        "rw_mean": {
+          "T0_global_null": {
+            "max": 0.045,
+            "max_mc_se": 0.0085,
+            "max_wilson_upper": 0.0647,
+            "mean": 0.0265,
+            "min": 0.0167,
+            "n_cells": 12,
+            "simulations_per_cell": 600
+          },
+          "T2_partial_null": {
+            "max": 0.0325,
+            "max_mc_se": 0.0089,
+            "max_wilson_upper": 0.0548,
+            "mean": 0.0183,
+            "min": 0.005,
+            "n_cells": 12,
+            "simulations_per_cell": 400
+          }
+        },
+        "rw_obs": {
+          "T0_global_null": {
+            "max": 0.0433,
+            "max_mc_se": 0.0083,
+            "max_wilson_upper": 0.0627,
+            "mean": 0.0281,
+            "min": 0.02,
+            "n_cells": 12,
+            "simulations_per_cell": 600
+          },
+          "T2_partial_null": {
+            "max": 0.035,
+            "max_mc_se": 0.0092,
+            "max_wilson_upper": 0.0579,
+            "mean": 0.02,
+            "min": 0.0075,
+            "n_cells": 12,
+            "simulations_per_cell": 400
+          }
+        },
+        "wild": {
+          "T0_global_null": {
+            "max": 0.0483,
+            "max_mc_se": 0.0088,
+            "max_wilson_upper": 0.0686,
+            "mean": 0.0319,
+            "min": 0.0217,
+            "n_cells": 12,
+            "simulations_per_cell": 600
+          },
+          "T2_partial_null": {
+            "max": 0.0375,
+            "max_mc_se": 0.0095,
+            "max_wilson_upper": 0.0609,
+            "mean": 0.0179,
+            "min": 0.0,
+            "n_cells": 12,
+            "simulations_per_cell": 400
+          }
+        },
+        "wild_t": {
+          "T0_global_null": {
+            "max": 0.005,
+            "max_mc_se": 0.0029,
+            "max_wilson_upper": 0.0146,
+            "mean": 0.0019,
+            "min": 0.0,
+            "n_cells": 12,
+            "simulations_per_cell": 600
+          },
+          "T2_partial_null": {
+            "max": 0.005,
+            "max_mc_se": 0.0035,
+            "max_wilson_upper": 0.018,
+            "mean": 0.0015,
+            "min": 0.0,
+            "n_cells": 12,
+            "simulations_per_cell": 400
+          }
+        }
+      },
+      "joint_rejection_household_and_rao_wu": {
+        "familywise_T0": {
+          "max": 0.0183,
+          "max_mc_se": 0.0055,
+          "max_wilson_upper": 0.0325,
+          "mean": 0.0103,
+          "min": 0.0017,
+          "n_cells": 12,
+          "simulations_per_cell": 600
+        },
+        "familywise_T2": {
+          "max": 0.0225,
+          "max_mc_se": 0.0074,
+          "max_wilson_upper": 0.0422,
+          "mean": 0.0112,
+          "min": 0.005,
+          "n_cells": 12,
+          "simulations_per_cell": 400
+        },
+        "holm_power_T1": {
+          "H1": {
+            "max": 0.66,
+            "max_mc_se": 0.0354,
+            "max_wilson_upper": 0.7221,
+            "mean": 0.2642,
+            "min": 0.11,
+            "n_cells": 12,
+            "simulations_per_cell": 200
+          },
+          "H2": {
+            "max": 0.57,
+            "max_mc_se": 0.035,
+            "max_wilson_upper": 0.6367,
+            "mean": 0.19,
+            "min": 0.065,
+            "n_cells": 12,
+            "simulations_per_cell": 200
+          },
+          "H3": {
+            "max": 0.275,
+            "max_mc_se": 0.0316,
+            "max_wilson_upper": 0.3407,
+            "mean": 0.0858,
+            "min": 0.025,
+            "n_cells": 12,
+            "simulations_per_cell": 200
+          },
+          "H4": {
+            "max": 0.86,
+            "max_mc_se": 0.0349,
+            "max_wilson_upper": 0.9013,
+            "mean": 0.3079,
+            "min": 0.05,
+            "n_cells": 12,
+            "simulations_per_cell": 200
+          }
+        }
+      },
+      "power": {
+        "hh_full": {
+          "H1": {
+            "max": 0.78,
+            "max_mc_se": 0.0354,
+            "max_wilson_upper": 0.8318,
+            "mean": 0.485,
+            "min": 0.32,
+            "n_cells": 12,
+            "simulations_per_cell": 200
+          },
+          "H2": {
+            "max": 0.7,
+            "max_mc_se": 0.0354,
+            "max_wilson_upper": 0.7593,
+            "mean": 0.3942,
+            "min": 0.28,
+            "n_cells": 12,
+            "simulations_per_cell": 200
+          },
+          "H3": {
+            "max": 0.42,
+            "max_mc_se": 0.0349,
+            "max_wilson_upper": 0.4893,
+            "mean": 0.2321,
+            "min": 0.145,
+            "n_cells": 12,
+            "simulations_per_cell": 200
+          },
+          "H4": {
+            "max": 0.93,
+            "max_mc_se": 0.0353,
+            "max_wilson_upper": 0.9578,
+            "mean": 0.5908,
+            "min": 0.31,
+            "n_cells": 12,
+            "simulations_per_cell": 200
+          }
+        },
+        "lin_t": {
+          "H1": {
+            "max": 0.795,
+            "max_mc_se": 0.0353,
+            "max_wilson_upper": 0.8451,
+            "mean": 0.4863,
+            "min": 0.34,
+            "n_cells": 12,
+            "simulations_per_cell": 200
+          },
+          "H2": {
+            "max": 0.705,
+            "max_mc_se": 0.0353,
+            "max_wilson_upper": 0.7639,
+            "mean": 0.3946,
+            "min": 0.25,
+            "n_cells": 12,
+            "simulations_per_cell": 200
+          },
+          "H3": {
+            "max": 0.425,
+            "max_mc_se": 0.035,
+            "max_wilson_upper": 0.4943,
+            "mean": 0.2313,
+            "min": 0.125,
+            "n_cells": 12,
+            "simulations_per_cell": 200
+          },
+          "H4": {
+            "max": 0.93,
+            "max_mc_se": 0.0354,
+            "max_wilson_upper": 0.9578,
+            "mean": 0.5729,
+            "min": 0.315,
+            "n_cells": 12,
+            "simulations_per_cell": 200
+          }
+        },
+        "rw_full": {
+          "H1": {
+            "max": 0.79,
+            "max_mc_se": 0.0353,
+            "max_wilson_upper": 0.8407,
+            "mean": 0.4808,
+            "min": 0.325,
+            "n_cells": 12,
+            "simulations_per_cell": 200
+          },
+          "H2": {
+            "max": 0.695,
+            "max_mc_se": 0.0353,
+            "max_wilson_upper": 0.7546,
+            "mean": 0.3829,
+            "min": 0.245,
+            "n_cells": 12,
+            "simulations_per_cell": 200
+          },
+          "H3": {
+            "max": 0.435,
+            "max_mc_se": 0.0351,
+            "max_wilson_upper": 0.5043,
+            "mean": 0.2192,
+            "min": 0.115,
+            "n_cells": 12,
+            "simulations_per_cell": 200
+          },
+          "H4": {
+            "max": 0.93,
+            "max_mc_se": 0.0354,
+            "max_wilson_upper": 0.9578,
+            "mean": 0.5821,
+            "min": 0.325,
+            "n_cells": 12,
+            "simulations_per_cell": 200
+          }
+        },
+        "rw_mean": {
+          "H1": {
+            "max": 0.795,
+            "max_mc_se": 0.0354,
+            "max_wilson_upper": 0.8451,
+            "mean": 0.4846,
+            "min": 0.34,
+            "n_cells": 12,
+            "simulations_per_cell": 200
+          },
+          "H2": {
+            "max": 0.7,
+            "max_mc_se": 0.0353,
+            "max_wilson_upper": 0.7593,
+            "mean": 0.3875,
+            "min": 0.235,
+            "n_cells": 12,
+            "simulations_per_cell": 200
+          },
+          "H3": {
+            "max": 0.42,
+            "max_mc_se": 0.0349,
+            "max_wilson_upper": 0.4893,
+            "mean": 0.2192,
+            "min": 0.12,
+            "n_cells": 12,
+            "simulations_per_cell": 200
+          },
+          "H4": {
+            "max": 0.93,
+            "max_mc_se": 0.0354,
+            "max_wilson_upper": 0.9578,
+            "mean": 0.5646,
+            "min": 0.275,
+            "n_cells": 12,
+            "simulations_per_cell": 200
+          }
+        },
+        "rw_obs": {
+          "H1": {
+            "max": 0.805,
+            "max_mc_se": 0.0354,
+            "max_wilson_upper": 0.8539,
+            "mean": 0.4867,
+            "min": 0.34,
+            "n_cells": 12,
+            "simulations_per_cell": 200
+          },
+          "H2": {
+            "max": 0.695,
+            "max_mc_se": 0.0353,
+            "max_wilson_upper": 0.7546,
+            "mean": 0.3879,
+            "min": 0.24,
+            "n_cells": 12,
+            "simulations_per_cell": 200
+          },
+          "H3": {
+            "max": 0.415,
+            "max_mc_se": 0.0348,
+            "max_wilson_upper": 0.4843,
+            "mean": 0.2229,
+            "min": 0.12,
+            "n_cells": 12,
+            "simulations_per_cell": 200
+          },
+          "H4": {
+            "max": 0.93,
+            "max_mc_se": 0.0354,
+            "max_wilson_upper": 0.9578,
+            "mean": 0.5696,
+            "min": 0.29,
+            "n_cells": 12,
+            "simulations_per_cell": 200
+          }
+        },
+        "wild": {
+          "H1": {
+            "max": 0.79,
+            "max_mc_se": 0.0353,
+            "max_wilson_upper": 0.8407,
+            "mean": 0.4925,
+            "min": 0.335,
+            "n_cells": 12,
+            "simulations_per_cell": 200
+          },
+          "H2": {
+            "max": 0.71,
+            "max_mc_se": 0.0353,
+            "max_wilson_upper": 0.7685,
+            "mean": 0.3992,
+            "min": 0.27,
+            "n_cells": 12,
+            "simulations_per_cell": 200
+          },
+          "H3": {
+            "max": 0.425,
+            "max_mc_se": 0.035,
+            "max_wilson_upper": 0.4943,
+            "mean": 0.235,
+            "min": 0.125,
+            "n_cells": 12,
+            "simulations_per_cell": 200
+          },
+          "H4": {
+            "max": 0.925,
+            "max_mc_se": 0.0353,
+            "max_wilson_upper": 0.954,
+            "mean": 0.5513,
+            "min": 0.275,
+            "n_cells": 12,
+            "simulations_per_cell": 200
+          }
+        },
+        "wild_t": {
+          "H1": {
+            "max": 0.655,
+            "max_mc_se": 0.0353,
+            "max_wilson_upper": 0.7174,
+            "mean": 0.3175,
+            "min": 0.15,
+            "n_cells": 12,
+            "simulations_per_cell": 200
+          },
+          "H2": {
+            "max": 0.54,
+            "max_mc_se": 0.0352,
+            "max_wilson_upper": 0.6077,
+            "mean": 0.2367,
+            "min": 0.115,
+            "n_cells": 12,
+            "simulations_per_cell": 200
+          },
+          "H3": {
+            "max": 0.275,
+            "max_mc_se": 0.0316,
+            "max_wilson_upper": 0.3407,
+            "mean": 0.1133,
+            "min": 0.05,
+            "n_cells": 12,
+            "simulations_per_cell": 200
+          },
+          "H4": {
+            "max": 0.79,
+            "max_mc_se": 0.035,
+            "max_wilson_upper": 0.8407,
+            "mean": 0.3362,
+            "min": 0.085,
+            "n_cells": 12,
+            "simulations_per_cell": 200
+          }
+        }
+      },
+      "selected_family": {
+        "T0": {
+          "max": 0.0467,
+          "max_mc_se": 0.0086,
+          "max_wilson_upper": 0.0666,
+          "mean": 0.0267,
+          "min": 0.0167,
+          "n_cells": 12,
+          "simulations_per_cell": 600
+        },
+        "T2": {
+          "max": 0.0325,
+          "max_mc_se": 0.0089,
+          "max_wilson_upper": 0.0548,
+          "mean": 0.0171,
+          "min": 0.0025,
+          "n_cells": 12,
+          "simulations_per_cell": 400
+        },
+        "chosen": {
+          "H1_H3": "lin_t",
+          "H4": "lin_t"
+        },
+        "familywise_calibrated": true,
+        "fwer_cells": 24,
+        "fwer_cells_passing": 24,
+        "fwer_hard_fail_cells": 0
+      },
+      "type_I_error": {
+        "hh_full": {
+          "H1_H3_T0": {
+            "max": 0.0633,
+            "max_mc_se": 0.0099,
+            "max_wilson_upper": 0.0857,
+            "mean": 0.0417,
+            "min": 0.0217,
+            "n_cells": 36,
+            "simulations_per_cell": 600
+          },
+          "H4_T0": {
+            "max": 0.0733,
+            "max_mc_se": 0.0106,
+            "max_wilson_upper": 0.097,
+            "mean": 0.0544,
+            "min": 0.0383,
+            "n_cells": 12,
+            "simulations_per_cell": 600
+          },
+          "partial_null_T2_H2_H4": {
+            "max": 0.0775,
+            "max_mc_se": 0.0134,
+            "max_wilson_upper": 0.1079,
+            "mean": 0.0444,
+            "min": 0.0175,
+            "n_cells": 24,
+            "simulations_per_cell": 400
+          }
+        },
+        "lin_t": {
+          "H1_H3_T0": {
+            "max": 0.065,
+            "max_mc_se": 0.0101,
+            "max_wilson_upper": 0.0876,
+            "mean": 0.0461,
+            "min": 0.0283,
+            "n_cells": 36,
+            "simulations_per_cell": 600
+          },
+          "H4_T0": {
+            "max": 0.0517,
+            "max_mc_se": 0.009,
+            "max_wilson_upper": 0.0724,
+            "mean": 0.0382,
+            "min": 0.025,
+            "n_cells": 12,
+            "simulations_per_cell": 600
+          },
+          "partial_null_T2_H2_H4": {
+            "max": 0.0525,
+            "max_mc_se": 0.0112,
+            "max_wilson_upper": 0.0789,
+            "mean": 0.0382,
+            "min": 0.0225,
+            "n_cells": 24,
+            "simulations_per_cell": 400
+          }
+        },
+        "rw_full": {
+          "H1_H3_T0": {
+            "max": 0.06,
+            "max_mc_se": 0.0097,
+            "max_wilson_upper": 0.0819,
+            "mean": 0.0427,
+            "min": 0.0267,
+            "n_cells": 36,
+            "simulations_per_cell": 600
+          },
+          "H4_T0": {
+            "max": 0.0783,
+            "max_mc_se": 0.011,
+            "max_wilson_upper": 0.1026,
+            "mean": 0.0564,
+            "min": 0.035,
+            "n_cells": 12,
+            "simulations_per_cell": 600
+          },
+          "partial_null_T2_H2_H4": {
+            "max": 0.0675,
+            "max_mc_se": 0.0125,
+            "max_wilson_upper": 0.0964,
+            "mean": 0.045,
+            "min": 0.02,
+            "n_cells": 24,
+            "simulations_per_cell": 400
+          }
+        },
+        "rw_mean": {
+          "H1_H3_T0": {
+            "max": 0.0533,
+            "max_mc_se": 0.0092,
+            "max_wilson_upper": 0.0743,
+            "mean": 0.0414,
+            "min": 0.0233,
+            "n_cells": 36,
+            "simulations_per_cell": 600
+          },
+          "H4_T0": {
+            "max": 0.05,
+            "max_mc_se": 0.0089,
+            "max_wilson_upper": 0.0705,
+            "mean": 0.037,
+            "min": 0.0217,
+            "n_cells": 12,
+            "simulations_per_cell": 600
+          },
+          "partial_null_T2_H2_H4": {
+            "max": 0.0525,
+            "max_mc_se": 0.0112,
+            "max_wilson_upper": 0.0789,
+            "mean": 0.0374,
+            "min": 0.015,
+            "n_cells": 24,
+            "simulations_per_cell": 400
+          }
+        },
+        "rw_obs": {
+          "H1_H3_T0": {
+            "max": 0.055,
+            "max_mc_se": 0.0093,
+            "max_wilson_upper": 0.0762,
+            "mean": 0.0419,
+            "min": 0.0267,
+            "n_cells": 36,
+            "simulations_per_cell": 600
+          },
+          "H4_T0": {
+            "max": 0.0667,
+            "max_mc_se": 0.0102,
+            "max_wilson_upper": 0.0895,
+            "mean": 0.0419,
+            "min": 0.0217,
+            "n_cells": 12,
+            "simulations_per_cell": 600
+          },
+          "partial_null_T2_H2_H4": {
+            "max": 0.0575,
+            "max_mc_se": 0.0116,
+            "max_wilson_upper": 0.0848,
+            "mean": 0.039,
+            "min": 0.0175,
+            "n_cells": 24,
+            "simulations_per_cell": 400
+          }
+        },
+        "wild": {
+          "H1_H3_T0": {
+            "max": 0.0617,
+            "max_mc_se": 0.0098,
+            "max_wilson_upper": 0.0838,
+            "mean": 0.0478,
+            "min": 0.0317,
+            "n_cells": 36,
+            "simulations_per_cell": 600
+          },
+          "H4_T0": {
+            "max": 0.045,
+            "max_mc_se": 0.0085,
+            "max_wilson_upper": 0.0647,
+            "mean": 0.0321,
+            "min": 0.0233,
+            "n_cells": 12,
+            "simulations_per_cell": 600
+          },
+          "partial_null_T2_H2_H4": {
+            "max": 0.0525,
+            "max_mc_se": 0.0112,
+            "max_wilson_upper": 0.0789,
+            "mean": 0.0355,
+            "min": 0.015,
+            "n_cells": 24,
+            "simulations_per_cell": 400
+          }
+        },
+        "wild_t": {
+          "H1_H3_T0": {
+            "max": 0.0233,
+            "max_mc_se": 0.0062,
+            "max_wilson_upper": 0.0388,
+            "mean": 0.0109,
+            "min": 0.0033,
+            "n_cells": 36,
+            "simulations_per_cell": 600
+          },
+          "H4_T0": {
+            "max": 0.0117,
+            "max_mc_se": 0.0044,
+            "max_wilson_upper": 0.0239,
+            "mean": 0.0068,
+            "min": 0.0033,
+            "n_cells": 12,
+            "simulations_per_cell": 600
+          },
+          "partial_null_T2_H2_H4": {
+            "max": 0.0275,
+            "max_mc_se": 0.0082,
+            "max_wilson_upper": 0.0486,
+            "mean": 0.0092,
+            "min": 0.0025,
+            "n_cells": 24,
+            "simulations_per_cell": 400
+          }
+        }
+      },
+      "verdict": {
+        "H1_H3": {
+          "calibrated": true,
+          "cells_passing": 47,
+          "hard_fail_cells": 0,
+          "method": "lin_t",
+          "null_cells": 48,
+          "pass_fraction": 0.9792,
+          "worst_rate": 0.065
+        },
+        "H4": {
+          "calibrated": true,
+          "cells_passing": 24,
+          "hard_fail_cells": 0,
+          "method": "lin_t",
+          "null_cells": 24,
+          "pass_fraction": 1.0,
+          "worst_rate": 0.0517
+        }
+      }
+    },
+    "household_bootstrap_and_conjunctive_rule": {
+      "conjunctive_robust_label": "no longer the confirmatory criterion: requiring both the household bootstrap and Rao-Wu to reject is conservative (joint familywise rate at most 0.018 under the global null) and costs most of the power; the agreement of the household bootstrap with the PSU test is reported as a descriptive flag only",
+      "household_bootstrap": "retained only as a sample-conditional descriptive sensitivity; it must never be described as a complete complex-survey variance estimator"
+    },
+    "if_a_confirmatory_assumption_fails": "if the design df of the confirmation panel is below the lower end of the validated range the affected comparisons are reported as prespecified descriptive analyses with effect sizes and intervals and without a significance claim; the rule uses design structure only (counts of PSUs and strata), never outcomes",
+    "minimum_design_df_basis": "the lower end of the validated range (about 105), rounded down; behaviour below it was not validated",
+    "minimum_design_df_for_formal_inference": 100,
+    "replaces": "the confirmatory use of the household bootstrap as the test (with Rao-Wu and a conjunctive 'robust' label)",
+    "secondary_survey_weighted_inference": {
+      "estimands": "B and C (weighted performance and population means) and the secondary payer analyses",
+      "not_validated": "the synthetic validation is unweighted; performance with unequal LONGWT weights, pooled panels and domains is not established",
+      "pooling": "unchanged (D2 equal panel weighting)",
+      "status": "descriptive, with design-based variance; no confirmatory claim",
+      "variance": "Taylor linearization over (VARSTR, VARPSU) cells with the lonely-PSU 'average' rule and the 'centered' sensitivity (D6, unchanged); Rao-Wu rescaled bootstrap for ranking- or threshold-based statistics"
+    },
+    "synthetic_validation_caveat": "synthetic validation shows calibration in the scenarios simulated; it does not prove validity for the actual MEPS population"
+  },
+  "integrity": {
+    "amendment_digest_sha256": "fa46f2df08020514954e6269648c077dd8f63b30b840520cd6a3911705cb79d8",
+    "amends_spec_digest_sha256": "114f2a421ac0683a26de3322962b7c5978ca82485ec3d811aaa673cccc380846",
+    "digest_convention": "sha256 of canonical JSON (sorted keys, compact separators, ascii) of every top-level field except 'integrity'",
+    "is_freeze_digest": false
+  },
+  "limitations": [
+    "synthetic validation does not prove validity for the actual MEPS population",
+    "the simulator's PSU dependence is a modelling choice; Phase 2C failure rates (about 10 to 20 percent for the household bootstrap) were produced under stronger dependence than most prespecified scenarios",
+    "validation is unweighted (estimand A); weighted estimands B and C and domains are not validated",
+    "H4 uses a fixed-set linearization; variability of the rank cut-off is ignored",
+    "the holdout design structure (PSUs, strata, single-PSU strata) is unknown and cannot be inspected; the design-df rule is the only guard",
+    "inference is conditional on the fitted models",
+    "Monte Carlo error of each rate is reported; individual cells are not exact",
+    "the lonely-PSU rule is a documented project choice, not an AHRQ procedure"
+  ],
+  "opens_holdout": false,
+  "parent": {
+    "approved_commit": "7c0f3eb3188be33224992a7d5b60c6b1728d52ee",
+    "digest_sha256": "114f2a421ac0683a26de3322962b7c5978ca82485ec3d811aaa673cccc380846",
+    "file_sha256": "aaca3d9755f12fa81ab34ca223147bfd9f8985e1849912395ed20851e1bad868",
+    "freeze_tag": "research-spec-v1",
+    "treatment": "preserved byte-for-byte; this amendment is a separate document and does not edit it"
+  },
+  "price_index_status": {
+    "effective_status": "frozen through the file hash pinned in research-spec-v1; any change invalidates the pin and the freeze",
+    "file": "configs/price_index.json",
+    "file_modified": false,
+    "label_in_file": "verified_retrieved_not_frozen",
+    "note": "the label 'verified_retrieved_not_frozen' describes the file's status at retrieval time and is superseded in effect by the hash pin; relabelling the file would change its hash and is not done"
+  },
+  "proposed_on": "2026-12-02",
+  "reason": "the AHRQ documentation defines a weighted population only for ALL5RDS == 1; Phase 2C synthetic validation showed the household bootstrap and the Rao-Wu procedures were anti-conservative under PSU dependence, so nominal 5 percent control could not be claimed; household-grouped folds can leave one PSU in both training and evaluation data",
+  "schema_version": 1,
+  "sequence": 1,
+  "status": "PROPOSED",
+  "synthetic_validation": {
+    "design_digest_sha256": "4308268e34e22f4649f04afe794ddc0137742394122f972ed7d64b6eaf60d907",
+    "design_file": "reports/inference_amendment_design.json",
+    "development_selection": {
+      "H1_H3": {
+        "chosen": "lin_t",
+        "kept": [
+          "lin_t",
+          "wild",
+          "wild_t",
+          "rw_obs",
+          "rw_mean"
+        ],
+        "table": {
+          "lin_t": {
+            "kept": true,
+            "max_T0_fwer_over_scenarios": 0.04,
+            "max_type_I_over_scenarios": 0.0547,
+            "mean_power": 0.4059
+          },
+          "rw_mean": {
+            "kept": true,
+            "max_T0_fwer_over_scenarios": 0.032,
+            "max_type_I_over_scenarios": 0.0573,
+            "mean_power": 0.3889
+          },
+          "rw_obs": {
+            "kept": true,
+            "max_T0_fwer_over_scenarios": 0.044,
+            "max_type_I_over_scenarios": 0.056,
+            "mean_power": 0.3911
+          },
+          "wild": {
+            "kept": true,
+            "max_T0_fwer_over_scenarios": 0.044,
+            "max_type_I_over_scenarios": 0.052,
+            "mean_power": 0.4063
+          },
+          "wild_t": {
+            "kept": true,
+            "max_T0_fwer_over_scenarios": 0.004,
+            "max_type_I_over_scenarios": 0.0133,
+            "mean_power": 0.2433
+          }
+        }
+      },
+      "H4": {
+        "chosen": "lin_t",
+        "kept": [
+          "lin_t",
+          "wild",
+          "wild_t",
+          "rw_obs",
+          "rw_mean",
+          "rw_full"
+        ],
+        "table": {
+          "lin_t": {
+            "kept": true,
+            "max_T0_fwer_over_scenarios": 0.04,
+            "max_type_I_over_scenarios": 0.056,
+            "mean_power": 0.5789
+          },
+          "rw_full": {
+            "kept": true,
+            "max_T0_fwer_over_scenarios": 0.044,
+            "max_type_I_over_scenarios": 0.068,
+            "mean_power": 0.59
+          },
+          "rw_mean": {
+            "kept": true,
+            "max_T0_fwer_over_scenarios": 0.032,
+            "max_type_I_over_scenarios": 0.06,
+            "mean_power": 0.5678
+          },
+          "rw_obs": {
+            "kept": true,
+            "max_T0_fwer_over_scenarios": 0.044,
+            "max_type_I_over_scenarios": 0.056,
+            "mean_power": 0.5711
+          },
+          "wild": {
+            "kept": true,
+            "max_T0_fwer_over_scenarios": 0.044,
+            "max_type_I_over_scenarios": 0.048,
+            "mean_power": 0.5444
+          },
+          "wild_t": {
+            "kept": true,
+            "max_T0_fwer_over_scenarios": 0.004,
+            "max_type_I_over_scenarios": 0.024,
+            "mean_power": 0.3655
+          }
+        }
+      }
+    },
+    "deviation": "the prespecified final scenarios carry only mild-to-moderate PSU clustering (median design effect about 1.0 to 1.3), so they do not reproduce the Phase 2C failure; two stronger scenarios were added post hoc as a supplementary check that cannot change the selection",
+    "original_phase_2c_report_preserved": "reports/inference_synthetic_validation.json",
+    "report_file": "reports/inference_amendment_validation.json",
+    "supplementary_post_hoc": {
+      "median_design_effect_H1_range_final_scenarios": [
+        0.99,
+        1.171
+      ],
+      "status": "post-hoc descriptive; not used to select or tune any method",
+      "stress": {
+        "stress_strong_psu": {
+          "T0_familywise_by_method": {
+            "hh_full": 0.042,
+            "lin_t": 0.03,
+            "rw_full": 0.034
+          },
+          "max_type_I_by_method": {
+            "hh_full": 0.078,
+            "lin_t": 0.052,
+            "rw_full": 0.074
+          },
+          "median_design_effect_H1": 1.272,
+          "robust_both_familywise": 0.024,
+          "simulations": 500
+        },
+        "stress_very_strong_psu": {
+          "T0_familywise_by_method": {
+            "hh_full": 0.058,
+            "lin_t": 0.024,
+            "rw_full": 0.038
+          },
+          "max_type_I_by_method": {
+            "hh_full": 0.102,
+            "lin_t": 0.044,
+            "rw_full": 0.07
+          },
+          "median_design_effect_H1": 1.711,
+          "robust_both_familywise": 0.02,
+          "simulations": 500
+        }
+      }
+    }
+  }
+}

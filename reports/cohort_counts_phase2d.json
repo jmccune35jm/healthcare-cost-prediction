@@ -1,0 +1,388 @@
+{
+  "all5rds_guard_check": {
+    "HC-244": {
+      "ALL5RDS1_persons_failing_R3": 0,
+      "R3_persons_failing_expenditure_applicability": 0,
+      "additional_restriction_introduced": false,
+      "cases_match_documentation": true,
+      "cohort_persons_ALL5RDS1_and_A": 6295,
+      "documented_cases": 6295,
+      "documented_population_millions": "311.5",
+      "population_matches_documentation": true,
+      "source": "HC-244",
+      "weighted_population_millions": "311.540"
+    },
+    "HC-252": {
+      "ALL5RDS1_persons_failing_R3": 0,
+      "R3_persons_failing_expenditure_applicability": 0,
+      "additional_restriction_introduced": false,
+      "cases_match_documentation": true,
+      "cohort_persons_ALL5RDS1_and_A": 7812,
+      "documented_cases": 7812,
+      "documented_population_millions": "316.7",
+      "population_matches_documentation": true,
+      "source": "HC-252",
+      "weighted_population_millions": "316.722"
+    }
+  },
+  "authorized_sources": [
+    "HC-244",
+    "HC-252"
+  ],
+  "cohort_definitions": {
+    "A_R3": {
+      "base_rule": "R3_both_years_positive_weight",
+      "boolean": "YEARIND == 1 and LONGWT > 0 and TOTEXPY1 applicable and TOTEXPY2 applicable",
+      "estimand": "A (unweighted performance)",
+      "future_dependencies": [
+        "presence in the second calendar year",
+        "longitudinal weight constructed from whole-panel participation"
+      ]
+    },
+    "BC_ALL5RDS_primary_v2": {
+      "boolean": "ALL5RDS == 1 and YEARIND == 1 and LONGWT > 0 and TOTEXPY1 applicable and TOTEXPY2 applicable",
+      "documented_weighted_population": "AHRQ: LONGWT applied to ALL5RDS == 1 cases (311.5 million, Panel 26; 316.7 million, Panel 27)",
+      "estimand": "B (weighted performance) and C (population mean/aggregate), primary",
+      "future_dependencies": [
+        "participation in rounds 4 and 5",
+        "survival and in-scope status to round 5",
+        "presence in the second calendar year"
+      ],
+      "replaces": "BC_R7_within_R3"
+    },
+    "BC_R7_sensitivity_v2": {
+      "boolean": "(ALL5RDS == 1 or (DIED == 1 and YEARIND == 1)) and YEARIND == 1 and LONGWT > 0 and TOTEXPY1 applicable and TOTEXPY2 applicable",
+      "equals_v1_cohort": "BC_R7_within_R3",
+      "estimand": "B/C sensitivity with second-year decedents retained",
+      "future_dependencies": [
+        "presence in the second calendar year",
+        "participation in rounds 4 and 5, or death",
+        "longitudinal weight constructed from whole-panel participation"
+      ],
+      "no_documented_weighted_population": true
+    }
+  },
+  "panels": {
+    "HC-244": {
+      "all5rds_guard_decomposition": {
+        "longwt_total_millions": {
+          "ALL5RDS1": "311.540",
+          "ALL5RDS1_and_YEARIND1": "311.540",
+          "plus_LONGWT_positive": "311.540",
+          "plus_expenditure_applicability_(=A_and_ALL5RDS1)": "311.540"
+        },
+        "persons": {
+          "ALL5RDS1": 6295,
+          "ALL5RDS1_and_YEARIND1": 6295,
+          "plus_LONGWT_positive": 6295,
+          "plus_expenditure_applicability_(=A_and_ALL5RDS1)": 6295
+        }
+      },
+      "cohort_design_structure": {
+        "A_R3": {
+          "psus": 363,
+          "strata": 105,
+          "strata_with_1_psu": 1,
+          "strata_with_2_psus": 29,
+          "strata_with_3_or_more_psus": 75
+        },
+        "A_not_BC_primary_v2": {
+          "psus": 180,
+          "strata": 93,
+          "strata_with_1_psu": 35,
+          "strata_with_2_psus": 35,
+          "strata_with_3_or_more_psus": 23
+        },
+        "BC_ALL5RDS_primary_v2": {
+          "psus": 363,
+          "strata": 105,
+          "strata_with_1_psu": 1,
+          "strata_with_2_psus": 29,
+          "strata_with_3_or_more_psus": 75
+        },
+        "BC_R7_sensitivity_v2": {
+          "psus": 363,
+          "strata": 105,
+          "strata_with_1_psu": 1,
+          "strata_with_2_psus": 29,
+          "strata_with_3_or_more_psus": 75
+        },
+        "secondary_payer|A_R3": {
+          "psus": 357,
+          "strata": 105,
+          "strata_with_1_psu": 1,
+          "strata_with_2_psus": 30,
+          "strata_with_3_or_more_psus": 74
+        },
+        "secondary_payer|BC_ALL5RDS_primary_v2": {
+          "psus": 357,
+          "strata": 105,
+          "strata_with_1_psu": 1,
+          "strata_with_2_psus": 30,
+          "strata_with_3_or_more_psus": 74
+        },
+        "secondary_payer|BC_R7_sensitivity_v2": {
+          "psus": 357,
+          "strata": 105,
+          "strata_with_1_psu": 1,
+          "strata_with_2_psus": 30,
+          "strata_with_3_or_more_psus": 74
+        }
+      },
+      "cohort_households": {
+        "A_R3": 3330,
+        "A_not_BC_primary_v2": 247,
+        "BC_ALL5RDS_primary_v2": 3293,
+        "BC_R7_sensitivity_v2": 3318,
+        "secondary_payer|A_R3": 2073,
+        "secondary_payer|BC_ALL5RDS_primary_v2": 2055,
+        "secondary_payer|BC_R7_sensitivity_v2": 2066
+      },
+      "cohort_longwt_total_millions": {
+        "A_R3": "329.214",
+        "A_not_BC_primary_v2": "17.674",
+        "BC_ALL5RDS_primary_v2": "311.540",
+        "BC_R7_sensitivity_v2": "314.345",
+        "secondary_payer|A_R3": "210.069",
+        "secondary_payer|BC_ALL5RDS_primary_v2": "200.301",
+        "secondary_payer|BC_R7_sensitivity_v2": "200.911"
+      },
+      "cohort_persons": {
+        "A_R3": 6579,
+        "A_not_BC_primary_v2": 284,
+        "BC_ALL5RDS_primary_v2": 6295,
+        "BC_R7_sensitivity_v2": 6362,
+        "secondary_payer|A_R3": 3868,
+        "secondary_payer|BC_ALL5RDS_primary_v2": 3726,
+        "secondary_payer|BC_R7_sensitivity_v2": 3742
+      },
+      "households_spanning_two_psu_cells": 0,
+      "records": 6741
+    },
+    "HC-252": {
+      "all5rds_guard_decomposition": {
+        "longwt_total_millions": {
+          "ALL5RDS1": "316.722",
+          "ALL5RDS1_and_YEARIND1": "316.722",
+          "plus_LONGWT_positive": "316.722",
+          "plus_expenditure_applicability_(=A_and_ALL5RDS1)": "316.722"
+        },
+        "persons": {
+          "ALL5RDS1": 7812,
+          "ALL5RDS1_and_YEARIND1": 7812,
+          "plus_LONGWT_positive": 7812,
+          "plus_expenditure_applicability_(=A_and_ALL5RDS1)": 7812
+        }
+      },
+      "cohort_design_structure": {
+        "A_R3": {
+          "psus": 257,
+          "strata": 105,
+          "strata_with_1_psu": 0,
+          "strata_with_2_psus": 68,
+          "strata_with_3_or_more_psus": 37
+        },
+        "A_not_BC_primary_v2": {
+          "psus": 158,
+          "strata": 98,
+          "strata_with_1_psu": 48,
+          "strata_with_2_psus": 42,
+          "strata_with_3_or_more_psus": 8
+        },
+        "BC_ALL5RDS_primary_v2": {
+          "psus": 257,
+          "strata": 105,
+          "strata_with_1_psu": 0,
+          "strata_with_2_psus": 68,
+          "strata_with_3_or_more_psus": 37
+        },
+        "BC_R7_sensitivity_v2": {
+          "psus": 257,
+          "strata": 105,
+          "strata_with_1_psu": 0,
+          "strata_with_2_psus": 68,
+          "strata_with_3_or_more_psus": 37
+        },
+        "secondary_payer|A_R3": {
+          "psus": 255,
+          "strata": 105,
+          "strata_with_1_psu": 1,
+          "strata_with_2_psus": 68,
+          "strata_with_3_or_more_psus": 36
+        },
+        "secondary_payer|BC_ALL5RDS_primary_v2": {
+          "psus": 255,
+          "strata": 105,
+          "strata_with_1_psu": 1,
+          "strata_with_2_psus": 68,
+          "strata_with_3_or_more_psus": 36
+        },
+        "secondary_payer|BC_R7_sensitivity_v2": {
+          "psus": 255,
+          "strata": 105,
+          "strata_with_1_psu": 1,
+          "strata_with_2_psus": 68,
+          "strata_with_3_or_more_psus": 36
+        }
+      },
+      "cohort_households": {
+        "A_R3": 4005,
+        "A_not_BC_primary_v2": 271,
+        "BC_ALL5RDS_primary_v2": 3949,
+        "BC_R7_sensitivity_v2": 3984,
+        "secondary_payer|A_R3": 2494,
+        "secondary_payer|BC_ALL5RDS_primary_v2": 2476,
+        "secondary_payer|BC_R7_sensitivity_v2": 2485
+      },
+      "cohort_longwt_total_millions": {
+        "A_R3": "330.551",
+        "A_not_BC_primary_v2": "13.829",
+        "BC_ALL5RDS_primary_v2": "316.722",
+        "BC_R7_sensitivity_v2": "319.288",
+        "secondary_payer|A_R3": "207.501",
+        "secondary_payer|BC_ALL5RDS_primary_v2": "201.358",
+        "secondary_payer|BC_R7_sensitivity_v2": "202.137"
+      },
+      "cohort_persons": {
+        "A_R3": 8109,
+        "A_not_BC_primary_v2": 297,
+        "BC_ALL5RDS_primary_v2": 7812,
+        "BC_R7_sensitivity_v2": 7873,
+        "secondary_payer|A_R3": 4686,
+        "secondary_payer|BC_ALL5RDS_primary_v2": 4568,
+        "secondary_payer|BC_R7_sensitivity_v2": 4584
+      },
+      "households_spanning_two_psu_cells": 0,
+      "records": 8292
+    }
+  },
+  "pooled_development": {
+    "A_R3": {
+      "households": 7335,
+      "persons": 14688,
+      "pooled_psu_cells": 364,
+      "pooled_strata": 105,
+      "pooled_strata_with_1_psu": 0,
+      "psu_cells_shared_by_both_panels": 256
+    },
+    "A_not_BC_primary_v2": {
+      "households": 518,
+      "persons": 581,
+      "pooled_psu_cells": 258,
+      "pooled_strata": 105,
+      "pooled_strata_with_1_psu": 16,
+      "psu_cells_shared_by_both_panels": 80
+    },
+    "BC_ALL5RDS_primary_v2": {
+      "households": 7242,
+      "persons": 14107,
+      "pooled_psu_cells": 364,
+      "pooled_strata": 105,
+      "pooled_strata_with_1_psu": 0,
+      "psu_cells_shared_by_both_panels": 256
+    },
+    "BC_R7_sensitivity_v2": {
+      "households": 7302,
+      "persons": 14235,
+      "pooled_psu_cells": 364,
+      "pooled_strata": 105,
+      "pooled_strata_with_1_psu": 0,
+      "psu_cells_shared_by_both_panels": 256
+    },
+    "secondary_payer|A_R3": {
+      "households": 4567,
+      "persons": 8554,
+      "pooled_psu_cells": 359,
+      "pooled_strata": 105,
+      "pooled_strata_with_1_psu": 0,
+      "psu_cells_shared_by_both_panels": 253
+    },
+    "secondary_payer|BC_ALL5RDS_primary_v2": {
+      "households": 4531,
+      "persons": 8294,
+      "pooled_psu_cells": 359,
+      "pooled_strata": 105,
+      "pooled_strata_with_1_psu": 0,
+      "psu_cells_shared_by_both_panels": 253
+    },
+    "secondary_payer|BC_R7_sensitivity_v2": {
+      "households": 4551,
+      "persons": 8326,
+      "pooled_psu_cells": 359,
+      "pooled_strata": 105,
+      "pooled_strata_with_1_psu": 0,
+      "psu_cells_shared_by_both_panels": 253
+    }
+  },
+  "psu_fold_balance": {
+    "A_R3": {
+      "cells_crossing_folds": 0,
+      "n_folds": 5,
+      "per_fold": {
+        "0": {
+          "households": 1789,
+          "persons": 3631,
+          "psu_cells": 84
+        },
+        "1": {
+          "households": 1369,
+          "persons": 2649,
+          "psu_cells": 65
+        },
+        "2": {
+          "households": 1362,
+          "persons": 2780,
+          "psu_cells": 66
+        },
+        "3": {
+          "households": 1504,
+          "persons": 3008,
+          "psu_cells": 78
+        },
+        "4": {
+          "households": 1311,
+          "persons": 2620,
+          "psu_cells": 71
+        }
+      },
+      "seed": 2026120205,
+      "smallest_to_largest_persons": 0.7216
+    },
+    "BC_ALL5RDS_primary_v2": {
+      "cells_crossing_folds": 0,
+      "n_folds": 5,
+      "per_fold": {
+        "0": {
+          "households": 1763,
+          "persons": 3482,
+          "psu_cells": 84
+        },
+        "1": {
+          "households": 1352,
+          "persons": 2550,
+          "psu_cells": 65
+        },
+        "2": {
+          "households": 1343,
+          "persons": 2663,
+          "psu_cells": 66
+        },
+        "3": {
+          "households": 1485,
+          "persons": 2896,
+          "psu_cells": 78
+        },
+        "4": {
+          "households": 1299,
+          "persons": 2516,
+          "psu_cells": 71
+        }
+      },
+      "seed": 2026120205,
+      "smallest_to_largest_persons": 0.7226
+    }
+  },
+  "report_type": "cohort_counts_phase2d",
+  "schema_version": 1,
+  "scope": "aggregate counts over development panels only; no outcome statistic"
+}

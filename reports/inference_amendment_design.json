@@ -1,0 +1,454 @@
+{
+  "acceptance_criteria": {
+    "alpha": 0.05,
+    "cell_hard_fail": "estimated rate > 0.080",
+    "cell_pass": "estimated rate <= 0.065 and Wilson 95% upper bound <= 0.085",
+    "familywise_pass": "the same cell rule applied to pmat(any Holm rejection among true nulls) in every scenario x truth with at least one true null; at least 90% of cells pass and none is a hard fail",
+    "group_pass": "at least 90% of null cells pass and no null cell is a hard fail",
+    "monte_carlo": "every rate is reported with its Monte Carlo SE and Wilson 95% interval; no rate is accepted on its point estimate alone",
+    "usefulness": "moderate-tail PSU scenario power under T1 of at least 0.50 (reported; a calibrated but underpowered method is flagged, not rejected)"
+  },
+  "alternative_definition": "error scales (relative to the comparator's 1.0): full 0.5, actuarial 0.6, nonlinear 0.35 under T1; full 0.5 and nonlinear 0.5 under T2 (linear = actuarial = 1.0); model ranking noise 0.3 times the historical noise under T1",
+  "candidate_methods": {
+    "descriptive": "D: no formal rejection; effect sizes only (the fallback when no candidate is calibrated)",
+    "lin_t": "B: linearized stratified-PSU variance of the ratio statistic, Student-t reference on PSUs - strata degrees of freedom",
+    "rw_full": "H4 only: the Phase 2C person-level Rao-Wu procedure that recomputes ranking, capacity, ties and denominator in every replicate",
+    "rw_mean": "A (improved null centering): Rao-Wu PSU bootstrap, deviations centered at the replicate mean",
+    "rw_obs": "A (baseline convention): Rao-Wu PSU bootstrap, deviations centered at the observed statistic",
+    "wild": "C: null-imposed stratified Rademacher wild-cluster multiplier on stratum-centered PSU scores, percentile p-value",
+    "wild_t": "C: as wild, studentized per replicate (bootstrap-t)"
+  },
+  "caveat": "synthetic validation does not prove validity for the actual MEPS population",
+  "computational_budget": {
+    "note": "bounded; no additional scenarios or methods are added after the final run",
+    "thread_caps": "OMP/OPENBLAS/MKL = 1",
+    "workers": 2
+  },
+  "dependence_structures": {
+    "hh": "household noise share 0.4, no PSU component",
+    "independent": "no household or PSU effect, no clustered noise",
+    "note": "noise components are drawn independently per model, so the loss differential has a mean-zero PSU random effect",
+    "psu": "household 0.3 + PSU 0.3 noise shares, PSU outcome effect sd 0.5, stratum effect sd 0.3",
+    "strong_psu": "household 0.2 + PSU 0.5, PSU outcome effect sd 0.8"
+  },
+  "design": {
+    "household_sizes": "1-6 persons, unequal",
+    "households_per_psu": "lognormal(log 12, 0.6) clipped to [3, 80] (15 when equal sizes)",
+    "persons": "about 6,500 (comparable to one holdout panel); file order randomized",
+    "psus_per_stratum": "2,3,4,5 with probabilities 0.3,0.4,0.2,0.1 (3 when equal sizes; 1 with the stated probability in the singleton scenario)",
+    "strata": 60
+  },
+  "design_digest_sha256": "4308268e34e22f4649f04afe794ddc0137742394122f972ed7d64b6eaf60d907",
+  "document": "inference_amendment_design",
+  "familywise": "Holm at 0.05 over H1-H4 using the p-values of the same method (and, for the selected combination, the selected method per group); evaluated under the global null T0 and the partial null T2 (H2 and H4 true nulls); also the Phase 2C robust_both rule",
+  "null_definition": "models with equal error scale have exactly equal expected squared error (noise is independent of the outcome with mean zero); rankings with equal noise scale are exchangeable so the expected capture difference is exactly zero, also under tied (discretized) scores",
+  "purpose": "choose, from a small prespecified set, an inference procedure for H1-H4 under PSU dependence, using synthetic data only",
+  "reference_rules": {
+    "hh_full": "Phase 2C household-cluster bootstrap, person-level, centered, B = 299 here",
+    "robust_both": "Phase 2C 'robust' label rule: a hypothesis is robustly rejected only if hh_full and rw_full both reject after Holm",
+    "rw_full": "Phase 2C Rao-Wu PSU robustness analysis, person-level, B = 299 here"
+  },
+  "replicates": {
+    "development_B": 499,
+    "final_B": 999,
+    "reference_rules_B": 299
+  },
+  "scenarios": {
+    "development": [
+      {
+        "catastrophic_probability": 0.0,
+        "equal_sizes": false,
+        "error_scale": 0.6,
+        "household_effect_sd": 0.6,
+        "household_share": 0.4,
+        "name": "dev_moderate_hh",
+        "psu_effect_sd": 0.0,
+        "psu_share": 0.0,
+        "ranking_levels": null,
+        "ranking_noise_sd": 1.0,
+        "sigma": 1.0,
+        "singleton_fraction": 0.0,
+        "stratum_effect_sd": 0.0,
+        "zero_probability": 0.25
+      },
+      {
+        "catastrophic_probability": 0.0,
+        "equal_sizes": false,
+        "error_scale": 0.6,
+        "household_effect_sd": 0.6,
+        "household_share": 0.3,
+        "name": "dev_moderate_psu",
+        "psu_effect_sd": 0.5,
+        "psu_share": 0.3,
+        "ranking_levels": null,
+        "ranking_noise_sd": 1.0,
+        "sigma": 1.0,
+        "singleton_fraction": 0.0,
+        "stratum_effect_sd": 0.3,
+        "zero_probability": 0.25
+      },
+      {
+        "catastrophic_probability": 0.0,
+        "equal_sizes": false,
+        "error_scale": 0.6,
+        "household_effect_sd": 0.6,
+        "household_share": 0.4,
+        "name": "dev_heavy_hh",
+        "psu_effect_sd": 0.0,
+        "psu_share": 0.0,
+        "ranking_levels": null,
+        "ranking_noise_sd": 1.0,
+        "sigma": 1.6,
+        "singleton_fraction": 0.0,
+        "stratum_effect_sd": 0.0,
+        "zero_probability": 0.25
+      },
+      {
+        "catastrophic_probability": 0.0,
+        "equal_sizes": false,
+        "error_scale": 0.6,
+        "household_effect_sd": 0.6,
+        "household_share": 0.3,
+        "name": "dev_heavy_psu",
+        "psu_effect_sd": 0.5,
+        "psu_share": 0.3,
+        "ranking_levels": null,
+        "ranking_noise_sd": 1.0,
+        "sigma": 1.6,
+        "singleton_fraction": 0.0,
+        "stratum_effect_sd": 0.3,
+        "zero_probability": 0.25
+      },
+      {
+        "catastrophic_probability": 0.0,
+        "equal_sizes": false,
+        "error_scale": 0.6,
+        "household_effect_sd": 0.6,
+        "household_share": 0.4,
+        "name": "dev_extreme_hh",
+        "psu_effect_sd": 0.0,
+        "psu_share": 0.0,
+        "ranking_levels": null,
+        "ranking_noise_sd": 1.0,
+        "sigma": 2.2,
+        "singleton_fraction": 0.0,
+        "stratum_effect_sd": 0.0,
+        "zero_probability": 0.25
+      },
+      {
+        "catastrophic_probability": 0.0,
+        "equal_sizes": false,
+        "error_scale": 0.6,
+        "household_effect_sd": 0.6,
+        "household_share": 0.3,
+        "name": "dev_extreme_psu",
+        "psu_effect_sd": 0.5,
+        "psu_share": 0.3,
+        "ranking_levels": null,
+        "ranking_noise_sd": 1.0,
+        "sigma": 2.2,
+        "singleton_fraction": 0.0,
+        "stratum_effect_sd": 0.3,
+        "zero_probability": 0.25
+      }
+    ],
+    "final": [
+      {
+        "catastrophic_probability": 0.0,
+        "equal_sizes": false,
+        "error_scale": 0.6,
+        "household_effect_sd": 0.6,
+        "household_share": 0.4,
+        "name": "final_moderate_hh",
+        "psu_effect_sd": 0.0,
+        "psu_share": 0.0,
+        "ranking_levels": null,
+        "ranking_noise_sd": 1.0,
+        "sigma": 1.0,
+        "singleton_fraction": 0.0,
+        "stratum_effect_sd": 0.0,
+        "zero_probability": 0.25
+      },
+      {
+        "catastrophic_probability": 0.0,
+        "equal_sizes": false,
+        "error_scale": 0.6,
+        "household_effect_sd": 0.6,
+        "household_share": 0.3,
+        "name": "final_moderate_psu",
+        "psu_effect_sd": 0.5,
+        "psu_share": 0.3,
+        "ranking_levels": null,
+        "ranking_noise_sd": 1.0,
+        "sigma": 1.0,
+        "singleton_fraction": 0.0,
+        "stratum_effect_sd": 0.3,
+        "zero_probability": 0.25
+      },
+      {
+        "catastrophic_probability": 0.0,
+        "equal_sizes": false,
+        "error_scale": 0.6,
+        "household_effect_sd": 0.6,
+        "household_share": 0.4,
+        "name": "final_heavy_hh",
+        "psu_effect_sd": 0.0,
+        "psu_share": 0.0,
+        "ranking_levels": null,
+        "ranking_noise_sd": 1.0,
+        "sigma": 1.6,
+        "singleton_fraction": 0.0,
+        "stratum_effect_sd": 0.0,
+        "zero_probability": 0.25
+      },
+      {
+        "catastrophic_probability": 0.0,
+        "equal_sizes": false,
+        "error_scale": 0.6,
+        "household_effect_sd": 0.6,
+        "household_share": 0.3,
+        "name": "final_heavy_psu",
+        "psu_effect_sd": 0.5,
+        "psu_share": 0.3,
+        "ranking_levels": null,
+        "ranking_noise_sd": 1.0,
+        "sigma": 1.6,
+        "singleton_fraction": 0.0,
+        "stratum_effect_sd": 0.3,
+        "zero_probability": 0.25
+      },
+      {
+        "catastrophic_probability": 0.0,
+        "equal_sizes": false,
+        "error_scale": 0.6,
+        "household_effect_sd": 0.6,
+        "household_share": 0.4,
+        "name": "final_extreme_hh",
+        "psu_effect_sd": 0.0,
+        "psu_share": 0.0,
+        "ranking_levels": null,
+        "ranking_noise_sd": 1.0,
+        "sigma": 2.2,
+        "singleton_fraction": 0.0,
+        "stratum_effect_sd": 0.0,
+        "zero_probability": 0.25
+      },
+      {
+        "catastrophic_probability": 0.0,
+        "equal_sizes": false,
+        "error_scale": 0.6,
+        "household_effect_sd": 0.6,
+        "household_share": 0.3,
+        "name": "final_extreme_psu",
+        "psu_effect_sd": 0.5,
+        "psu_share": 0.3,
+        "ranking_levels": null,
+        "ranking_noise_sd": 1.0,
+        "sigma": 2.2,
+        "singleton_fraction": 0.0,
+        "stratum_effect_sd": 0.3,
+        "zero_probability": 0.25
+      },
+      {
+        "catastrophic_probability": 0.0,
+        "equal_sizes": false,
+        "error_scale": 0.6,
+        "household_effect_sd": 0.0,
+        "household_share": 0.0,
+        "name": "final_independent_heavy",
+        "psu_effect_sd": 0.0,
+        "psu_share": 0.0,
+        "ranking_levels": null,
+        "ranking_noise_sd": 1.0,
+        "sigma": 1.6,
+        "singleton_fraction": 0.0,
+        "stratum_effect_sd": 0.0,
+        "zero_probability": 0.25
+      },
+      {
+        "catastrophic_probability": 0.0,
+        "equal_sizes": true,
+        "error_scale": 0.6,
+        "household_effect_sd": 0.6,
+        "household_share": 0.3,
+        "name": "final_equal_sizes_psu_heavy",
+        "psu_effect_sd": 0.5,
+        "psu_share": 0.3,
+        "ranking_levels": null,
+        "ranking_noise_sd": 1.0,
+        "sigma": 1.6,
+        "singleton_fraction": 0.0,
+        "stratum_effect_sd": 0.3,
+        "zero_probability": 0.25
+      },
+      {
+        "catastrophic_probability": 0.0,
+        "equal_sizes": false,
+        "error_scale": 0.6,
+        "household_effect_sd": 0.6,
+        "household_share": 0.2,
+        "name": "final_strong_psu_heavy",
+        "psu_effect_sd": 0.8,
+        "psu_share": 0.5,
+        "ranking_levels": null,
+        "ranking_noise_sd": 1.0,
+        "sigma": 1.6,
+        "singleton_fraction": 0.0,
+        "stratum_effect_sd": 0.3,
+        "zero_probability": 0.25
+      },
+      {
+        "catastrophic_probability": 0.0,
+        "equal_sizes": false,
+        "error_scale": 0.6,
+        "household_effect_sd": 0.6,
+        "household_share": 0.3,
+        "name": "final_ties_psu_heavy",
+        "psu_effect_sd": 0.5,
+        "psu_share": 0.3,
+        "ranking_levels": 20,
+        "ranking_noise_sd": 1.0,
+        "sigma": 1.6,
+        "singleton_fraction": 0.0,
+        "stratum_effect_sd": 0.3,
+        "zero_probability": 0.25
+      },
+      {
+        "catastrophic_probability": 0.01,
+        "equal_sizes": false,
+        "error_scale": 0.6,
+        "household_effect_sd": 0.6,
+        "household_share": 0.3,
+        "name": "final_sparse_highcost_psu",
+        "psu_effect_sd": 0.5,
+        "psu_share": 0.3,
+        "ranking_levels": null,
+        "ranking_noise_sd": 1.0,
+        "sigma": 1.0,
+        "singleton_fraction": 0.0,
+        "stratum_effect_sd": 0.3,
+        "zero_probability": 0.6
+      },
+      {
+        "catastrophic_probability": 0.0,
+        "equal_sizes": false,
+        "error_scale": 0.6,
+        "household_effect_sd": 0.6,
+        "household_share": 0.3,
+        "name": "final_singleton_strata_heavy",
+        "psu_effect_sd": 0.5,
+        "psu_share": 0.3,
+        "ranking_levels": null,
+        "ranking_noise_sd": 1.0,
+        "sigma": 1.6,
+        "singleton_fraction": 0.08,
+        "stratum_effect_sd": 0.3,
+        "zero_probability": 0.25
+      }
+    ],
+    "new_in_final_only": [
+      "final_independent_heavy",
+      "final_equal_sizes_psu_heavy",
+      "final_strong_psu_heavy",
+      "final_ties_psu_heavy",
+      "final_sparse_highcost_psu",
+      "final_singleton_strata_heavy"
+    ]
+  },
+  "schema_version": 1,
+  "seeds": {
+    "development_base": 2026120401,
+    "final_base": 2026120501,
+    "per_simulation": "SeedSequence([base, scenario_index, truth_index, simulation_index])",
+    "phase_2c_simulation_seed": 2026120203
+  },
+  "selection_rule": {
+    "choose": "among kept methods choose the highest mean T1 power over development scenarios (ties within 0.03: the simpler method in the order lin_t, wild, wild_t, rw_obs, rw_mean, rw_full)",
+    "data": "development summary only (dev seeds, dev scenarios)",
+    "groups": {
+      "H1_H3": [
+        "lin_t",
+        "wild",
+        "wild_t",
+        "rw_obs",
+        "rw_mean"
+      ],
+      "H4": [
+        "lin_t",
+        "wild",
+        "wild_t",
+        "rw_obs",
+        "rw_mean",
+        "rw_full"
+      ]
+    },
+    "none_kept": "no formal procedure for that group: report descriptive effect sizes only",
+    "screen": "keep a method if, in every development scenario, the mean type-I error of the group's true-null hypotheses under T0 is <= 0.075 and the T0 familywise error of the method applied to all four hypotheses is <= 0.075"
+  },
+  "separation": "development scenarios and seeds are never reused in the final run; final results are not used to change the selection",
+  "simulations": {
+    "development": {
+      "T0_global_null": 250,
+      "T1_all_alternative": 150,
+      "T2_partial_null": 200
+    },
+    "final": {
+      "T0_global_null": 600,
+      "T1_all_alternative": 200,
+      "T2_partial_null": 400
+    }
+  },
+  "statistics": {
+    "H1_H3": "mean paired squared-error difference (comparator - candidate); theta > 0 iff RMSE(comparator) > RMSE(candidate); unit PSU within stratum",
+    "H4": "top-5% capture difference (model - historical); aggregate candidates condition on fixed top-k sets, rw_full recomputes"
+  },
+  "tails": {
+    "extreme": 2.2,
+    "heavy": 1.6,
+    "moderate": 1.0,
+    "note": "lognormal shape; zero probability 0.25 except the sparse scenario"
+  },
+  "truths": {
+    "T0_global_null": {
+      "ranking_factor": 1.0,
+      "scale_factors": {
+        "actuarial": 1.0,
+        "full": 1.0,
+        "linear": 1.0,
+        "nonlinear": 1.0,
+        "reduced": 1.0
+      },
+      "true_nulls": [
+        "H1",
+        "H2",
+        "H3",
+        "H4"
+      ]
+    },
+    "T1_all_alternative": {
+      "ranking_factor": 0.3,
+      "scale_factors": {
+        "actuarial": 0.6,
+        "full": 0.5,
+        "linear": 1.0,
+        "nonlinear": 0.35,
+        "reduced": 1.0
+      },
+      "true_nulls": []
+    },
+    "T2_partial_null": {
+      "ranking_factor": 1.0,
+      "scale_factors": {
+        "actuarial": 1.0,
+        "full": 0.5,
+        "linear": 1.0,
+        "nonlinear": 0.5,
+        "reduced": 1.0
+      },
+      "true_nulls": [
+        "H2",
+        "H4"
+      ]
+    }
+  }
+}

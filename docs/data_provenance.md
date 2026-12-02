@@ -185,3 +185,11 @@ Default admission is `exclude`; see `variable_dictionary.md`.
 | Unresolved | revision history; checksum provenance beyond first retrieval; observed counts; reserved-code usage in expenditure fields |
 | Phase 2B (done) | documented and observed structure reconciled on the development panels only (`reports/structural_verification.md`) |
 | Frozen | **none** |
+
+## 7. Phase 2C provenance additions
+
+The frozen specification records SHA-256 values for the registry, data sources,
+price-index configuration, documentation checksums, data manifest, structural
+report, aggregate cohort counts, synthetic inference validation, the proposed
+specification and `requirements.lock`. HC-257 remains sealed; no holdout record
+was extracted, parsed or inspected.

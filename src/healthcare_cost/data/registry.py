@@ -35,6 +35,11 @@ POLICIES = frozenset(
     }
 )
 SENSITIVITY_POLICIES = ("demographic_sensitivity", "condition_flag_sensitivity")
+# Derived policies are *subsets of an existing policy*, defined by explicit removals
+# (Phase 2C). They add no variable and no per-variable membership, so a variable
+# can never enter a derived policy that its base policy does not admit.
+DERIVED_POLICY_NAMES = frozenset({"demographic_ablation", "no_prior_year_expenditure"})
+DOLLAR_UNITS_PREFIX = "nominal US dollars"
 INFORMATION_TIMING = frozenset(
     {
         "time_invariant",
@@ -243,6 +248,8 @@ def validate_registry(
             if len(set(names)) != len(list(names)):
                 bad(f"layout for {panel} contains duplicate names")
 
+    _check_derived_policies(registry, bad)
+
     if problems:
         raise RegistryError(problems)
 
@@ -328,3 +335,119 @@ def admitted_names(registry: Mapping[str, Any], policy: str) -> tuple[str, ...]:
             if policy in v["policy_membership"]
         )
     )
+
+
+def _check_derived_policies(registry: Mapping[str, Any], bad: Any) -> None:
+    derived = registry.get("derived_policies")
+    if derived is None:
+        return
+    if not isinstance(derived, Mapping):
+        bad("derived_policies must be an object")
+        return
+    by_name = {v["harmonized_name"]: v for v in registry["variables"]}
+    if set(derived) - DERIVED_POLICY_NAMES:
+        bad(f"unknown derived policies: {sorted(set(derived) - DERIVED_POLICY_NAMES)}")
+    for name, spec in derived.items():
+        where = f"derived_policies.{name}"
+        if name in POLICIES:
+            bad(f"{where}: derived policy name collides with a base policy")
+        base = spec.get("base")
+        removals = spec.get("remove")
+        if base not in POLICIES or not isinstance(removals, list) or not removals:
+            bad(f"{where}: needs a valid 'base' and a non-empty 'remove' list")
+            continue
+        members = {n for n, v in by_name.items() if base in v["policy_membership"]}
+        if len(set(removals)) != len(removals) or not set(removals) <= members:
+            bad(f"{where}: 'remove' must list distinct members of base '{base}'")
+            continue
+        rule = spec.get("remove_rule")
+        if rule == "units_prefix":
+            expected = {
+                n
+                for n in members
+                if str(by_name[n]["units"]).startswith(DOLLAR_UNITS_PREFIX)
+            }
+            if set(removals) != expected:
+                bad(
+                    f"{where}: removals must equal every {base} member whose "
+                    f"units start with {DOLLAR_UNITS_PREFIX!r}"
+                )
+        elif rule != "explicit":
+            bad(f"{where}: remove_rule must be 'units_prefix' or 'explicit'")
+    if "demographic_ablation" in derived and set(
+        derived["demographic_ablation"].get("remove", [])
+    ) != {"AGEY1X", "REGIONY1", "SEX"}:
+        bad("demographic_ablation must remove exactly age, sex and region")
+
+
+def policy_members(registry: Mapping[str, Any], policy: str) -> tuple[str, ...]:
+    """Members of a base *or derived* policy (sorted)."""
+    if policy in POLICIES:
+        return admitted_names(registry, policy)
+    derived = registry.get("derived_policies", {})
+    if policy not in derived:
+        raise ValueError(f"unknown policy: {policy}")
+    spec = derived[policy]
+    removed = set(spec["remove"])
+    return tuple(n for n in admitted_names(registry, spec["base"]) if n not in removed)
+
+
+# Names that can never be model inputs, whatever a registry claims.
+_FORBIDDEN_PREDICTOR_ROLES = frozenset(
+    {"outcome", "survey_design", "identifier", "cohort_definition", "audit"}
+)
+
+
+def verify_policy_isolation(registry: Mapping[str, Any], policy: str) -> dict[str, Any]:
+    """Check that ``policy`` admits only timing-safe predictors; return a summary.
+
+    Raises :class:`RegistryError` if any member is an identifier, survey-design
+    variable, cohort variable, outcome, second-year (or later) variable, an
+    unresolved-timing variable (unless the policy is the explicit
+    ``condition_flag_sensitivity`` sensitivity) or a fairness-audit variable.
+    """
+    by_name = {v["harmonized_name"]: v for v in registry["variables"]}
+    names = policy_members(registry, policy)
+    problems: list[str] = []
+    for name in names:
+        v = by_name[name]
+        if v["role"] in _FORBIDDEN_PREDICTOR_ROLES:
+            problems.append(f"{name}: role {v['role']} cannot be a model input")
+        if v["reference_period"] not in ADMISSIBLE_PERIODS:
+            problems.append(f"{name}: reference period {v['reference_period']}")
+        if v["forecast_origin_status"] == "timing_unresolved" and (
+            policy != "condition_flag_sensitivity"
+        ):
+            problems.append(f"{name}: timing unresolved")
+        if v["information_timing"] == "not_a_predictor_input":
+            problems.append(f"{name}: not a predictor input")
+        if v["admission"] not in {"admit", "sensitivity_only"}:
+            problems.append(f"{name}: admission {v['admission']}")
+        if policy != "fairness_audit" and v["admission"] == "audit_only":
+            problems.append(f"{name}: audit-only variable in a modeling policy")
+    if problems:
+        raise RegistryError(problems)
+    return {
+        "policy": policy,
+        "n_variables": len(names),
+        "n_unresolved_timing": sum(
+            by_name[n]["forecast_origin_status"] == "timing_unresolved" for n in names
+        ),
+    }
+
+
+def feature_set(registry: Mapping[str, Any], policy: str) -> tuple[str, ...]:
+    """The complete model-input set of an *evaluated* feature policy (sorted).
+
+    ``primary``, ``demographic_ablation`` and ``no_prior_year_expenditure`` are
+    self-contained.  ``demographic_sensitivity`` memberships already include the
+    primary variables.  ``condition_flag_sensitivity`` memberships hold only the
+    additional condition flags, so its feature set is primary plus those flags.
+    ``fairness_audit`` is never a feature set.
+    """
+    if policy == "fairness_audit":
+        raise ValueError("fairness_audit variables are never model inputs")
+    members = set(policy_members(registry, policy))
+    if policy == "condition_flag_sensitivity":
+        members |= set(admitted_names(registry, "primary"))
+    return tuple(sorted(members))

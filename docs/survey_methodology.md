@@ -145,3 +145,23 @@ PSU clustering and weighting. For estimand A it is reported as sample-conditiona
 inference, with a PSU-within-stratum (Rao-Wu rescaled) bootstrap as a required
 robustness check; estimands B and C use design-based linearization or the
 Rao-Wu bootstrap.
+
+## 6. Phase 2C: pooling, lonely PSUs and bootstrap inference [FROZEN]
+
+* **Pooling (D2).** Estimator A (composite totals, w = 0.5 LONGWT) is used for
+  aggregates; estimator B (equal-weighted mean of within-panel-normalized means)
+  for means and mean losses; pooled RMSE = sqrt(mean of panel MSEs). There is no
+  AHRQ rule for pooling LONGWT and none is claimed; a pooled total is not a
+  single calendar-year national estimate. `(VARSTR, VARPSU)` cells shared by the
+  two panels are one cluster.
+* **Lonely PSU (D6).** Secondary linearization variance uses the "average" rule
+  (each lonely stratum gets the mean contribution of the non-lonely strata) with a
+  "centered" sensitivity. A lone PSU is never treated as a certainty unit and
+  never silently given zero variance; the estimator raises an error if every
+  stratum is lonely. AHRQ guidance on single-PSU strata was not found in the
+  retrieved documentation.
+* **Bootstrap (D4).** The household bootstrap is not a complete survey variance
+  estimator. Synthetic validation (reports/inference_synthetic_validation.json)
+  shows it is anti-conservative under positive PSU-level dependence; the
+  stratum-aware Rao-Wu PSU analysis is required and a rejection is labeled
+  "robust" only if both reject.

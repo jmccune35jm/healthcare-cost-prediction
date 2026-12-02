@@ -262,3 +262,18 @@ question cannot be resolved from public data and remains a stated limitation.
 **Expenditure top-coding:** no top-coding or perturbation indicator was found in
 the documentation or the layouts; the question is unresolved and is not
 investigated by looking at expenditure extremes.
+
+## 9. Phase 2C: frozen eligibility [FROZEN in research_specification_v1]
+
+* **Estimand A:** `YEARIND == 1 and LONGWT > 0 and TOTEXPY1 applicable and TOTEXPY2
+  applicable` (R3 with an applicability guard). No ALL5RDS requirement and no
+  complete-case rule on predictors.
+* **Estimands B/C:** the A rule intersected with R7, `ALL5RDS == 1 or (DIED == 1 and
+  YEARIND == 1)`. AHRQ documents a weighted population only for `ALL5RDS == 1`, so
+  R7 has no external total; the `ALL5RDS == 1` sensitivity cohort is pre-specified.
+* A reserved or negative expenditure code is never recoded to zero.
+* Future-dependent criteria are listed per cohort in the specification.
+* A common-population analysis (A on BC, B on A) separates the eligibility effect
+  from the weighting effect; no inference is attached to it.
+* Structural counts (aggregate only) are in `reports/cohort_counts_phase2c.json`
+  and in the specification.

@@ -99,3 +99,12 @@ freeze or a tag. The original procedure follows for reference.
 * One scoring of the final holdout with frozen specifications; deviations and any
   prior exposure disclosed; presentation notebooks and report.
 * Release preparation (tag, README results section) only with approval.
+
+## Phase 2C - Specification freeze (done; awaiting review)
+
+Delivered: cohort and pooling rules, bootstrap inference with synthetic validation,
+lonely-PSU module, high-cost conventions, frozen specification v1, integrity
+verification, local annotated tag `research-spec-v1`. Not done by design: EDA,
+modeling, any holdout access, remote or push. Recommended Phase 3 (pipeline and
+features) starts with the model-development protocol freeze (grids, run order),
+development panels only.

@@ -835,7 +835,8 @@ def build_registry(layout_texts: Mapping[str, str]) -> dict[str, Any]:
         }
     registry = {
         "schema_version": SCHEMA_VERSION,
-        "status": "proposed_not_frozen",
+        "status": "frozen",
+        "frozen_by": "research_specification_v1 (initial research-design freeze, Phase 2C)",
         "default_admission": "exclude",
         "unlisted_variables_policy": "exclude",
         "panels": panels,
@@ -855,6 +856,29 @@ def build_registry(layout_texts: Mapping[str, str]) -> dict[str, Any]:
             "evaluated only as a pre-specified sensitivity.",
             "fairness_audit": "Race, ethnicity, language and nativity used only to stratify "
             "evaluation; never model inputs.",
+        },
+        "derived_policies": {
+            "demographic_ablation": {
+                "base": "primary",
+                "remove": ["AGEY1X", "REGIONY1", "SEX"],
+                "remove_rule": "explicit",
+                "purpose": "Pre-specified sensitivity: the primary policy without age, sex "
+                "and region together (they are removed as a block, never singly).",
+            },
+            "no_prior_year_expenditure": {
+                "base": "primary",
+                "remove": sorted(
+                    e["harmonized_name"]
+                    for e in entries
+                    if "primary" in e["policy_membership"]
+                    and str(e["units"]).startswith("nominal US dollars")
+                ),
+                "remove_rule": "units_prefix",
+                "purpose": "Reduced policy for hypothesis H1: removes EVERY expenditure-derived "
+                "(dollar-valued) first-year variable of the primary policy. First-year "
+                "utilization counts, health status, insurance and demographics are retained "
+                "unless documented otherwise.",
+            },
         },
         "variables": entries,
     }

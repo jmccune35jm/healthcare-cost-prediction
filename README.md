@@ -9,15 +9,18 @@ financial forecasting from publicly available longitudinal survey data.
 no causal, regulatory-compliance or production-readiness claims, and uses no
 employer data, proprietary data or protected health information.
 
-## Status: Phase 1 (foundations)
+## Status: Phase 2C (specification frozen; no empirical results)
 
-Phase 1 contains **only pure mathematical utilities tested on synthetic inputs**,
-plus governance documents. No empirical dataset has been downloaded, inspected or
-modeled, and **there are no empirical results**. Hypotheses and the dataset
-partition are provisional; see [`docs/research_protocol.md`](docs/research_protocol.md).
+Phase 1 delivered pure mathematical utilities tested on synthetic inputs. Phases 2A-2C
+verified data provenance, performed structural (aggregate-only) checks on the two
+development panels and froze the initial research design
+([`docs/specification_freeze_v1.md`](docs/specification_freeze_v1.md),
+`configs/research_specification_v1.json`). **No expenditure statistic, model or
+holdout result exists**: the holdout (HC-257) is sealed and unopened, and no model has
+been fitted. Hypotheses are fixed in the frozen specification; see
+[`docs/research_protocol.md`](docs/research_protocol.md).
 
-Proposed data (unverified, not yet used): AHRQ Medical Expenditure Panel Survey
-(MEPS) panels - see [`docs/data_provenance.md`](docs/data_provenance.md).
+Data: AHRQ Medical Expenditure Panel Survey (MEPS) longitudinal files (data are not committed) - see [`docs/data_provenance.md`](docs/data_provenance.md).
 
 ## Contents
 

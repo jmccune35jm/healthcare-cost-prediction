@@ -284,3 +284,12 @@ text are recorded in the Phase 2A commit message, not here.
 | - | - | - | - | - | - | - |
 
 Phase 2B changes to PROVISIONAL text (condition flags moved out of the primary policy; price index retrieved; design B-prime recorded as approved) are recorded in the Phase 2B commit message; nothing was frozen.
+
+## 13. Phase 2C: specification freeze
+
+The initial research-design freeze is recorded in `docs/specification_freeze_v1.md`
+and `configs/research_specification_v1.json`. Hypotheses H1-H4 (Holm, alpha 0.05),
+H5 (descriptive), the cohorts, feature policies, inference, thresholds and
+governance are frozen; hyperparameter grids, uncertainty modeling and the final
+holdout protocol are deferred to later versioned protocols. Amendments must be
+separate, versioned and approved.

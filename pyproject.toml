@@ -59,3 +59,5 @@ select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "C4", "PT", "RUF"]
 "src/healthcare_cost/data/specification.py" = ["E501"]
 # Compound synthetic-fixture assertions and broad ValueError checks are intentional.
 "tests/test_phase2b_structural.py" = ["PT011", "PT018"]
+"tests/test_phase2c_*.py" = ["PT011", "PT018"]
+"src/healthcare_cost/data/specification_v1.py" = ["E501"]

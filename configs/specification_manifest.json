@@ -1,0 +1,24 @@
+{
+  "amendments": [],
+  "document": "specification_manifest",
+  "rule": "every specification version is immutable; a change is a new versioned, approved amendment file registered here",
+  "schema_version": 1,
+  "specifications": [
+    {
+      "digest_sha256": "a45f36c4fdc4dbf85a71f651a188b1c8669f4ae67daf7e152f60903caa9536e4",
+      "file_sha256": "7f8bbe36e6f86e693ee145df79031d6f695deb4ddea13d44f03a41d7d374da77",
+      "path": "configs/research_specification_proposed.json",
+      "status": "PROPOSED",
+      "superseded_by": "v1",
+      "version": "v1-proposed"
+    },
+    {
+      "digest_sha256": "114f2a421ac0683a26de3322962b7c5978ca82485ec3d811aaa673cccc380846",
+      "file_sha256": "aaca3d9755f12fa81ab34ca223147bfd9f8985e1849912395ed20851e1bad868",
+      "freeze_tag": "research-spec-v1",
+      "path": "configs/research_specification_v1.json",
+      "status": "FROZEN",
+      "version": "v1"
+    }
+  ]
+}

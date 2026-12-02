@@ -308,7 +308,7 @@ No simulation fitting or empirical risk estimation occurs in Phase 2A.
 * **Accounting identities.** `TOTPTR = PRV + TRI` and `TOTOTH = OFD + STL + OSR`
   hold exactly in both development files. `TOTEXP = sum of the ten sources` holds
   for most persons; a minority of records differ by at most 4 dollars
-  (consistent with rounding of whole-dollar components; the cause was not investigated). Only counts and the maximum absolute discrepancy are
+  (cause unresolved; see the Phase 2C correction at the end of this document). Only counts and the maximum absolute discrepancy are
   reported.
 * **Outcome applicability.** `TOTEXPY2` carries the reserved code -1 exactly for
   persons with YEARIND = 2 and is applicable for YEARIND = 1 and 3. No
@@ -325,3 +325,17 @@ No simulation fitting or empirical risk estimation occurs in Phase 2A.
 * The items deferred in Sec. 6 are resolved except the single-PSU rule, which is a
   documented proposal awaiting a decision, and the model-family and Tweedie-power
   choices, which remain Phase 3-4 work on development data only.
+
+## Phase 2C corrections and freeze [FROZEN in research_specification_v1]
+
+* **Accounting discrepancy (corrects an earlier statement).** The earlier remark that the
+  TOTEXP versus sum-of-sources differences are "consistent with rounding" is
+  withdrawn. The retrieved documentation was searched and does not explain the
+  differences of at most four dollars; the cause is **unresolved**. The official
+  `TOTEXPY2` is retained as the outcome.
+* Inference, thresholds, capacities, H1-H5 and the model-selection chain are fixed
+  in `docs/specification_freeze_v1.md` and the specification. The proposal's
+  10,000 replicates, BCa interval and sign-flip sensitivity are superseded by
+  20,000 replicates, percentile intervals (unadjusted) and the required Rao-Wu
+  PSU robustness analysis; the sign-flip sensitivity is not part of the freeze.
+* The development 95th percentile is **not** computed in Phase 2C.

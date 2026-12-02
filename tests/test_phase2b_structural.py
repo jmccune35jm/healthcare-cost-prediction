@@ -990,7 +990,7 @@ def _spec() -> dict:
 
 
 def test_specification_is_proposed_not_frozen_and_digest_verifies() -> None:
-    from healthcare_cost.data.specification import build_specification, canonical_digest
+    from healthcare_cost.data.specification import canonical_digest
 
     spec = _spec()
     assert spec["status"] == "PROPOSED"
@@ -999,8 +999,13 @@ def test_specification_is_proposed_not_frozen_and_digest_verifies() -> None:
     assert spec["fully_specified"] is False
     assert spec["integrity"]["is_freeze_digest"] is False
     assert spec["integrity"]["spec_digest_sha256"] == canonical_digest(spec)
-    # regenerating from the committed artifacts reproduces the file exactly
-    assert build_specification(ROOT) == spec
+    # Phase 2C preserves the original proposed specification byte-for-byte: it is
+    # a historical record and is no longer regenerated from the (since amended)
+    # registry, so its digest is pinned instead.
+    assert (
+        spec["integrity"]["spec_digest_sha256"]
+        == "a45f36c4fdc4dbf85a71f651a188b1c8669f4ae67daf7e152f60903caa9536e4"
+    )
 
 
 def test_specification_language_and_holdout_governance() -> None:

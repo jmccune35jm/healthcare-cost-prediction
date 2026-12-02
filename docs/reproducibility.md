@@ -202,3 +202,12 @@ bounded at 2 for every command above.
 | File | Purpose |
 |---|---|
 | `tests/test_phase2b_structural.py` | default-deny access and holdout denial; fixed-width parsing, record-length and malformed-line handling, identifier text preservation, decimal semantics; eligibility rules, household keys and folds; structural diagnostics (reserved codes, accounting identities) on synthetic panels; absence of forbidden statistics and identifiers in reports; price-index conversion; end-to-end runner on a synthetic tree; registry timing policy; specification digest and consistency with committed artifacts |
+
+## Specification integrity (Phase 2C)
+
+`python -m healthcare_cost.governance.spec_integrity verify` recomputes the frozen
+specification digest and re-hashes every pinned file and statistical module.
+Phase 2C added no dependency (numpy remains the only runtime dependency); scikit-learn
+and statsmodels are approved for later phases but not installed. The inference
+validation is regenerated with `python -m healthcare_cost.inference.validation`
+(synthetic data only, seeds in the specification).

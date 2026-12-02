@@ -104,6 +104,44 @@
     "variables_checked": 142
   },
   "default_admission": "exclude",
+  "derived_policies": {
+    "demographic_ablation": {
+      "base": "primary",
+      "purpose": "Pre-specified sensitivity: the primary policy without age, sex and region together (they are removed as a block, never singly).",
+      "remove": [
+        "AGEY1X",
+        "REGIONY1",
+        "SEX"
+      ],
+      "remove_rule": "explicit"
+    },
+    "no_prior_year_expenditure": {
+      "base": "primary",
+      "purpose": "Reduced policy for hypothesis H1: removes EVERY expenditure-derived (dollar-valued) first-year variable of the primary policy. First-year utilization counts, health status, insurance and demographics are retained unless documented otherwise.",
+      "remove": [
+        "DVTEXPY1",
+        "ERTEXPY1",
+        "HHAEXPY1",
+        "HHNEXPY1",
+        "IPTEXPY1",
+        "OBVEXPY1",
+        "OPTEXPY1",
+        "OTHEXPY1",
+        "RXEXPY1",
+        "TOTEXPY1",
+        "TOTMCDY1",
+        "TOTMCRY1",
+        "TOTOTHY1",
+        "TOTPRVY1",
+        "TOTSLFY1",
+        "TOTTRIY1",
+        "TOTVAY1",
+        "TOTWCPY1",
+        "VISEXPY1"
+      ],
+      "remove_rule": "units_prefix"
+    }
+  },
   "exclusion_rules": [
     {
       "pattern": "(?:Y2|YR2)(?:X|F|C)?(?:_M\\d{2})?$",
@@ -131,6 +169,7 @@
       "rule_id": "R5_identifiers"
     }
   ],
+  "frozen_by": "research_specification_v1 (initial research-design freeze, Phase 2C)",
   "panels": {
     "HC-244": {
       "documented_record_length": 7756,
@@ -173,7 +212,7 @@
     "primary": "Proposed primary feature policy: first-year utilization, expenditure, conditions, health status, insurance, age, sex, region. No race/ethnicity, no socioeconomic variables."
   },
   "schema_version": 1,
-  "status": "proposed_not_frozen",
+  "status": "frozen",
   "unlisted_variables_policy": "exclude",
   "unregistered_documented_variables_default_excluded": {
     "HC-244": 2595,

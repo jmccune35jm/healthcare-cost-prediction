@@ -368,3 +368,11 @@ Still unresolved:
 * New per-variable fields: `information_timing`, `forecast_origin_status`
   (`available_at_round_1_or_2_origin_candidate`, `retrospective_first_year_measure`,
   `timing_unresolved`, `not_applicable`) and `retrospective_update_risk`.
+
+## 9. Phase 2C: frozen policies
+
+The registry status is now `frozen`. Verified counts: primary 54; demographic
+ablation (age, sex, region removed as a block) 51; `no_prior_year_expenditure`
+(every first-year dollar variable removed, utilization counts kept) 35;
+`demographic_sensitivity` 65; `condition_flag_sensitivity` 68 (primary plus the 14
+condition flags). Fairness-audit variables are never model inputs.

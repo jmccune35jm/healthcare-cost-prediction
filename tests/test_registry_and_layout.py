@@ -258,7 +258,7 @@ def test_builder_marks_unavailable_variables_with_synthetic_layouts() -> None:
     assert by_name["TOTEXPY1"]["availability"] == dict.fromkeys(spec.PANELS, True)
     assert by_name["RXEXPY1"]["availability"] == dict.fromkeys(spec.PANELS, False)
     assert by_name["TOTEXPY1"]["documented_reserved_codes"] == [-15, -1]
-    assert built["status"] == "proposed_not_frozen"
+    assert built["status"] == "frozen"
     assert built["panels"]["HC-257"]["documented_variable_count"] == 5
 
 
@@ -270,7 +270,7 @@ def checked_in() -> dict:
 
 def test_checked_in_registry_is_valid_and_not_frozen(checked_in: dict) -> None:
     reg.validate_registry(checked_in)
-    assert checked_in["status"] == "proposed_not_frozen"
+    assert checked_in["status"] == "frozen"
     assert set(checked_in["panels"]) == {"HC-244", "HC-252", "HC-257"}
 
 

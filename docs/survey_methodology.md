@@ -1,4 +1,4 @@
-# Survey Design, Weights and Estimands (Phase 2A proposal)
+# Survey Design, Weights and Estimands (Phase 2A proposal; Phase 2B update in Sec. 5)
 
 **Status: PROPOSED; nothing is frozen.** Tags: **[VERIFIED-DOC]** in official
 documentation retrieved 2026-12-02; **[PROPOSED]**; **[UNRESOLVED]**;
@@ -113,3 +113,35 @@ panel-to-panel variability is described, not tested with an inferential claim.
    two panels (the documentation gives pooling guidance for variance only; the
    treatment of weights for averaging across panels is not stated in the pages
    reviewed). [UNRESOLVED]
+
+## 5. Phase 2B update (structural verification, development panels)
+
+Answers to the Sec. 4 questions from `reports/structural_verification.json`:
+
+1. **LONGWT > 0.** Every record on HC-244 and HC-252 has a positive `LONGWT`, in
+   every YEARIND group. The documented population statement concerns the
+   ALL5RDS = 1 persons; the observed sums reproduce it (311.5 M, 316.7 M).
+2. **Single-PSU strata.** HC-244 has 105 strata and 363 PSUs with **one** stratum
+   containing a single PSU; HC-252 has 105 strata and 257 PSUs with none.
+3. **Cross-panel codes.** All 105 strata occur in both panels and 256
+   (stratum, PSU) pairs are shared. Pooling on `VARSTR`/`VARPSU` (as documented)
+   gives 105 strata and **364** PSUs (30 strata with two PSUs, 75 with three or
+   more, none with one), fewer than the 620 obtained by summing the panels, so a
+   pooled variance estimator must treat a shared PSU as one cluster, and panel
+   estimates are not independent.
+4. **Pooled weights.** The documentation gives no rule for combining `LONGWT`
+   across panels. Proposal: composite weights 0.5 x `LONGWT` for both panels
+   (factors that sum to one; an analogy only), interpreted as an average over the
+   two two-year periods; sensitivity: factors proportional to panel size. Decision
+   required.
+5. **Lonely PSUs.** The documentation gives no rule. Proposal: center a single-PSU
+   stratum at the overall weighted mean (conservative) and report each such
+   stratum. The sealed holdout's design structure has not been examined; the rule
+   is therefore fixed before it is seen. Decision required.
+
+A paired **household bootstrap is not a complete complex-survey variance
+estimator**: it respects within-household dependence but ignores stratification,
+PSU clustering and weighting. For estimand A it is reported as sample-conditional
+inference, with a PSU-within-stratum (Rao-Wu rescaled) bootstrap as a required
+robustness check; estimands B and C use design-based linearization or the
+Rao-Wu bootstrap.

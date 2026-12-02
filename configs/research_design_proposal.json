@@ -142,7 +142,7 @@
   ],
   "inflation": {
     "future_inflation_as_predictor": false,
-    "index_values_retrieved": false,
+    "index_values_retrieved": true,
     "primary": "constant 2024 dollars using PCE-Health (BEA), applied by each variable's own calendar year",
     "sensitivities": [
       "nominal",
@@ -166,6 +166,23 @@
     "secondary": "TOTPRVY2 conditional on a population and coverage definition to be fixed"
   },
   "phase": "2A",
+  "phase_2b_update": {
+    "design_B_prime": "approved by human review; HC-257 sealed; HC-225/HC-234/HC-036 not downloaded",
+    "note": "This Phase 2A file is retained as a historical record; the current proposal is the file named in superseded_by.",
+    "resolved_by_structural_verification": [
+      "LONGWT is positive for every record on HC-244 and HC-252 (all YEARIND groups)",
+      "documented counts reproduced exactly (records, YEARIND, ALL5RDS, DIED, INST, MILITARY, ENTRSRVY, LEFTUS, OTHER)",
+      "price index retrieved: BEA DHLTRG (configs/price_index.json)",
+      "pooled VARSTR/VARPSU structure observed (no single-PSU stratum after pooling)"
+    ],
+    "still_unresolved": [
+      "Round 3 interview window (no date variables in the files)",
+      "timing of annual condition flags (moved out of the primary policy)",
+      "household recurrence across panels",
+      "expenditure top-coding status (none documented)",
+      "pooled-weight rule (composite factors proposed, decision required)"
+    ]
+  },
   "population": {
     "caveat": "conditions on Year-2 presence; eligibility is known only retrospectively",
     "primary": "YEARIND == 1 and LONGWT > 0",
@@ -186,6 +203,7 @@
   "recommended_design": "B_prime",
   "schema_version": 1,
   "status": "proposed_not_frozen",
+  "superseded_by": "configs/research_specification_proposed.json",
   "survey_design": {
     "caveat": "PSUs/strata shared across panels; panels not independent for variance",
     "household_cluster": "DUID",

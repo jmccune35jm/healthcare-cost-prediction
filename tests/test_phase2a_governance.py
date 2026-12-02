@@ -180,7 +180,8 @@ def test_registry_and_config_contain_no_record_level_values() -> None:
         "units", "reference_period", "earliest_availability",
         "documented_reserved_codes", "transformation", "role", "admission",
         "policy_membership", "justification", "leakage_concerns", "permitted_uses",
-        "documentation_reference", "layout",
+        "documentation_reference", "layout", "information_timing",
+            "forecast_origin_status", "retrospective_update_risk",
     }  # fmt: skip
     for entry in registry["variables"]:
         assert set(entry) == allowed_keys

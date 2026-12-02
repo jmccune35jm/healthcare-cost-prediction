@@ -1,0 +1,761 @@
+{
+  "base_checkpoint_phase_2a": "7a2e0c37b39240cb1ac4a61f981fcfca67d2c616",
+  "decisions_required": [
+    "D1 primary cohort rule per estimand (R3 for A, R7 for B/C) or one rule",
+    "D2 pooled composite weights (0.5/0.5 versus proportional to panel size)",
+    "D3 secondary-outcome population (PRVEVY1 == 1 versus alternatives)",
+    "D4 inference procedure for paired comparisons and the robustness requirement",
+    "D5 machine-learning dependency (library) and compute budget",
+    "D6 lonely-PSU rule",
+    "D7 confirmation that annual condition flags stay out of the primary policy",
+    "D8 approval of age, sex and region in the primary policy (Phase 2A item still open)",
+    "D9 form of the development-defined high-cost threshold"
+  ],
+  "design": {
+    "approved_by_human_at_phase_2a_review": true,
+    "calendar_structure": {
+      "P26": [
+        2021,
+        2022
+      ],
+      "P27": [
+        2022,
+        2023
+      ],
+      "P28": [
+        2023,
+        2024
+      ],
+      "outcome_years_strictly_ordered": "2022 < 2023 < 2024",
+      "shared_calendar_years": {
+        "2022": "P26 outcome year = P27 predictor year",
+        "2023": "P27 outcome year = holdout predictor year"
+      }
+    },
+    "claims_not_made": [
+      "strictly prospective evaluation",
+      "fully out-of-time evaluation",
+      "out-of-calendar-period evaluation",
+      "external validation by the P26-to-P27 comparison"
+    ],
+    "datasets": {
+      "HC-244": {
+        "archive": "h244dat.zip",
+        "archive_sha256": "62b534515602f88b197aea547b55bc73ef8b77edf5e92d00e822e9a3c90009ad",
+        "archive_size_bytes": 3369660,
+        "calendar_years": [
+          2021,
+          2022
+        ],
+        "panel": 26,
+        "person_level_access": "authorized_for_structural_verification_and_development",
+        "role": "development"
+      },
+      "HC-252": {
+        "archive": "h252dat.zip",
+        "archive_sha256": "1914e93ef11de514681b2dcaeccbc2eaa81378bc67687556cf0e08c31162f24e",
+        "archive_size_bytes": 3894573,
+        "calendar_years": [
+          2022,
+          2023
+        ],
+        "panel": 27,
+        "person_level_access": "authorized_for_structural_verification_and_development",
+        "role": "development"
+      },
+      "HC-257": {
+        "archive": "h257dat.zip",
+        "archive_sha256": "07727bb87e8400cbf735ee539b738e5eee668ebe010668f3eb3031561b526cb8",
+        "archive_size_bytes": 4593805,
+        "calendar_years": [
+          2023,
+          2024
+        ],
+        "panel": 28,
+        "person_level_access": "sealed_no_extraction_no_parsing_no_inspection",
+        "role": "holdout"
+      }
+    },
+    "description": "HC-244 (Panel 26) and HC-252 (Panel 27) are pooled as development data; HC-257 (Panel 28) is a sealed holdout.",
+    "holdout_label": "later-cohort retrospective holdout with chronologically later outcomes and shared calendar-year exposure",
+    "id": "B_prime",
+    "limitations": [
+      "Only two development outcome years (2022, 2023) and one holdout year (2024): year-level (common-shock) variation is not estimable and performance differences cannot be separated from year effects.",
+      "Whether a real household can appear in two panels is not testable with public identifiers; household-clustered folds protect only within-panel dependence.",
+      "Development panels are pandemic-affected or transitional; the holdout is later (HC-256 doc Sec. 3.1.2).",
+      "All outcome files were released before this study started; the holdout evaluation is retrospective."
+    ],
+    "not_downloaded_and_not_authorized": [
+      "HC-225",
+      "HC-234",
+      "HC-036"
+    ],
+    "p26_to_p27_comparison": {
+      "is_external_validation": false,
+      "procedure": "fit on HC-244 only; score HC-252",
+      "purpose": "development-only sensitivity on temporal degradation",
+      "reason": "HC-252 is also part of the pooled development data, shares calendar year 2022 with HC-244 and shares PSUs/strata with it"
+    }
+  },
+  "document": "research_specification_proposed",
+  "eligibility": {
+    "findings": [
+      "LONGWT is positive for every record on HC-244 and HC-252 (all YEARIND groups), so R1 equals R0 and R3 equals R2 on these files.",
+      "TOTEXPY1 is applicable (not reserved) exactly when YEARIND is 1 or 2 and TOTEXPY2 exactly when YEARIND is 1 or 3: YEARIND=1 is the necessary and sufficient condition for both annual totals to be applicable.",
+      "The documented weighted-population example (LONGWT applied to the ALL5RDS=1 persons) is reproduced by the observed sums of LONGWT (HC-244 311.5 M, HC-252 316.7 M), confirming correct weight parsing.",
+      "Every candidate rule conditions on second-year information (YEARIND, ALL5RDS, DIED); none can be applied at a forecast origin."
+    ],
+    "observed_structural_counts": {
+      "HC-244": {
+        "cohort_reconciliation_matches_documentation": true,
+        "records": 6741,
+        "rule_counts": {
+          "R0_all_records": 6741,
+          "R1_positive_longwt": 6741,
+          "R2_both_years": 6579,
+          "R3_both_years_positive_weight": 6579,
+          "R4_all_five_rounds": 6295,
+          "R5_both_years_no_death": 6512,
+          "R6_documented_all5_or_died_nonentrant": 6446,
+          "R7_documented_all5_or_died_in_both_years": 6362
+        }
+      },
+      "HC-252": {
+        "cohort_reconciliation_matches_documentation": true,
+        "records": 8292,
+        "rule_counts": {
+          "R0_all_records": 8292,
+          "R1_positive_longwt": 8292,
+          "R2_both_years": 8109,
+          "R3_both_years_positive_weight": 8109,
+          "R4_all_five_rounds": 7812,
+          "R5_both_years_no_death": 8048,
+          "R6_documented_all5_or_died_nonentrant": 7957,
+          "R7_documented_all5_or_died_in_both_years": 7873
+        }
+      }
+    },
+    "recommendation": {
+      "decision_required": true,
+      "estimand_A_primary": {
+        "rule": "R3_both_years_positive_weight",
+        "why": "Least restrictive rule under which both the predictor year and the outcome year are defined."
+      },
+      "estimands_B_and_C_primary": {
+        "rule": "R7_documented_all5_or_died_in_both_years",
+        "why": "The documentation's own analytic rule 'ALL5RDS=1 or (DIED=1 and YEARIND=1)'; the weighted-population statement in the documentation is stated for persons with ALL5RDS=1."
+      },
+      "limitation": "All rules select on second-year survival/presence; estimates describe persons observed in both years, not everyone alive at a forecast origin.",
+      "sensitivities": {
+        "S1_estimand_A_on_R7": "report estimand A on the R7 cohort",
+        "S2_all_five_rounds_only": "R4_all_five_rounds (excludes decedents)"
+      }
+    },
+    "rule_definitions": {
+      "R0_all_records": {
+        "description": "Every record on the file (documented: positive annual person weight).",
+        "future_dependencies": [
+          "annual person weight positivity in either year"
+        ],
+        "source": "documentation"
+      },
+      "R1_positive_longwt": {
+        "description": "LONGWT > 0.",
+        "future_dependencies": [
+          "longitudinal weight constructed from whole-panel participation"
+        ],
+        "source": "documentation"
+      },
+      "R2_both_years": {
+        "description": "YEARIND == 1 (in scope in both calendar years).",
+        "future_dependencies": [
+          "presence in the second calendar year"
+        ],
+        "source": "documentation"
+      },
+      "R3_both_years_positive_weight": {
+        "description": "YEARIND == 1 and LONGWT > 0.",
+        "future_dependencies": [
+          "presence in the second calendar year",
+          "longitudinal weight constructed from whole-panel participation"
+        ],
+        "source": "proposed"
+      },
+      "R4_all_five_rounds": {
+        "description": "ALL5RDS == 1 (in scope and data collected in all five rounds).",
+        "future_dependencies": [
+          "participation in rounds 4 and 5",
+          "survival and in-scope status to round 5"
+        ],
+        "source": "documentation"
+      },
+      "R5_both_years_no_death": {
+        "description": "YEARIND == 1 and DIED == 0.",
+        "future_dependencies": [
+          "presence in the second calendar year",
+          "survival through the panel"
+        ],
+        "source": "proposed"
+      },
+      "R6_documented_all5_or_died_nonentrant": {
+        "description": "ALL5RDS == 1 or (ENTRSRVY == 0 and DIED == 1) (AHRQ documentation example).",
+        "future_dependencies": [
+          "participation in rounds 4 and 5",
+          "death during the panel"
+        ],
+        "source": "documentation"
+      },
+      "R7_documented_all5_or_died_in_both_years": {
+        "description": "ALL5RDS == 1 or (DIED == 1 and YEARIND == 1) (AHRQ documentation example).",
+        "future_dependencies": [
+          "participation in rounds 4 and 5",
+          "death during the second year"
+        ],
+        "source": "documentation"
+      }
+    }
+  },
+  "financial_risk_simulation": {
+    "boundaries": [
+      "MEPS total expenditure is not insurer-paid claims or employer liability",
+      "no pricing, underwriting or reserving claim",
+      "survey weights do not define a hypothetical portfolio",
+      "no standard error is attached to D"
+    ],
+    "dependence": {
+      "common_shock": "year-level multiplier S ~ LogNormal(-s^2/2, s^2) with s in {0, 0.02, 0.05, 0.10} as explicit scenarios (not estimable from three panels)",
+      "independence_assumed": false,
+      "within_household": "shared household frailty multiplying mu_i (Gamma, mean 1) and a shared uniform in a Gaussian copula for the occurrence indicators; parameters estimated from development residuals only"
+    },
+    "estimand": "D (hypothetical portfolio)",
+    "excess_of_loss": {
+      "aggregate_stop_loss_attachments": "multiples 1.05, 1.10, 1.25 of the expected aggregate; quantity E[(S_n - A)+]",
+      "per_person_attachments_constant_2024": [
+        25000,
+        50000,
+        100000
+      ],
+      "per_person_quantity": "E[(Y - a)+] per person and ceded share"
+    },
+    "individual_model": "two-part: Bernoulli(p_i) x Gamma(mean mu_i, shape phi), parameters from development out-of-fold fits; a Gamma-only fit describes severity, never total expenditure",
+    "model_uncertainty": "household-bootstrap refits (200) and at least two model families",
+    "portfolio_construction": "resample whole households with replacement from the development cohort to the target number of persons",
+    "portfolio_sizes": [
+      100,
+      1000,
+      10000,
+      100000
+    ],
+    "risk_measures": {
+      "aggregate": "VaR and ES of the simulated portfolio total S_n",
+      "coefficient_of_variation_by_n": "reported to show the common-shock floor",
+      "individual": "VaR and ES of the individual distribution (kept separate)",
+      "levels": [
+        0.9,
+        0.95,
+        0.99
+      ],
+      "never_sum_individual_quantiles": true
+    },
+    "simulation": {
+      "monte_carlo_error": "batch means with 20 batches",
+      "replications": 20000,
+      "seed": 2026120203
+    },
+    "status": "design only; nothing estimated in Phase 2B",
+    "trend_scenarios_per_year": [
+      0.0,
+      0.03,
+      0.06,
+      0.09
+    ]
+  },
+  "freeze_tag": null,
+  "frozen": false,
+  "fully_specified": false,
+  "governance": {
+    "holdout": {
+      "extraction_authorized": false,
+      "mechanism": "default-deny AccessPolicy; a holdout source can never receive a grant under the current policy code",
+      "parsing_authorized": false,
+      "required_to_open": [
+        "human approval of the frozen specification",
+        "a freeze tag",
+        "a reviewed change to the access policy"
+      ],
+      "source": "HC-257",
+      "state": "sealed"
+    },
+    "no_freeze_tag_created": true,
+    "no_remote_push_or_hosted_ci": true
+  },
+  "hypotheses": {
+    "H1": {
+      "candidate": "traditional winner with the full primary policy",
+      "comparator": "the same model class with the prior-spend and utilization block removed",
+      "contrast": "RMSE(comparator) - RMSE(candidate) > 0"
+    },
+    "H2": {
+      "candidate": "best of M2 and M3 chosen on development",
+      "comparator": "M1 (OLS)",
+      "contrast": "RMSE(M1) - RMSE(candidate) > 0"
+    },
+    "H3": {
+      "candidate": "M4 (machine learning)",
+      "comparator": "traditional winner",
+      "contrast": "RMSE(traditional winner) - RMSE(M4) > 0"
+    },
+    "H4": {
+      "candidate": "ranking by predicted conditional mean of the overall winner",
+      "capacity": "k = ceil(0.05 n) computed exactly (top_fraction_count, rule 'ceil'); n = persons with applicable outcome and predictors",
+      "comparator": "ranking by TOTEXPY1",
+      "contrast": "share(candidate) - share(comparator) > 0",
+      "denominator": "sum of realized TOTEXPY2 over all n evaluated persons",
+      "descriptive_only": [
+        "top 1%",
+        "top 10%"
+      ],
+      "metric": "share of realized TOTEXPY2 captured by the top 5% of persons",
+      "ties": "ascending original index (Phase 1 stable rule)"
+    },
+    "H5": "descriptive only (aggregate relative error)",
+    "common_loss": "squared error on constant-dollar outcomes",
+    "confirmatory_family": [
+      "H1",
+      "H2",
+      "H3",
+      "H4"
+    ],
+    "decision_rule_inputs_fixed_before_scoring": [
+      "models and tuning outputs",
+      "all thresholds, k and the Tweedie power",
+      "code version"
+    ],
+    "development_estimates": "reported on out-of-fold predictions as descriptive and selection-biased; never as confirmatory",
+    "direction": "one-sided: the candidate has smaller RMSE (larger captured share for H4) than its comparator",
+    "estimand": "A (unweighted, household-clustered)",
+    "evaluation_sample": "HC-257 (sealed holdout), scored once after freeze",
+    "inference_for_paired_comparisons": {
+      "decision_required": true,
+      "proposed_primary": {
+        "interval": "BCa 95% interval reported descriptively",
+        "name": "paired household-cluster bootstrap, centered one-sided p-value",
+        "p_value": "(1 + #{b: D*_b - D_hat >= D_hat}) / (B + 1)",
+        "resamples": 10000,
+        "seed": 2026120202,
+        "statistic": "metric difference computed from frozen predictions (no refitting inside the bootstrap)",
+        "unit": "household (Pnn:DUID) in the holdout cohort"
+      },
+      "sensitivities": [
+        "household-level sign-flip randomization on the mean paired squared-error difference",
+        "PSU-within-stratum Rao-Wu bootstrap"
+      ],
+      "what_it_covers": "sampling variation of the holdout households conditional on frozen models; it does not cover model-fitting variance, PSU/stratum structure or year-level shocks"
+    },
+    "multiplicity": {
+      "family_wise_alpha": 0.05,
+      "m": 4,
+      "method": "Holm",
+      "rule": "order p(1)<=...<=p(4); reject H(j) iff p(i)<=alpha/(m-i+1) for all i<=j"
+    },
+    "outcome": "TOTEXPY2 in constant 2024 dollars",
+    "population": "the estimand-A primary cohort (R3)",
+    "primary_metric_H1_H3": "RMSE"
+  },
+  "integrity": {
+    "algorithm": "sha256 of canonical JSON (sorted keys, compact separators) of all other top-level fields",
+    "is_freeze_digest": false,
+    "spec_digest_sha256": "a45f36c4fdc4dbf85a71f651a188b1c8669f4ae67daf7e152f60903caa9536e4"
+  },
+  "model_development": {
+    "families": {
+      "M0_history_ranking": "rank by TOTEXPY1 (H4 comparator only)",
+      "M1_ols": "ordinary least squares on the primary policy, untransformed outcome, identity link (the 'conventional linear regression')",
+      "M2_tweedie_glm": "log-link Tweedie GLM, power chosen on development",
+      "M3_two_part": "logit for any spending x Gamma log-link severity",
+      "M4_machine_learning": "gradient-boosted trees (dependency decision required; none is added in Phase 2B)"
+    },
+    "fold_assignment": {
+      "all_members_of_a_household_in_one_fold": true,
+      "inner_folds_for_tuning": 3,
+      "outer_folds": 5,
+      "rule": "SHA-256 of 'seed|n_folds|key' modulo n_folds; independent of every outcome and predictor value",
+      "seed": 2026120201,
+      "stratification": "none (deterministic hashing); fold balance by panel and size is reported, not enforced"
+    },
+    "household_key": "Pnn:DUID as text; panel-prefixed",
+    "model_seed": 2026120204,
+    "nothing_fitted_in_phase_2b": true,
+    "preprocessing": "fitted inside each training fold only; reserved codes recoded to missing plus a missing-indicator; no information from validation or holdout rows",
+    "selection": {
+      "overall_winner": "lowest development nested-CV RMSE among the traditional winner and M4",
+      "traditional_winner": "lowest development nested-CV RMSE among M1, M2, M3 (ties: simpler model)",
+      "tuning_budget": "disclosed; at most 2 worker processes/threads",
+      "tweedie_power": "grid {1.1, 1.3, 1.5, 1.7, 1.9} by development CV deviance; one common power reused for all comparisons"
+    }
+  },
+  "monetary_units": {
+    "applies_to": "dollar-denominated variables only (never counts, probabilities, categories, scores or weights)",
+    "attachments_constant_2024": [
+      25000,
+      50000,
+      100000
+    ],
+    "attachments_nominal_equivalents": {
+      "100000": {
+        "2021": "92696.19",
+        "2022": "95008.14",
+        "2023": "97476.93",
+        "2024": "100000.00"
+      },
+      "25000": {
+        "2021": "23174.05",
+        "2022": "23752.04",
+        "2023": "24369.23",
+        "2024": "25000.00"
+      },
+      "50000": {
+        "2021": "46348.09",
+        "2022": "47504.07",
+        "2023": "48738.46",
+        "2024": "50000.00"
+      }
+    },
+    "config": "configs/price_index.json",
+    "formula": "amount_2024 = nominal * I_2024 / I_t, t = the variable's own calendar year",
+    "future_inflation_as_feature": false,
+    "index": "BEA NIPA Table 2.5.4 line 37 'Health', series DHLTRG (2017=100); the series AHRQ calls PCE-Health",
+    "interpretation": "retrospective common-dollar evaluation, not a real-time forecast of nominal dollars",
+    "observations": {
+      "2017": "100.000",
+      "2021": "107.573",
+      "2022": "110.256",
+      "2023": "113.121",
+      "2024": "116.049"
+    },
+    "primary_unit": "constant 2024 US dollars",
+    "sensitivities": [
+      "nominal dollars",
+      "CMS PHC",
+      "GDP price index"
+    ],
+    "vintage_note": "BEA revises these indexes (annual updates and comprehensive revisions). Values are pinned to the file whose SHA-256 is given; a later vintage may differ in the last decimals or more."
+  },
+  "outcomes": {
+    "accounting_identity_checks": {
+      "TOTEXP_equals_sum_of_ten_sources": "documented construction; structural check reports counts of discrepant records and the maximum absolute discrepancy only",
+      "outcome_values_never_summarized": true,
+      "reported_in": "reports/structural_verification.json"
+    },
+    "never_outcomes": [
+      "TOTTCHY1",
+      "TOTTCHY2"
+    ],
+    "primary": {
+      "meaning": "total payments from all sources for care in the second calendar year (not charges, not insurer claims, not employer liability)",
+      "reserved_codes_recoded_to_missing": [
+        -15,
+        -9,
+        -8,
+        -7,
+        -1
+      ],
+      "unit": "constant 2024 dollars (PCE-Health)",
+      "variable": "TOTEXPY2"
+    },
+    "secondary": {
+      "decision_required": true,
+      "meaning": "amount paid by private insurance in the second year; not insurer liability or claims cost",
+      "observed_structure_note": "Among YEARIND=1 persons the structural report shows first-year-private persons who have no private coverage in the second year; those persons remain in the population and contribute their realized second-year private payments.",
+      "proposed_population": "primary cohort restricted to PRVEVY1 == 1 (any private insurance in the first year); never conditioned on second-year coverage",
+      "variable": "TOTPRVY2"
+    },
+    "zero_semantics": "A zero is a recorded sum of zero payments; it cannot be separated from no use. The proportion of zeros was not examined."
+  },
+  "predictors": {
+    "audit_variables_never_inputs": [
+      "BORNUSA",
+      "HISPANX",
+      "HWELLSPK",
+      "INTVLANG",
+      "OTHLGSPK",
+      "RACETHX",
+      "RACEV1X",
+      "YRSINUS"
+    ],
+    "default_admission": "exclude",
+    "forecast_origin_status_counts": {
+      "available_at_round_1_or_2_origin_candidate": 29,
+      "not_applicable": 54,
+      "retrospective_first_year_measure": 45,
+      "timing_unresolved": 14
+    },
+    "policies": {
+      "condition_flag_sensitivity": [
+        "ADHDADY1",
+        "ANGIDXY1",
+        "ARTHDXY1",
+        "ASTHDXY1",
+        "BPMLDXY1",
+        "CANCERY1",
+        "CHDDXY1",
+        "CHOLDXY1",
+        "DIABDXY1_M18",
+        "EMPHDXY1",
+        "HIBPDXY1",
+        "MIDXY1",
+        "OHRTDXY1",
+        "STRKDXY1"
+      ],
+      "demographic_sensitivity": [
+        "ACTLIM1",
+        "ADLHLP1",
+        "AGEY1X",
+        "CHBRON1",
+        "COGLIM1",
+        "DVTEXPY1",
+        "DVTOTY1",
+        "EDUCYR",
+        "EMPST1H",
+        "EMPST2H",
+        "ERTEXPY1",
+        "ERTOTY1",
+        "FAMINCY1",
+        "FAMSY1",
+        "HHAEXPY1",
+        "HHNEXPY1",
+        "HHTOTDY1",
+        "HIDEG",
+        "IADLHP1",
+        "INSCOVY1",
+        "INSURCY1",
+        "INSY1X",
+        "IPDISY1",
+        "IPNGTDY1",
+        "IPTEXPY1",
+        "JTPAIN1_M18",
+        "K6SUM2",
+        "MARRYY1X",
+        "MCDEVY1",
+        "MCREVY1",
+        "MILDIF1",
+        "MNHLTH1",
+        "MNHLTH2",
+        "OBDRVY1",
+        "OBTOTVY1",
+        "OBVEXPY1",
+        "OPDRVY1",
+        "OPTEXPY1",
+        "OPTOTVY1",
+        "OTHEXPY1",
+        "PHQ22",
+        "POVCATY1",
+        "POVLEVY1",
+        "PRVEVY1",
+        "REGIONY1",
+        "RTHLTH1",
+        "RTHLTH2",
+        "RXEXPY1",
+        "RXTOTY1",
+        "SEX",
+        "SOCLIM1",
+        "TOTEXPY1",
+        "TOTMCDY1",
+        "TOTMCRY1",
+        "TOTOTHY1",
+        "TOTPRVY1",
+        "TOTSLFY1",
+        "TOTTRIY1",
+        "TOTVAY1",
+        "TOTWCPY1",
+        "TRIEVY1",
+        "UNINSY1",
+        "VISEXPY1",
+        "WLKDIF1",
+        "WLKLIM1"
+      ],
+      "fairness_audit": [
+        "BORNUSA",
+        "HISPANX",
+        "HWELLSPK",
+        "INTVLANG",
+        "OTHLGSPK",
+        "RACETHX",
+        "RACEV1X",
+        "YRSINUS"
+      ],
+      "primary": [
+        "ACTLIM1",
+        "ADLHLP1",
+        "AGEY1X",
+        "CHBRON1",
+        "COGLIM1",
+        "DVTEXPY1",
+        "DVTOTY1",
+        "ERTEXPY1",
+        "ERTOTY1",
+        "HHAEXPY1",
+        "HHNEXPY1",
+        "HHTOTDY1",
+        "IADLHP1",
+        "INSCOVY1",
+        "INSURCY1",
+        "INSY1X",
+        "IPDISY1",
+        "IPNGTDY1",
+        "IPTEXPY1",
+        "JTPAIN1_M18",
+        "MCDEVY1",
+        "MCREVY1",
+        "MILDIF1",
+        "MNHLTH1",
+        "MNHLTH2",
+        "OBDRVY1",
+        "OBTOTVY1",
+        "OBVEXPY1",
+        "OPDRVY1",
+        "OPTEXPY1",
+        "OPTOTVY1",
+        "OTHEXPY1",
+        "PRVEVY1",
+        "REGIONY1",
+        "RTHLTH1",
+        "RTHLTH2",
+        "RXEXPY1",
+        "RXTOTY1",
+        "SEX",
+        "SOCLIM1",
+        "TOTEXPY1",
+        "TOTMCDY1",
+        "TOTMCRY1",
+        "TOTOTHY1",
+        "TOTPRVY1",
+        "TOTSLFY1",
+        "TOTTRIY1",
+        "TOTVAY1",
+        "TOTWCPY1",
+        "TRIEVY1",
+        "UNINSY1",
+        "VISEXPY1",
+        "WLKDIF1",
+        "WLKLIM1"
+      ]
+    },
+    "prior_spend_and_utilization_block_for_H1": [
+      "DVTEXPY1",
+      "DVTOTY1",
+      "ERTEXPY1",
+      "ERTOTY1",
+      "HHAEXPY1",
+      "HHNEXPY1",
+      "HHTOTDY1",
+      "IPDISY1",
+      "IPNGTDY1",
+      "IPTEXPY1",
+      "OBDRVY1",
+      "OBTOTVY1",
+      "OBVEXPY1",
+      "OPDRVY1",
+      "OPTEXPY1",
+      "OPTOTVY1",
+      "OTHEXPY1",
+      "RXEXPY1",
+      "RXTOTY1",
+      "TOTEXPY1",
+      "TOTMCDY1",
+      "TOTMCRY1",
+      "TOTOTHY1",
+      "TOTPRVY1",
+      "TOTSLFY1",
+      "TOTTRIY1",
+      "TOTVAY1",
+      "TOTWCPY1",
+      "VISEXPY1"
+    ],
+    "registry": "configs/variable_registry.json",
+    "timing_findings": [
+      "No interview-date variable exists in the layouts: the Round 3 window cannot be resolved from the public files.",
+      "First-year annual aggregates are complete only after Round 3 and follow-back; they are retrospective first-year measurements, not demonstrably available at a historical forecast origin.",
+      "The 14 annual first-year condition flags may incorporate Round 3 reports (partly in the second year): excluded from the primary policy, admitted only to condition_flag_sensitivity."
+    ]
+  },
+  "provenance": {
+    "data_sources_sha256": "75fe3dcfe199f4dabdc23bcc06d3948c221e15e59450efd23a2a6e9c3a7edf77",
+    "price_index_config_sha256": "af1548205e20409e2257978360567d871d0e7598989ea0163bf1f06b9b871f8c",
+    "structural_report_sha256": "edd3027e09d1ee2b306fd5bf06dc53ed5fe7d41419d8e7d2c917976f4845c685",
+    "variable_registry_sha256": "d00e0fb2e9a902663e39c86debfe05e4514ebbee3aaaba12b1853723e798abbb"
+  },
+  "schema_version": 1,
+  "statement": "Partially specified research design proposed for human approval. It is not a frozen evaluation protocol; unresolved decisions and quantities that can only be computed later on development data are listed below.",
+  "status": "PROPOSED",
+  "survey": {
+    "design_variables": {
+      "household_key": "Pnn:DUID as text",
+      "psu": "VARPSU",
+      "stratum": "VARSTR",
+      "weight": "LONGWT"
+    },
+    "findings": [
+      "Panels pool directly on VARSTR/VARPSU (documented); the pooled structure has fewer PSUs than the sum of the panels because PSU codes recur, so a pooled variance estimate must treat a shared PSU as one cluster.",
+      "HC-244 alone has one stratum with a single PSU; the pooled development structure has none.",
+      "No household has members in two different (VARSTR, VARPSU) cells."
+    ],
+    "observed_design_structure": {
+      "HC-244": {
+        "max_psus_in_a_stratum": 8,
+        "psus": 363,
+        "strata": 105,
+        "strata_with_1_psu": 1,
+        "strata_with_2_psus": 29,
+        "strata_with_3_or_more_psus": 75
+      },
+      "HC-252": {
+        "max_psus_in_a_stratum": 5,
+        "psus": 257,
+        "strata": 105,
+        "strata_with_1_psu": 0,
+        "strata_with_2_psus": 68,
+        "strata_with_3_or_more_psus": 37
+      },
+      "pooled_HC-244_and_HC-252": {
+        "max_psus_in_a_stratum": 8,
+        "psus": 364,
+        "strata": 105,
+        "strata_with_1_psu": 0,
+        "strata_with_2_psus": 30,
+        "strata_with_3_or_more_psus": 75
+      },
+      "strata_shared_by_both_panels": 105,
+      "stratum_psu_pairs_shared_by_both_panels": 256
+    },
+    "pooled_weights": {
+      "decision_required": true,
+      "documentation_gap": "The longitudinal documentation gives pooling guidance for variance only; no rule for combining LONGWT across panels.",
+      "documented_rule": null,
+      "proposal": "For pooled weighted estimands B and C use composite weights w_i = 0.5 * LONGWT_i for every person of either panel (equal compositing factors that sum to one; an analogy, since no LONGWT pooling rule is documented), interpreted as an average over the two two-year periods, never as a single national population.",
+      "sensitivity": "factors proportional to panel person counts"
+    },
+    "variance": {
+      "A": "paired household (DUID) cluster bootstrap; sample-conditional; an ordinary household bootstrap is not a complete complex-survey variance estimator because it ignores stratification, PSU clustering and weighting",
+      "A_robustness": "PSU-within-stratum (Rao-Wu rescaled) bootstrap of the same statistic as a required robustness check",
+      "B_and_C": "design-based Taylor linearization with VARSTR/VARPSU/weights for smooth statistics; Rao-Wu rescaled bootstrap for ranking- or threshold-based statistics",
+      "D": "simulation intervals; no standard error is reported",
+      "lonely_psu_rule": "single-PSU strata are centered at the overall weighted mean (conservative adjustment) and every such stratum is reported; proposed, decision required"
+    }
+  },
+  "to_finalize_before_freeze": [
+    "development-only quantities: Tweedie power, tuning grids, high-cost threshold in constant dollars",
+    "inner/outer fold diagnostics (balance by panel and household size)",
+    "code and environment hash",
+    "approval and tag by a human"
+  ],
+  "unresolved": [
+    "Round 3 interview window (no date variables)",
+    "timing of annual condition flags relative to a forecast origin",
+    "household recurrence across panels",
+    "expenditure top-coding or perturbation (none documented)",
+    "treatment of partial-year exposure for decedents and entrants",
+    "dependence between development and holdout via shared PSUs"
+  ],
+  "version": "v1-proposed"
+}

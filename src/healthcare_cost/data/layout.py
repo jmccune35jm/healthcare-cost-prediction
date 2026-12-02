@@ -72,6 +72,7 @@ def parse_sas_layout(text: str) -> dict[str, LayoutField]:
     }
 
 
+RESERVED_CODE_SET = frozenset({-15, -9, -8, -7, -2, -1})
 _FORMAT_ASSIGN_RE = re.compile(r"^\s{2,}([A-Za-z0-9_]+)\s+(\$?[A-Za-z0-9_]+)\.\s*$")
 _VALUE_START_RE = re.compile(r"^VALUE\s+(\$?[A-Za-z0-9_]+)\s*$")
 _RESERVED_CODE_RE = re.compile(r"^\s*(-\d+)\s*=")
@@ -96,7 +97,9 @@ def parse_reserved_codes(text: str) -> dict[str, tuple[int, ...]]:
                 current = None
                 continue
             match = _RESERVED_CODE_RE.match(line)
-            if match:
+            if match and int(match.group(1)) in RESERVED_CODE_SET:
+                # Only the documented missing-data codes: a value-range label such
+                # as ``-300 = '-$300 - -$300'`` is a legitimate negative amount.
                 codes_by_format[current].append(int(match.group(1)))
     result: dict[str, tuple[int, ...]] = {}
     for line in text.splitlines():

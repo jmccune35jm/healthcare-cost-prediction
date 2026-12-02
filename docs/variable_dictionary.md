@@ -1,6 +1,6 @@
-# Variable Dictionary and Predictor Admission Policy (Phase 2A proposal)
+# Variable Dictionary and Predictor Admission Policy (Phase 2A proposal, revised in Phase 2B)
 
-**Status: PROPOSED; nothing is frozen.** The authoritative machine-readable
+**Status: PROPOSED; nothing is frozen.** Phase 2B moved the 14 annual condition flags out of the primary policy (Sec. 4), added per-variable information-timing fields and recorded the structural verification results (Sec. 8). The authoritative machine-readable
 registry is `configs/variable_registry.json` (validated by
 `healthcare_cost.data.registry.validate_registry`). The tables in Sec. 6 are
 generated from it; if they disagree, the JSON governs. Tags: **[VERIFIED-DOC]**,
@@ -69,9 +69,19 @@ top-coding of expenditure variables was found in the sections reviewed.
   begun.
 * **Priority-condition flags** (`HIBPDXY1`, ...) come from the Priority
   Conditions Enumeration, asked in full in Round 1 for everyone and later only for
-  new members (*HC-256 doc Sec. 2.5.5*). They are admitted provisionally.
-  [UNRESOLVED] Whether a flag can change after Round 1 within Year 1 must be
-  confirmed from the codebook before freeze.
+  new members (*HC-256 doc Sec. 2.5.5*). The *annual* flags are built across rounds
+  and Round 3 straddles the year boundary; the public documentation does not say
+  whether a Round 3 report can set the first-year flag. **Phase 2B decision
+  (proposed): the 14 annual flags are removed from the primary policy** and
+  admitted only to the pre-specified `condition_flag_sensitivity` policy. The two
+  Round 1 items (`JTPAIN1_M18`, `CHBRON1`) stay in the primary policy.
+* **Retrospective first-year measurements.** First-year annual aggregates
+  (expenditures, utilization, insurance summaries) are complete only after Round 3
+  and Medical Provider Component follow-back. They are labelled
+  `retrospective_first_year_measure` in the registry and are *not* demonstrably
+  available at a historical forecast origin; the analysis is a retrospective
+  common-dollar evaluation, not a real-time forecast. Only time-invariant and
+  Round 1/2 items are labelled `available_at_round_1_or_2_origin_candidate`.
 * **Second-year variables** and **two-year constructs** are never features.
 * **Survey weights and design IDs** (`LONGWT`, `VARSTR`, `VARPSU`) are never
   features; identifiers are never features.
@@ -86,8 +96,9 @@ top-coding of expenditure variables was found in the sections reviewed.
 
 | Policy | Content | Purpose |
 |---|---|---|
-| `primary` (68 variables) | Year-1 expenditures and payer mix, utilization, priority conditions, Round 1-2 health status and function, Year-1 insurance, age, sex, census region | The proposed modeling feature set |
-| `demographic_sensitivity` (79 variables) | `primary` plus socioeconomic variables (poverty, income, education, marital status, family size, employment) and the SAQ mental-health scores | Pre-specified sensitivity to measure what socioeconomic information adds |
+| `primary` (54 variables) | Year-1 expenditures and payer mix, utilization, Round 1 condition items, Round 1-2 health status and function, Year-1 insurance, age, sex, census region | The proposed modeling feature set |
+| `condition_flag_sensitivity` (14 variables) | `primary` plus the 14 annual first-year condition flags | Pre-specified sensitivity for the unresolved flag timing |
+| `demographic_sensitivity` (65 variables) | `primary` plus socioeconomic variables (poverty, income, education, marital status, family size, employment) and the SAQ mental-health scores | Pre-specified sensitivity to measure what socioeconomic information adds |
 | `fairness_audit` (8 variables) | Race, ethnicity, nativity, years in the US, language variables | Evaluation stratification only; **never** model inputs |
 
 Notes on the proposal:
@@ -165,24 +176,10 @@ Notes on the proposal:
 | `HHTOTDY1` | Number of home health provider days, first year | Y1 | after_round_3_interview_early_year_2 | -15,-9,-8,-7,-2,-1 |
 | `RXTOTY1` | Number of prescribed medicines including refills, first year | Y1 | after_round_3_interview_early_year_2 | -15,-9,-8,-7,-2,-1 |
 
-### Chronic conditions and health status (primary policy: admit) (28)
+### Chronic conditions and health status (primary policy: admit) (14)
 
 | Name | Definition | Period | Earliest availability | Reserved codes (documented) |
 |---|---|---|---|---|
-| `HIBPDXY1` | Ever diagnosed with high blood pressure (age 18+), first-year file | Y1 | after_round_3_interview_early_year_2 | -15,-9,-8,-7,-2,-1 |
-| `CHDDXY1` | Coronary heart disease diagnosis (age 18+), first-year file | Y1 | after_round_3_interview_early_year_2 | -15,-9,-8,-7,-2,-1 |
-| `ANGIDXY1` | Angina diagnosis (age 18+), first-year file | Y1 | after_round_3_interview_early_year_2 | -15,-9,-8,-7,-2,-1 |
-| `MIDXY1` | Heart attack (MI) diagnosis (age 18+), first-year file | Y1 | after_round_3_interview_early_year_2 | -15,-9,-8,-7,-2,-1 |
-| `OHRTDXY1` | Other heart disease diagnosis (age 18+), first-year file | Y1 | after_round_3_interview_early_year_2 | -15,-9,-8,-7,-2,-1 |
-| `STRKDXY1` | Stroke diagnosis (age 18+), first-year file | Y1 | after_round_3_interview_early_year_2 | -15,-9,-8,-7,-2,-1 |
-| `EMPHDXY1` | Emphysema diagnosis (age 18+), first-year file | Y1 | after_round_3_interview_early_year_2 | -15,-9,-8,-7,-2,-1 |
-| `CHOLDXY1` | High cholesterol diagnosis (age 18+), first-year file | Y1 | after_round_3_interview_early_year_2 | -15,-9,-8,-7,-2,-1 |
-| `CANCERY1` | Cancer diagnosis (age 18+), first-year file | Y1 | after_round_3_interview_early_year_2 | -15,-9,-8,-7,-2,-1 |
-| `ARTHDXY1` | Arthritis diagnosis (age 18+), first-year file | Y1 | after_round_3_interview_early_year_2 | -15,-9,-8,-7,-2,-1 |
-| `DIABDXY1_M18` | Diabetes diagnosis, first-year file (modified 2018) | Y1 | after_round_3_interview_early_year_2 | -15,-9,-8,-7,-2,-1 |
-| `ASTHDXY1` | Asthma diagnosis, first-year file | Y1 | after_round_3_interview_early_year_2 | -15,-9,-8,-7,-2,-1 |
-| `ADHDADY1` | ADHD/ADD diagnosis (ages 5-17), first-year file | Y1 | after_round_3_interview_early_year_2 | -15,-9,-8,-7,-2,-1 |
-| `BPMLDXY1` | Multiple diagnoses of high blood pressure (age 18+), first-year file | Y1 | after_round_3_interview_early_year_2 | -15,-9,-8,-7,-2,-1 |
 | `JTPAIN1_M18` | Joint pain in last 12 months (age 18+), Round 1 (modified 2018) | R1 | round_1_interview | -15,-9,-8,-7,-2,-1 |
 | `CHBRON1` | Chronic bronchitis in last 12 months (age 18+), Round 1 | R1 | round_1_interview | -15,-9,-8,-7,-2,-1 |
 | `RTHLTH1` | Perceived health status, Round 1 | R1 | round_1_interview | -15,-9,-8,-7,-2,-1 |
@@ -289,6 +286,27 @@ Notes on the proposal:
 | `INSCY1` | In-scope status on 12/31 of the first year | Y1 | after_round_3_interview_early_year_2 | -15,-9,-8,-7,-2,-1 |
 | `ELGRNDY1` | Eligibility status as of 12/31 of the first year | Y1 | after_round_3_interview_early_year_2 | -15,-9,-8,-7,-2,-1 |
 
+### Annual condition flags with unresolved timing (`condition_flag_sensitivity`, admission `sensitivity_only`) (14)
+
+These annual first-year "ever diagnosed" flags may incorporate Round 3 reports, which are partly in the second year; their timing relative to a forecast origin is unresolved. They are **not** in the primary policy.
+
+| Name | Definition | Period | Earliest availability | Reserved codes (documented) |
+|---|---|---|---|---|
+| `HIBPDXY1` | Ever diagnosed with high blood pressure (age 18+), first-year file | Y1 | after_round_3_interview_early_year_2 | -15,-9,-8,-7,-2,-1 |
+| `CHDDXY1` | Coronary heart disease diagnosis (age 18+), first-year file | Y1 | after_round_3_interview_early_year_2 | -15,-9,-8,-7,-2,-1 |
+| `ANGIDXY1` | Angina diagnosis (age 18+), first-year file | Y1 | after_round_3_interview_early_year_2 | -15,-9,-8,-7,-2,-1 |
+| `MIDXY1` | Heart attack (MI) diagnosis (age 18+), first-year file | Y1 | after_round_3_interview_early_year_2 | -15,-9,-8,-7,-2,-1 |
+| `OHRTDXY1` | Other heart disease diagnosis (age 18+), first-year file | Y1 | after_round_3_interview_early_year_2 | -15,-9,-8,-7,-2,-1 |
+| `STRKDXY1` | Stroke diagnosis (age 18+), first-year file | Y1 | after_round_3_interview_early_year_2 | -15,-9,-8,-7,-2,-1 |
+| `EMPHDXY1` | Emphysema diagnosis (age 18+), first-year file | Y1 | after_round_3_interview_early_year_2 | -15,-9,-8,-7,-2,-1 |
+| `CHOLDXY1` | High cholesterol diagnosis (age 18+), first-year file | Y1 | after_round_3_interview_early_year_2 | -15,-9,-8,-7,-2,-1 |
+| `CANCERY1` | Cancer diagnosis (age 18+), first-year file | Y1 | after_round_3_interview_early_year_2 | -15,-9,-8,-7,-2,-1 |
+| `ARTHDXY1` | Arthritis diagnosis (age 18+), first-year file | Y1 | after_round_3_interview_early_year_2 | -15,-9,-8,-7,-2,-1 |
+| `DIABDXY1_M18` | Diabetes diagnosis, first-year file (modified 2018) | Y1 | after_round_3_interview_early_year_2 | -15,-9,-8,-7,-2,-1 |
+| `ASTHDXY1` | Asthma diagnosis, first-year file | Y1 | after_round_3_interview_early_year_2 | -15,-9,-8,-7,-2,-1 |
+| `ADHDADY1` | ADHD/ADD diagnosis (ages 5-17), first-year file | Y1 | after_round_3_interview_early_year_2 | -15,-9,-8,-7,-2,-1 |
+| `BPMLDXY1` | Multiple diagnoses of high blood pressure (age 18+), first-year file | Y1 | after_round_3_interview_early_year_2 | -15,-9,-8,-7,-2,-1 |
+
 ### Identifiers and survey-design variables (never features) (15)
 
 | Name | Definition | Period | Earliest availability | Reserved codes (documented) |
@@ -304,18 +322,49 @@ Notes on the proposal:
 | `CPSFAMY2` | CPS-like family identifier, second year | not_applicable | sampling_frame | - |
 | `HIEUIDY1` | Health insurance eligibility unit identifier, first year | not_applicable | sampling_frame | - |
 | `HIEUIDY2` | Health insurance eligibility unit identifier, second year | not_applicable | sampling_frame | - |
-| `LONGWT` | Longitudinal person weight (Panel-specific); defined for persons with data in both years | two_year | after_year_2 | -15,-9,-8,-7,-2,-1 |
+| `LONGWT` | Longitudinal person weight (panel-specific); observed positive for every record on HC-244 and HC-252 | two_year | after_year_2 | -15,-9,-8,-7,-2,-1 |
 | `VARSTR` | Variance estimation stratum | two_year | after_year_2 | -15,-9,-8,-7,-2,-1 |
 | `VARPSU` | Variance estimation primary sampling unit | two_year | after_year_2 | -15,-9,-8,-7,-2,-1 |
 | `LSAQWT` | Longitudinal SAQ weight (not used for expenditure estimands) | two_year | after_year_2 | -15,-9,-8,-7,-2,-1 |
 
-## 7. Unresolved items [DEFERRED-2B]
+## 7. Unresolved items
 
-1. Timing of Priority Condition updates within Year 1.
-2. Round 3 interview-date window (Year-2 months elapsed at prediction time).
-3. Per-variable missing-code frequencies and structural non-response of SAQ items
-   (codebook frequencies are in the PDF codebooks and were not mined in Phase 2A).
+Resolved in Phase 2B: availability of every registered variable in all three
+layouts; units; the reserved-code sets; cross-panel width and reserved-code
+differences (Sec. 8); presence of every registered numeric field in the parsed
+development files with no syntax problems.
+
+Still unresolved:
+
+1. Timing of the annual condition flags within Year 1 (no public documentation).
+2. Round 3 interview-date window: **no interview-date variable exists in the
+   layouts**, so it cannot be resolved from the public files.
+3. Codebook frequencies of SAQ item non-response (not mined; not needed for the
+   structural checks).
 4. Whether service-type expenditure sub-totals were registered consistently across
    panels beyond name matching (names matched in all three layouts; semantics not
    re-verified).
 5. Panels 24/25 variable differences if those files are approved.
+
+## 8. Phase 2B verification of the registry against the layouts and development files
+
+* All 142 registered variables exist, under the same name, in the layouts of
+  HC-244, HC-252 and HC-257 (checked again by `structural_report`).
+* **Widths differ between panels** for 21 registered variables (for example
+  `TOTEXPY1`, `TOTEXPY2`, `FAMINCY1`, `POVLEVY1`); each panel is always parsed with
+  its own layout (`cross_panel_layout_summary` in the registry lists them).
+  Decimals and character flags agree for all.
+* **Documented reserved-code sets differ** between panels for `FAMINCY1`,
+  `POVLEVY1`, `K6SUM2` and `PHQ22` (HC-257 documents a different set). The
+  Phase 2A parser also listed `-300` for `FAMINCY1` in HC-244: that label is a
+  value-range label for an actual negative income amount, not a missing-data
+  code; the parser now keeps only the documented missing-data codes
+  {-15, -9, -8, -7, -2, -1} and the registry was regenerated.
+* In the development files `FAMINCY1` and `POVLEVY1` contain a few negative
+  values that are not reserved codes (negative income is legitimate); they must
+  not be recoded to missing.
+* Character-type fields (family and eligibility-unit identifiers) are not
+  numeric and are excluded from numeric tracking.
+* New per-variable fields: `information_timing`, `forecast_origin_status`
+  (`available_at_round_1_or_2_origin_candidate`, `retrospective_first_year_measure`,
+  `timing_unresolved`, `not_applicable`) and `retrospective_update_risk`.

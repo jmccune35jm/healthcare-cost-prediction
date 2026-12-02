@@ -1,4 +1,4 @@
-# Outcomes, Hypotheses, Metrics and Financial-Risk Methodology (Phase 2A proposal)
+# Outcomes, Hypotheses, Metrics and Financial-Risk Methodology (Phase 2A proposal; Phase 2B update in Sec. 7)
 
 **Status: PROPOSED; nothing is frozen.** No model has been fitted, no person-level
 record opened and no risk quantity estimated. Tags: **[VERIFIED-DOC]**,
@@ -295,3 +295,33 @@ No simulation fitting or empirical risk estimation occurs in Phase 2A.
 3. Choice of the Tweedie power range and two-part families **on development data**
    during Phase 3, not before the freeze.
 4. A decision on the single-PSU stratum rule for design-based variance.
+
+## 7. Phase 2B update
+
+* **Price index retrieved.** BEA NIPA Table 2.5.4 line 37 "Health" (series
+  `DHLTRG`, 2017 = 100) is the series AHRQ calls PCE-Health; its mapping was
+  verified from BEA's series register. Values for 2021-2024 and the retrieval
+  provenance are in `configs/price_index.json`; conversion uses each variable's own
+  calendar year, `amount_2024 = nominal x I_2024 / I_t`, and only dollar variables
+  are converted. Thresholds and attachments are defined in constant 2024 dollars
+  with nominal equivalents `amount x I_t / I_2024`.
+* **Accounting identities.** `TOTPTR = PRV + TRI` and `TOTOTH = OFD + STL + OSR`
+  hold exactly in both development files. `TOTEXP = sum of the ten sources` holds
+  for most persons; a minority of records differ by at most 4 dollars
+  (consistent with rounding of whole-dollar components; the cause was not investigated). Only counts and the maximum absolute discrepancy are
+  reported.
+* **Outcome applicability.** `TOTEXPY2` carries the reserved code -1 exactly for
+  persons with YEARIND = 2 and is applicable for YEARIND = 1 and 3. No
+  distribution of any expenditure variable has been examined.
+* **Exact hypotheses, inference and the financial-risk simulation design** are in
+  `configs/research_specification_proposed.json` (status PROPOSED; not frozen):
+  one-sided directional contrasts, Holm at 0.05 over H1-H4, paired
+  household-cluster bootstrap with a centered one-sided p-value on frozen
+  predictions, H4 as the share of realized spending in the top 5% of persons with
+  `k = ceil(0.05 n)` and the Phase 1 stable tie rule (1% and 10% descriptive).
+  Attachments of 25,000, 50,000 and 100,000 constant 2024 dollars; aggregate
+  stop-loss attachments as multiples of expected aggregate loss; common-shock
+  scenarios because year-level risk is not estimable from three panels.
+* The items deferred in Sec. 6 are resolved except the single-PSU rule, which is a
+  documented proposal awaiting a decision, and the model-family and Tweedie-power
+  choices, which remain Phase 3-4 work on development data only.

@@ -112,7 +112,7 @@ Longitudinal Data Files HC-244, HC-252 and HC-257, public use files, retrieved
 * SHA-256, byte size and ZIP member metadata (name, uncompressed size, CRC-32)
   of each archive are in `configs/data_manifest.json` and pinned in
   `configs/data_sources.json`. Archive members were listed from the ZIP central
-  directory only; **no `.dat` member was extracted or opened.**
+  directory in Phase 2A; **no `.dat` member was extracted or opened in Phase 2A.**
 * Checksums are **trust-on-first-use**: AHRQ publishes no checksums on the pages
   reviewed, so the pins record what was received on 2026-12-02 and detect later
   change, not original authenticity. A hash mismatch on a later run is an error,
@@ -120,6 +120,37 @@ Longitudinal Data Files HC-244, HC-252 and HC-257, public use files, retrieved
 * Retrieval used HTTPS to `meps.ahrq.gov` only, with host and path allow-listing,
   redirect checks, atomic writes, size caps and idempotent verification
   (`healthcare_cost.data.acquisition`; tests use synthetic fixtures only).
+
+### 3a. Phase 2B: development extraction and the sealed holdout
+
+* Every pinned artifact (15) was re-hashed and matched before anything was
+  extracted. SHA-256 of all 75 documentation copies is recorded in
+  `configs/documentation_checksums.json`; the copies of the per-file artifacts are
+  byte-identical to the pinned downloads.
+* Roles are in `configs/data_sources.json`: HC-244 and HC-252 `development`,
+  HC-257 `holdout`, HC-225/HC-234/HC-036 `candidate_not_approved`. Access is
+  **default deny**: a grant is issued per source and purpose (`extract`,
+  `parse`), a holdout source can never be authorized, extraction and parsing
+  require a grant, and a person-level record class has a redacted `repr`.
+* HC-244 and HC-252 were extracted (mode 0600, size and CRC-32 matched to the
+  archive metadata) to the git-ignored `data/processed/meps_dev/` and parsed
+  twice with identical canonical digests. **HC-257 remains in its downloaded
+  archive: not listed, extracted, parsed or opened.** The report records the
+  archive hash and modification time, the absence of any extracted file, and
+  denial probes.
+* The structural report holds aggregate diagnostics only; none of the following was
+  computed: outcome means or medians, expenditure quantiles, outcome variance,
+  high-cost prevalence, expenditure concentration, outcome correlations,
+  predictor-outcome relationships, outcome distributions, model performance,
+  group-level expenditure comparisons or the prevalence of zero expenditure.
+
+### 3b. External series: price index
+
+`configs/price_index.json` records the BEA series, source URLs, SHA-256 of the
+downloaded file, retrieval time, the AHRQ cross-check and the vintage warning
+(BEA revises these series). BEA states its data may be reproduced; the MEPS terms
+are unchanged and no license is assigned to MEPS data. Raw BEA files are in
+`data/raw/price_index/` (git-ignored).
 
 ## 4. Variable registry
 
@@ -139,8 +170,8 @@ Default admission is `exclude`; see `variable_dictionary.md`.
   cloud resources.
 * Do not link these files with individually identifiable records from any other
   data set; do not attempt re-identification.
-* The final holdout (HC-257 under the recommended design) must not be inspected
-  before the frozen protocol is approved; Phase 2A did not open it.
+* The final holdout (HC-257) must not be inspected before the frozen protocol is
+  approved; neither Phase 2A nor Phase 2B extracted, listed, parsed or opened it.
 * The repository must never contain raw data, extracts or row-level tables;
   `tests/test_phase2a_governance.py` enforces ignore patterns, absence of data
   file types and absence of personal absolute paths.
@@ -152,5 +183,5 @@ Default admission is `exclude`; see `variable_dictionary.md`.
 | Verified documentation | Sections 1 and 2 (read on 2026-12-02) |
 | Proposed decisions | design choices and candidate downloads (Sec. 1 tables; `cohort_design.md`) |
 | Unresolved | revision history; checksum provenance beyond first retrieval; observed counts; reserved-code usage in expenditure fields |
-| Deferred to Phase 2B | reconciling documented and observed structure on development panels only (`roadmap.md`) |
+| Phase 2B (done) | documented and observed structure reconciled on the development panels only (`reports/structural_verification.md`) |
 | Frozen | **none** |

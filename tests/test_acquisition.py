@@ -10,17 +10,28 @@ import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path
+from typing import Any
 
 import pytest
 
 from healthcare_cost.data import acquisition as acq
+from healthcare_cost.data.access import AccessPolicy, PanelAccessGrant
 
 GOOD_URL = "https://meps.ahrq.gov/mepsweb/data_files/pufs/h999/h999dat.zip"
 PAYLOAD = b"synthetic-bytes-not-survey-data\n" * 10
 
 
+def _grant() -> PanelAccessGrant:
+    policy = AccessPolicy({"SYN": "development"}, authorized=["SYN"])
+    return policy.grant("SYN", "extract")
+
+
+def _extract(archive: Path, out: Path, **kwargs: Any) -> tuple[Path, ...]:
+    return acq.safe_extract(archive, out, grant=_grant(), **kwargs)
+
+
 def _opener(payload: bytes = PAYLOAD, calls: list[str] | None = None):
-    def open_url(url: str) -> io.BytesIO:
+    def open_url(url: str, **_policy: Any) -> io.BytesIO:
         if calls is not None:
             calls.append(url)
         return io.BytesIO(payload)
@@ -293,11 +304,11 @@ def test_safe_extract_roundtrip_and_idempotence(tmp_path: Path) -> None:
     archive = tmp_path / "a.zip"
     _make_zip(archive, {"x.dat": b"abc" * 100, "sub/y.txt": b"hello"})
     out = tmp_path / "out"
-    first = acq.safe_extract(archive, out)
+    first = _extract(archive, out)
     assert sorted(p.name for p in first) == ["x.dat", "y.txt"]
     assert (out / "x.dat").read_bytes() == b"abc" * 100
     mtime = (out / "x.dat").stat().st_mtime_ns
-    again = acq.safe_extract(archive, out)
+    again = _extract(archive, out)
     assert sorted(p.name for p in again) == ["x.dat", "y.txt"]
     assert (out / "x.dat").stat().st_mtime_ns == mtime
     assert not any(p.name.startswith(".partial-") for p in out.rglob("*"))
@@ -310,7 +321,7 @@ def test_safe_extract_refuses_to_overwrite_different_file(tmp_path: Path) -> Non
     out.mkdir()
     (out / "x.dat").write_bytes(b"different")
     with pytest.raises(acq.IntegrityError):
-        acq.safe_extract(archive, out)
+        _extract(archive, out)
     assert (out / "x.dat").read_bytes() == b"different"
 
 
@@ -332,7 +343,7 @@ def test_unsafe_member_names_rejected(tmp_path: Path, name: str) -> None:
         zf.writestr(zipfile.ZipInfo(name), b"x")
     out = tmp_path / "out"
     with pytest.raises(acq.ArchiveError):
-        acq.safe_extract(archive, out)
+        _extract(archive, out)
     assert not (tmp_path / "evil.txt").exists()
     assert not out.exists() or not any(out.rglob("*"))
 
@@ -344,7 +355,7 @@ def test_symlink_member_rejected(tmp_path: Path) -> None:
     with zipfile.ZipFile(archive, "w") as zf:
         zf.writestr(info, "/etc/passwd")
     with pytest.raises(acq.ArchiveError, match="symlink"):
-        acq.safe_extract(archive, tmp_path / "out")
+        _extract(archive, tmp_path / "out")
 
 
 @pytest.mark.parametrize("second", ["a.txt", "A.TXT"])
@@ -358,21 +369,21 @@ def test_duplicate_members_rejected(tmp_path: Path, second: str) -> None:
         else:
             zf.writestr(second, b"2")
     with pytest.raises(acq.ArchiveError, match="duplicate"):
-        acq.safe_extract(archive, tmp_path / "out")
+        _extract(archive, tmp_path / "out")
 
 
 def test_member_count_cap(tmp_path: Path) -> None:
     archive = tmp_path / "a.zip"
     _make_zip(archive, {f"f{i}.txt": b"x" for i in range(5)})
     with pytest.raises(acq.ArchiveError, match="more than"):
-        acq.safe_extract(archive, tmp_path / "out", max_members=4)
+        _extract(archive, tmp_path / "out", max_members=4)
 
 
 def test_total_size_cap(tmp_path: Path) -> None:
     archive = tmp_path / "a.zip"
     _make_zip(archive, {"a.txt": b"x" * 100, "b.txt": b"y" * 100})
     with pytest.raises(acq.ArchiveError, match="cap"):
-        acq.safe_extract(archive, tmp_path / "out", max_total_bytes=150)
+        _extract(archive, tmp_path / "out", max_total_bytes=150)
     assert not (tmp_path / "out" / "a.txt").exists()
 
 
@@ -380,7 +391,7 @@ def test_compression_ratio_guard(tmp_path: Path) -> None:
     archive = tmp_path / "a.zip"
     _make_zip(archive, {"bomb.txt": b"\x00" * 1_000_000})
     with pytest.raises(acq.ArchiveError, match="compression ratio"):
-        acq.safe_extract(archive, tmp_path / "out", max_compression_ratio=50.0)
+        _extract(archive, tmp_path / "out", max_compression_ratio=50.0)
 
 
 def test_corrupted_member_fails_crc_and_leaves_nothing(tmp_path: Path) -> None:
@@ -393,7 +404,7 @@ def test_corrupted_member_fails_crc_and_leaves_nothing(tmp_path: Path) -> None:
     archive.write_bytes(bytes(raw))
     out = tmp_path / "out"
     with pytest.raises((acq.IntegrityError, acq.ArchiveError)):
-        acq.safe_extract(archive, out)
+        _extract(archive, out)
     assert not (out / "x.dat").exists()
     assert not any(p.name.startswith(".partial-") for p in out.rglob("*"))
 
@@ -407,7 +418,7 @@ def test_extract_through_symlinked_parent_is_blocked(tmp_path: Path) -> None:
     out.mkdir()
     (out / "sub").symlink_to(outside, target_is_directory=True)
     with pytest.raises(acq.ArchiveError, match="escapes"):
-        acq.safe_extract(archive, out)
+        _extract(archive, out)
     assert list(outside.iterdir()) == []
 
 
@@ -415,7 +426,7 @@ def test_invalid_zip_extract(tmp_path: Path) -> None:
     bogus = tmp_path / "a.zip"
     bogus.write_bytes(b"nope")
     with pytest.raises(acq.ArchiveError):
-        acq.safe_extract(bogus, tmp_path / "out")
+        _extract(bogus, tmp_path / "out")
 
 
 # -------------------------------------------------------------- configuration

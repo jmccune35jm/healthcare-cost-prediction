@@ -1,0 +1,3672 @@
+{
+  "cross_panel": {
+    "duid_values_in_both_panels": 0,
+    "dupersid_values_in_both_panels": 0,
+    "household_key_note": "key = (panel, DUID) as text; collisions across panels are impossible by construction, but recurrence of the same real household in two panels cannot be tested with the public identifiers",
+    "panels": [
+      "HC-244",
+      "HC-252"
+    ],
+    "pooled_primary_candidate_design_structure": {
+      "max_psus_in_a_stratum": 8,
+      "psus": 364,
+      "strata": 105,
+      "strata_with_1_psu": 0,
+      "strata_with_2_psus": 30,
+      "strata_with_3_or_more_psus": 75
+    },
+    "strata_only_in_first_panel": 0,
+    "strata_only_in_second_panel": 0,
+    "strata_shared_by_both_panels": 105,
+    "stratum_psu_pairs_shared_by_both_panels": 256
+  },
+  "determinism": {
+    "HC-244": {
+      "fields_digested": 142,
+      "parsed_value_digest_sha256": "a6cb78623032e9cdac4e9eb20ab6f1164e33d5d8dd1dfad60eaa97f50b38e002",
+      "pass_1_equals_pass_2": true
+    },
+    "HC-252": {
+      "fields_digested": 142,
+      "parsed_value_digest_sha256": "66ba66528a2839a42338da7423b851cbd62a6bdc70c80ea6e6b8fbab1934c9f5",
+      "pass_1_equals_pass_2": true
+    }
+  },
+  "documentation_copies": {
+    "agreement_with_pinned_artifacts": {
+      "HC-244/h244cb.pdf": "identical_to_pinned_artifact",
+      "HC-244/h244doc.pdf": "identical_to_pinned_artifact",
+      "HC-244/h244ru.txt": "identical_to_pinned_artifact",
+      "HC-244/h244su.txt": "identical_to_pinned_artifact",
+      "HC-252/h252cb.pdf": "identical_to_pinned_artifact",
+      "HC-252/h252doc.pdf": "identical_to_pinned_artifact",
+      "HC-252/h252ru.txt": "identical_to_pinned_artifact",
+      "HC-252/h252su.txt": "identical_to_pinned_artifact",
+      "HC-257/h257cb.pdf": "identical_to_pinned_artifact",
+      "HC-257/h257doc.pdf": "identical_to_pinned_artifact",
+      "HC-257/h257ru.txt": "identical_to_pinned_artifact",
+      "HC-257/h257su.txt": "identical_to_pinned_artifact"
+    },
+    "documentation_copies": 75,
+    "note": "Documentation copies were first checksummed in Phase 2B; Phase 2A pinned only the downloaded per-file artifacts, so no earlier digest exists for the other copies.",
+    "tree_digest_sha256": "8775bc74617928da70f8393e496faa8191f5b5515551d3e515fa0b210b795875"
+  },
+  "extraction": {
+    "HC-244": {
+      "extracted_crc32_matches_manifest": true,
+      "extracted_size_matches_manifest": true,
+      "members_extracted": 1
+    },
+    "HC-252": {
+      "extracted_crc32_matches_manifest": true,
+      "extracted_size_matches_manifest": true,
+      "members_extracted": 1
+    }
+  },
+  "generated_at_utc": "2026-12-02T20:09:40Z",
+  "holdout_seal": {
+    "HC-257": {
+      "access_probes": {
+        "authorize_holdout": "denied: SealedHoldoutError",
+        "grant_extract": "denied: SealedHoldoutError",
+        "grant_parse": "denied: SealedHoldoutError"
+      },
+      "archive_first_retrieved_at_utc": "2026-12-02T19:13:00Z",
+      "archive_last_modified_utc": "2026-12-02T19:13:00Z",
+      "archive_sha256_matches_pin": true,
+      "archive_size_matches_pin": true,
+      "extracted_data_like_files": [],
+      "extracted_directories": [],
+      "files_under_data_matching_source_dir": [
+        "raw/meps/docs/h257/h257cb.pdf",
+        "raw/meps/docs/h257/h257doc.pdf",
+        "raw/meps/docs/h257/h257doc.shtml",
+        "raw/meps/docs/h257/h257doc.txt",
+        "raw/meps/docs/h257/h257ru.txt",
+        "raw/meps/docs/h257/h257su.txt",
+        "raw/meps/h257/h257cb.pdf",
+        "raw/meps/h257/h257dat.zip",
+        "raw/meps/h257/h257doc.pdf",
+        "raw/meps/h257/h257ru.txt",
+        "raw/meps/h257/h257su.txt"
+      ],
+      "member_extraction_performed": false,
+      "member_listing_performed_this_phase": false,
+      "records_parsed": 0,
+      "role": "holdout"
+    }
+  },
+  "layout_checks": {
+    "cross_panel_harmonization_of_registered_variables": {
+      "character_flag_differs": [],
+      "decimals_differ": [],
+      "documented_reserved_codes_detail": {
+        "FAMINCY1": {
+          "HC-244": [
+            -1
+          ],
+          "HC-252": [
+            -1
+          ],
+          "HC-257": [
+            -15,
+            -9,
+            -8,
+            -7,
+            -1
+          ]
+        },
+        "K6SUM2": {
+          "HC-244": [
+            -15,
+            -9,
+            -8,
+            -7,
+            -2,
+            -1
+          ],
+          "HC-252": [
+            -15,
+            -9,
+            -8,
+            -7,
+            -2,
+            -1
+          ],
+          "HC-257": [
+            -15,
+            -1
+          ]
+        },
+        "PHQ22": {
+          "HC-244": [
+            -15,
+            -9,
+            -8,
+            -7,
+            -2,
+            -1
+          ],
+          "HC-252": [
+            -15,
+            -9,
+            -8,
+            -7,
+            -2,
+            -1
+          ],
+          "HC-257": [
+            -15,
+            -1
+          ]
+        },
+        "POVLEVY1": {
+          "HC-244": [
+            -1
+          ],
+          "HC-252": [
+            -1
+          ],
+          "HC-257": [
+            -15,
+            -9,
+            -8,
+            -7,
+            -2,
+            -1
+          ]
+        }
+      },
+      "documented_reserved_codes_differ": [
+        "FAMINCY1",
+        "K6SUM2",
+        "PHQ22",
+        "POVLEVY1"
+      ],
+      "missing_in_some_panel": [],
+      "variables_checked": 142,
+      "width_differs": [
+        "CANCERY1",
+        "CHBRON1",
+        "ERTEXPY1",
+        "FAMINCY1",
+        "HHNEXPY1",
+        "IPNGTDY1",
+        "MILDIF1",
+        "OBDRVY1",
+        "OPTOTVY1",
+        "POVLEVY1",
+        "RXEXPY1",
+        "TOTEXPY1",
+        "TOTEXPY2",
+        "TOTMCDY1",
+        "TOTMCDY2",
+        "TOTOFDY2",
+        "TOTOTHY1",
+        "TOTSLFY1",
+        "TOTTRIY1",
+        "VISEXPY1",
+        "WLKDIF1"
+      ]
+    },
+    "year_label_consistency": {
+      "HC-244": {
+        "checked": 1449,
+        "mismatched": 0,
+        "no_year_token": 142
+      },
+      "HC-252": {
+        "checked": 1447,
+        "mismatched": 0,
+        "no_year_token": 142
+      },
+      "HC-257": {
+        "checked": 1445,
+        "mismatched": 0,
+        "no_year_token": 141
+      }
+    }
+  },
+  "panels": {
+    "HC-244": {
+      "accounting_identities": {
+        "TOTEXP_equals_sum_of_ten_sources_Y1": {
+          "checked": 6688,
+          "discrepant_abs_gt_1_dollar": 112,
+          "discrepant_records": 1357,
+          "inconsistent_applicability": 0,
+          "max_abs_discrepancy_dollars": "4",
+          "records": 6741,
+          "skipped_all_reserved": 53
+        },
+        "TOTEXP_equals_sum_of_ten_sources_Y2": {
+          "checked": 6632,
+          "discrepant_abs_gt_1_dollar": 139,
+          "discrepant_records": 1408,
+          "inconsistent_applicability": 0,
+          "max_abs_discrepancy_dollars": "4",
+          "records": 6741,
+          "skipped_all_reserved": 109
+        },
+        "TOTOTH_equals_OFD_plus_STL_plus_OSR_Y1": {
+          "checked": 6688,
+          "discrepant_abs_gt_1_dollar": 0,
+          "discrepant_records": 0,
+          "inconsistent_applicability": 0,
+          "max_abs_discrepancy_dollars": "0",
+          "records": 6741,
+          "skipped_all_reserved": 53
+        },
+        "TOTOTH_equals_OFD_plus_STL_plus_OSR_Y2": {
+          "checked": 6632,
+          "discrepant_abs_gt_1_dollar": 0,
+          "discrepant_records": 0,
+          "inconsistent_applicability": 0,
+          "max_abs_discrepancy_dollars": "0",
+          "records": 6741,
+          "skipped_all_reserved": 109
+        },
+        "TOTPTR_equals_PRV_plus_TRI_Y1": {
+          "checked": 6688,
+          "discrepant_abs_gt_1_dollar": 0,
+          "discrepant_records": 0,
+          "inconsistent_applicability": 0,
+          "max_abs_discrepancy_dollars": "0",
+          "records": 6741,
+          "skipped_all_reserved": 53
+        },
+        "TOTPTR_equals_PRV_plus_TRI_Y2": {
+          "checked": 6632,
+          "discrepant_abs_gt_1_dollar": 0,
+          "discrepant_records": 0,
+          "inconsistent_applicability": 0,
+          "max_abs_discrepancy_dollars": "0",
+          "records": 6741,
+          "skipped_all_reserved": 109
+        }
+      },
+      "cohort_flags_by_yearind": {
+        "1": {
+          "ALL5RDS=0": 284,
+          "ALL5RDS=1": 6295,
+          "DIED=0": 6512,
+          "DIED=1": 67,
+          "ENTRSRVY=0": 6397,
+          "ENTRSRVY=1": 182,
+          "INST=0": 6567,
+          "INST=1": 12,
+          "LEFTUS=0": 6574,
+          "LEFTUS=1": 5,
+          "MILITARY=0": 6573,
+          "MILITARY=1": 6,
+          "OTHER=0": 6561,
+          "OTHER=1": 18
+        },
+        "2": {
+          "ALL5RDS=0": 109,
+          "DIED=0": 21,
+          "DIED=1": 88,
+          "ENTRSRVY=0": 105,
+          "ENTRSRVY=1": 4,
+          "INST=0": 100,
+          "INST=1": 9,
+          "LEFTUS=0": 101,
+          "LEFTUS=1": 8,
+          "MILITARY=0": 106,
+          "MILITARY=1": 3,
+          "OTHER=0": 108,
+          "OTHER=1": 1
+        },
+        "3": {
+          "ALL5RDS=0": 53,
+          "DIED=0": 53,
+          "ENTRSRVY=0": 3,
+          "ENTRSRVY=1": 50,
+          "INST=0": 53,
+          "LEFTUS=0": 53,
+          "MILITARY=0": 51,
+          "MILITARY=1": 2,
+          "OTHER=0": 52,
+          "OTHER=1": 1
+        }
+      },
+      "cohort_reconciliation": {
+        "ALL5RDS=1": {
+          "documented": 6295,
+          "observed": 6295
+        },
+        "DIED=1": {
+          "documented": 155,
+          "observed": 155
+        },
+        "ENTRSRVY=1": {
+          "documented": 236,
+          "observed": 236
+        },
+        "INST=1": {
+          "documented": 21,
+          "observed": 21
+        },
+        "LEFTUS=1": {
+          "documented": 13,
+          "observed": 13
+        },
+        "MILITARY=1": {
+          "documented": 11,
+          "observed": 11
+        },
+        "OTHER=1": {
+          "documented": 20,
+          "observed": 20
+        },
+        "YEARIND=1": {
+          "documented": 6579,
+          "observed": 6579
+        },
+        "records_on_file": {
+          "documented": 6741,
+          "observed": 6741
+        }
+      },
+      "decimal_field_forms": {
+        "LONGWT": {
+          "explicit_point": 6741
+        },
+        "LSAQWT": {
+          "explicit_point": 6741
+        },
+        "POVLEVY1": {
+          "explicit_point": 6741
+        }
+      },
+      "design_structure": {
+        "all5rds_positive_longwt": {
+          "max_psus_in_a_stratum": 8,
+          "psus": 363,
+          "strata": 105,
+          "strata_with_1_psu": 1,
+          "strata_with_2_psus": 29,
+          "strata_with_3_or_more_psus": 75
+        },
+        "positive_longwt": {
+          "max_psus_in_a_stratum": 8,
+          "psus": 363,
+          "strata": 105,
+          "strata_with_1_psu": 1,
+          "strata_with_2_psus": 29,
+          "strata_with_3_or_more_psus": 75
+        },
+        "primary_candidate_yearind1_positive_longwt": {
+          "max_psus_in_a_stratum": 8,
+          "psus": 363,
+          "strata": 105,
+          "strata_with_1_psu": 1,
+          "strata_with_2_psus": 29,
+          "strata_with_3_or_more_psus": 75
+        }
+      },
+      "documented_weighted_all5rds_millions": 311.5,
+      "eligibility_rule_counts": {
+        "R0_all_records": 6741,
+        "R1_positive_longwt": 6741,
+        "R2_both_years": 6579,
+        "R3_both_years_positive_weight": 6579,
+        "R4_all_five_rounds": 6295,
+        "R5_both_years_no_death": 6512,
+        "R6_documented_all5_or_died_nonentrant": 6446,
+        "R7_documented_all5_or_died_in_both_years": 6362
+      },
+      "expenditure_fields": {
+        "TOTEXPY1": {
+          "applicable": 6688,
+          "records": 6741,
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "reserved_total": 53,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTEXPY2": {
+          "applicable": 6632,
+          "records": 6741,
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "reserved_total": 109,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTMCDY1": {
+          "applicable": 6688,
+          "records": 6741,
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "reserved_total": 53,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTMCDY2": {
+          "applicable": 6632,
+          "records": 6741,
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "reserved_total": 109,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTMCRY1": {
+          "applicable": 6688,
+          "records": 6741,
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "reserved_total": 53,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTMCRY2": {
+          "applicable": 6632,
+          "records": 6741,
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "reserved_total": 109,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTOFDY1": {
+          "applicable": 6688,
+          "records": 6741,
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "reserved_total": 53,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTOFDY2": {
+          "applicable": 6632,
+          "records": 6741,
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "reserved_total": 109,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTOSRY1": {
+          "applicable": 6688,
+          "records": 6741,
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "reserved_total": 53,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTOSRY2": {
+          "applicable": 6632,
+          "records": 6741,
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "reserved_total": 109,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTOTHY1": {
+          "applicable": 6688,
+          "records": 6741,
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "reserved_total": 53,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTOTHY2": {
+          "applicable": 6632,
+          "records": 6741,
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "reserved_total": 109,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTPRVY1": {
+          "applicable": 6688,
+          "records": 6741,
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "reserved_total": 53,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTPRVY2": {
+          "applicable": 6632,
+          "records": 6741,
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "reserved_total": 109,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTPTRY1": {
+          "applicable": 6688,
+          "records": 6741,
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "reserved_total": 53,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTPTRY2": {
+          "applicable": 6632,
+          "records": 6741,
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "reserved_total": 109,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTSLFY1": {
+          "applicable": 6688,
+          "records": 6741,
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "reserved_total": 53,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTSLFY2": {
+          "applicable": 6632,
+          "records": 6741,
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "reserved_total": 109,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTSTLY1": {
+          "applicable": 6688,
+          "records": 6741,
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "reserved_total": 53,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTSTLY2": {
+          "applicable": 6632,
+          "records": 6741,
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "reserved_total": 109,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTTCHY1": {
+          "applicable": 6688,
+          "records": 6741,
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "reserved_total": 53,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTTCHY2": {
+          "applicable": 6632,
+          "records": 6741,
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "reserved_total": 109,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTTRIY1": {
+          "applicable": 6688,
+          "records": 6741,
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "reserved_total": 53,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTTRIY2": {
+          "applicable": 6632,
+          "records": 6741,
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "reserved_total": 109,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTVAY1": {
+          "applicable": 6688,
+          "records": 6741,
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "reserved_total": 53,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTVAY2": {
+          "applicable": 6632,
+          "records": 6741,
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "reserved_total": 109,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTWCPY1": {
+          "applicable": 6688,
+          "records": 6741,
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "reserved_total": 53,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTWCPY2": {
+          "applicable": 6632,
+          "records": 6741,
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "reserved_total": 109,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        }
+      },
+      "field_scan": {
+        "all_fields_scanned": 2737,
+        "character_fields_in_layout": 26,
+        "numeric_fields_tracked_for_reserved_codes": 147,
+        "problems": {}
+      },
+      "file_format": {
+        "blank_lines": 0,
+        "bytes_read": 52296678,
+        "crlf_terminated": 6741,
+        "lf_terminated": 0,
+        "malformed": 0,
+        "non_ascii": 0,
+        "records": 6741,
+        "stray_carriage_return": 0,
+        "unterminated_final": 0,
+        "wrong_length_long": 0,
+        "wrong_length_short": 0
+      },
+      "households": {
+        "households": 3374,
+        "households_spanning_multiple_yearind_groups": 116,
+        "households_with_inconsistent_stratum_psu": 0,
+        "households_with_primary_candidate_members": 3330,
+        "households_with_two_or_more_primary_candidate_members": 1751,
+        "size_distribution": {
+          "1": 1568,
+          "10": 1,
+          "11": 1,
+          "2": 992,
+          "3": 348,
+          "4": 277,
+          "5": 124,
+          "6": 48,
+          "7": 13,
+          "8": 1,
+          "9": 1
+        }
+      },
+      "identifiers": {
+        "datayear_y2_distinct_values": [
+          "-001",
+          "2022"
+        ],
+        "duid_pid_pairs_duplicated": 0,
+        "dupersid_unique": true,
+        "numeric_preservation_note": "DUID, PID and DUPERSID are read as exact text; PID keeps leading zeros",
+        "panel_field_distinct_values": [
+          "26"
+        ],
+        "problems": {},
+        "unique_persons": 6741
+      },
+      "longwt_class_by_yearind_and_all5rds": {
+        "1|ALL5RDS=0": {
+          "positive": 284,
+          "reserved_or_negative": 0,
+          "unparseable": 0,
+          "zero": 0
+        },
+        "1|ALL5RDS=1": {
+          "positive": 6295,
+          "reserved_or_negative": 0,
+          "unparseable": 0,
+          "zero": 0
+        },
+        "2|ALL5RDS=0": {
+          "positive": 109,
+          "reserved_or_negative": 0,
+          "unparseable": 0,
+          "zero": 0
+        },
+        "3|ALL5RDS=0": {
+          "positive": 53,
+          "reserved_or_negative": 0,
+          "unparseable": 0,
+          "zero": 0
+        }
+      },
+      "outcome_applicability_by_yearind": {
+        "TOTEXPY1|YEARIND=1": {
+          "applicable": 6579
+        },
+        "TOTEXPY1|YEARIND=2": {
+          "applicable": 109
+        },
+        "TOTEXPY1|YEARIND=3": {
+          "reserved:-1": 53
+        },
+        "TOTEXPY2|YEARIND=1": {
+          "applicable": 6579
+        },
+        "TOTEXPY2|YEARIND=2": {
+          "reserved:-1": 109
+        },
+        "TOTEXPY2|YEARIND=3": {
+          "applicable": 53
+        }
+      },
+      "private_coverage_transition_counts_yearind1": {
+        "PRVEVY1=1|PRVEVY2=1": 3717,
+        "PRVEVY1=1|PRVEVY2=2": 151,
+        "PRVEVY1=2|PRVEVY2=1": 168,
+        "PRVEVY1=2|PRVEVY2=2": 2543
+      },
+      "records": {
+        "documented_persons": 6741,
+        "matches_documentation": true,
+        "physical_records": 6741
+      },
+      "scope_status_tables": {
+        "INSCOPY1": {
+          "YEARIND=1|code=1": 6564,
+          "YEARIND=1|code=3": 15,
+          "YEARIND=2|code=2": 34,
+          "YEARIND=2|code=5": 3,
+          "YEARIND=2|code=6": 71,
+          "YEARIND=2|code=9": 1,
+          "YEARIND=3|code=-1": 53
+        },
+        "INSCOPY2": {
+          "YEARIND=1|code=1": 6489,
+          "YEARIND=1|code=2": 19,
+          "YEARIND=1|code=3": 2,
+          "YEARIND=1|code=5": 3,
+          "YEARIND=1|code=6": 65,
+          "YEARIND=1|code=9": 1,
+          "YEARIND=2|code=-1": 109,
+          "YEARIND=3|code=1": 36,
+          "YEARIND=3|code=3": 17
+        },
+        "INSCPYR1": {
+          "YEARIND=1|code=1": 6579,
+          "YEARIND=2|code=1": 109,
+          "YEARIND=3|code=-1": 53
+        },
+        "INSCPYR2": {
+          "YEARIND=1|code=1": 6579,
+          "YEARIND=2|code=-1": 109,
+          "YEARIND=3|code=1": 53
+        },
+        "INSCY1": {
+          "YEARIND=1|code=1": 6579,
+          "YEARIND=2|code=2": 109,
+          "YEARIND=3|code=-1": 53
+        },
+        "INSCY2": {
+          "YEARIND=1|code=1": 6491,
+          "YEARIND=1|code=2": 88,
+          "YEARIND=2|code=-1": 109,
+          "YEARIND=3|code=1": 53
+        },
+        "PRVEVY1": {
+          "YEARIND=1|code=1": 3868,
+          "YEARIND=1|code=2": 2711,
+          "YEARIND=2|code=1": 44,
+          "YEARIND=2|code=2": 65,
+          "YEARIND=3|code=-1": 53
+        },
+        "PRVEVY2": {
+          "YEARIND=1|code=1": 3885,
+          "YEARIND=1|code=2": 2694,
+          "YEARIND=2|code=-1": 109,
+          "YEARIND=3|code=1": 32,
+          "YEARIND=3|code=2": 21
+        }
+      },
+      "variable_reserved_code_counts": {
+        "ACTLIM1": {
+          "reserved_code_counts": {
+            "-1": 439,
+            "-7": 5,
+            "-8": 8
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "ACTLIM3": {
+          "reserved_code_counts": {
+            "-1": 466,
+            "-7": 14,
+            "-8": 2
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "ADHDADY1": {
+          "reserved_code_counts": {
+            "-1": 5768
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "ADLHLP1": {
+          "reserved_code_counts": {
+            "-1": 118,
+            "-7": 5,
+            "-8": 4
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "AGEY1X": {
+          "reserved_code_counts": {
+            "-1": 125
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "ALL5RDS": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "ANGIDXY1": {
+          "reserved_code_counts": {
+            "-1": 1295,
+            "-8": 3
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "ARTHDXY1": {
+          "reserved_code_counts": {
+            "-1": 1295,
+            "-8": 2
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "ASTHDXY1": {
+          "reserved_code_counts": {
+            "-1": 84,
+            "-8": 2
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "BORNUSA": {
+          "reserved_code_counts": {
+            "-1": 33,
+            "-7": 7,
+            "-8": 1
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "BPMLDXY1": {
+          "reserved_code_counts": {
+            "-1": 4656,
+            "-8": 41
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "CANCERY1": {
+          "reserved_code_counts": {
+            "-1": 1295,
+            "-8": 2
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "CHBRON1": {
+          "reserved_code_counts": {
+            "-1": 1360,
+            "-15": 2,
+            "-7": 7,
+            "-8": 19
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "CHBRON3": {
+          "reserved_code_counts": {
+            "-1": 1381,
+            "-7": 7,
+            "-8": 11
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "CHDDXY1": {
+          "reserved_code_counts": {
+            "-1": 1295,
+            "-8": 5
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "CHOLDXY1": {
+          "reserved_code_counts": {
+            "-1": 1295,
+            "-8": 7
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "COGLIM1": {
+          "reserved_code_counts": {
+            "-1": 1359,
+            "-8": 9
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "DIABDXY1_M18": {
+          "reserved_code_counts": {
+            "-1": 84,
+            "-8": 2
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "DIED": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "DOBMM": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "DOBYY": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "DUID": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "DVTEXPY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "DVTOTY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "EDUCYR": {
+          "reserved_code_counts": {
+            "-1": 393,
+            "-7": 9,
+            "-8": 44
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "ELGRNDY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "ELGRNDY2": {
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "EMPHDXY1": {
+          "reserved_code_counts": {
+            "-1": 1295,
+            "-8": 3
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "EMPST1H": {
+          "reserved_code_counts": {
+            "-1": 1197
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "EMPST2H": {
+          "reserved_code_counts": {
+            "-1": 1190
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "ENTRSRVY": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "ERTEXPY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "ERTOTY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "FAMINCY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 1,
+          "unparseable": 0
+        },
+        "FAMSY1": {
+          "reserved_code_counts": {
+            "-1": 505
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "HHAEXPY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "HHNEXPY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "HHTOTDY1": {
+          "reserved_code_counts": {
+            "-1": 53,
+            "-15": 35
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "HIBPDXY1": {
+          "reserved_code_counts": {
+            "-1": 1295,
+            "-8": 3
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "HIDEG": {
+          "reserved_code_counts": {
+            "-7": 9,
+            "-8": 42
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "HISPANX": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "HWELLSPK": {
+          "reserved_code_counts": {
+            "-1": 5048
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "IADLHP1": {
+          "reserved_code_counts": {
+            "-1": 118,
+            "-7": 6,
+            "-8": 3
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "INSCOP1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "INSCOP2": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "INSCOP3": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "INSCOP4": {
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "INSCOP5": {
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "INSCOPY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "INSCOPY2": {
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "INSCOVY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "INSCOVY2": {
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "INSCPYR1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "INSCPYR2": {
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "INSCY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "INSCY2": {
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "INST": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "INSURCY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "INSURCY2": {
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "INSY1X": {
+          "reserved_code_counts": {
+            "-1": 125
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "INTVLANG": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "IPDISY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "IPNGTDY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "IPTEXPY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "JTPAIN1_M18": {
+          "reserved_code_counts": {
+            "-1": 2698,
+            "-7": 8,
+            "-8": 26
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "JTPAIN3_M18": {
+          "reserved_code_counts": {
+            "-1": 2987,
+            "-7": 4,
+            "-8": 12
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "K6SUM2": {
+          "reserved_code_counts": {
+            "-1": 2649,
+            "-15": 107
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "LEFTUS": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "LONGWT": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "LSAQWT": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "MARRYY1X": {
+          "reserved_code_counts": {
+            "-1": 53,
+            "-7": 2
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "MCDEVY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "MCREVY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "MIDXY1": {
+          "reserved_code_counts": {
+            "-1": 1295,
+            "-8": 2
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "MILDIF1": {
+          "reserved_code_counts": {
+            "-1": 5803,
+            "-15": 1,
+            "-7": 1,
+            "-8": 10
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "MILITARY": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "MNHLTH1": {
+          "reserved_code_counts": {
+            "-1": 119,
+            "-7": 4,
+            "-8": 5
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "MNHLTH2": {
+          "reserved_code_counts": {
+            "-1": 132,
+            "-7": 3,
+            "-8": 6
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "MNHLTH3": {
+          "reserved_code_counts": {
+            "-1": 162,
+            "-7": 8,
+            "-8": 9
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "OBDRVY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "OBTOTVY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "OBVEXPY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "OHRTDXY1": {
+          "reserved_code_counts": {
+            "-1": 1295,
+            "-8": 1
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "OPDRVY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "OPTEXPY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "OPTOTVY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "OTHER": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "OTHEXPY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "OTHLGSPK": {
+          "reserved_code_counts": {
+            "-1": 33,
+            "-7": 3,
+            "-8": 2
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "PANEL": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "PHQ22": {
+          "reserved_code_counts": {
+            "-1": 2649,
+            "-15": 75
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "PID": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "POVCATY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "POVLEVY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 1,
+          "unparseable": 0
+        },
+        "PRVEVY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "PRVEVY2": {
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "RACETHX": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "RACEV1X": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "REGIONY1": {
+          "reserved_code_counts": {
+            "-1": 125
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "RTHLTH1": {
+          "reserved_code_counts": {
+            "-1": 119,
+            "-7": 2,
+            "-8": 10
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "RTHLTH2": {
+          "reserved_code_counts": {
+            "-1": 132,
+            "-7": 3,
+            "-8": 6
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "RTHLTH3": {
+          "reserved_code_counts": {
+            "-1": 162,
+            "-7": 6,
+            "-8": 8
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "RXEXPY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "RXTOTY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "SAQRDS24": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "SEX": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "SOCLIM1": {
+          "reserved_code_counts": {
+            "-1": 118,
+            "-7": 5,
+            "-8": 11
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "STRKDXY1": {
+          "reserved_code_counts": {
+            "-1": 1295,
+            "-8": 2
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTEXPY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTEXPY2": {
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTMCDY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTMCDY2": {
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTMCRY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTMCRY2": {
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTOFDY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTOFDY2": {
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTOSRY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTOSRY2": {
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTOTHY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTOTHY2": {
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTPRVY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTPRVY2": {
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTPTRY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTPTRY2": {
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTSLFY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTSLFY2": {
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTSTLY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTSTLY2": {
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTTCHY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTTCHY2": {
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTTRIY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTTRIY2": {
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTVAY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTVAY2": {
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTWCPY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTWCPY2": {
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TRIEVY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "UNINSY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "UNINSY2": {
+          "reserved_code_counts": {
+            "-1": 109
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "VARPSU": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "VARSTR": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "VISEXPY1": {
+          "reserved_code_counts": {
+            "-1": 53
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "WLKDIF1": {
+          "reserved_code_counts": {
+            "-1": 5803,
+            "-15": 1,
+            "-7": 1,
+            "-8": 2
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "WLKLIM1": {
+          "reserved_code_counts": {
+            "-1": 118,
+            "-7": 5,
+            "-8": 4
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "WLKLIM3": {
+          "reserved_code_counts": {
+            "-1": 158,
+            "-7": 12,
+            "-8": 1
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "YEARIND": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "YRSINUS": {
+          "reserved_code_counts": {
+            "-1": 5788,
+            "-7": 15,
+            "-8": 12
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        }
+      },
+      "weight_population_totals_millions": {
+        "positive_longwt": "337.023",
+        "positive_longwt_and_all5rds": "311.540",
+        "positive_longwt_and_yearind1": "329.214"
+      },
+      "yearind_counts": {
+        "1": 6579,
+        "2": 109,
+        "3": 53
+      }
+    },
+    "HC-252": {
+      "accounting_identities": {
+        "TOTEXP_equals_sum_of_ten_sources_Y1": {
+          "checked": 8226,
+          "discrepant_abs_gt_1_dollar": 166,
+          "discrepant_records": 1644,
+          "inconsistent_applicability": 0,
+          "max_abs_discrepancy_dollars": "4",
+          "records": 8292,
+          "skipped_all_reserved": 66
+        },
+        "TOTEXP_equals_sum_of_ten_sources_Y2": {
+          "checked": 8175,
+          "discrepant_abs_gt_1_dollar": 173,
+          "discrepant_records": 1568,
+          "inconsistent_applicability": 0,
+          "max_abs_discrepancy_dollars": "3",
+          "records": 8292,
+          "skipped_all_reserved": 117
+        },
+        "TOTOTH_equals_OFD_plus_STL_plus_OSR_Y1": {
+          "checked": 8226,
+          "discrepant_abs_gt_1_dollar": 0,
+          "discrepant_records": 0,
+          "inconsistent_applicability": 0,
+          "max_abs_discrepancy_dollars": "0",
+          "records": 8292,
+          "skipped_all_reserved": 66
+        },
+        "TOTOTH_equals_OFD_plus_STL_plus_OSR_Y2": {
+          "checked": 8175,
+          "discrepant_abs_gt_1_dollar": 0,
+          "discrepant_records": 0,
+          "inconsistent_applicability": 0,
+          "max_abs_discrepancy_dollars": "0",
+          "records": 8292,
+          "skipped_all_reserved": 117
+        },
+        "TOTPTR_equals_PRV_plus_TRI_Y1": {
+          "checked": 8226,
+          "discrepant_abs_gt_1_dollar": 0,
+          "discrepant_records": 0,
+          "inconsistent_applicability": 0,
+          "max_abs_discrepancy_dollars": "0",
+          "records": 8292,
+          "skipped_all_reserved": 66
+        },
+        "TOTPTR_equals_PRV_plus_TRI_Y2": {
+          "checked": 8175,
+          "discrepant_abs_gt_1_dollar": 0,
+          "discrepant_records": 0,
+          "inconsistent_applicability": 0,
+          "max_abs_discrepancy_dollars": "0",
+          "records": 8292,
+          "skipped_all_reserved": 117
+        }
+      },
+      "cohort_flags_by_yearind": {
+        "1": {
+          "ALL5RDS=0": 297,
+          "ALL5RDS=1": 7812,
+          "DIED=0": 8048,
+          "DIED=1": 61,
+          "ENTRSRVY=0": 7935,
+          "ENTRSRVY=1": 174,
+          "INST=0": 8092,
+          "INST=1": 17,
+          "LEFTUS=0": 8095,
+          "LEFTUS=1": 14,
+          "MILITARY=0": 8097,
+          "MILITARY=1": 12,
+          "OTHER=0": 8086,
+          "OTHER=1": 23
+        },
+        "2": {
+          "ALL5RDS=0": 117,
+          "DIED=0": 29,
+          "DIED=1": 88,
+          "ENTRSRVY=0": 114,
+          "ENTRSRVY=1": 3,
+          "INST=0": 103,
+          "INST=1": 14,
+          "LEFTUS=0": 107,
+          "LEFTUS=1": 10,
+          "MILITARY=0": 111,
+          "MILITARY=1": 6,
+          "OTHER=0": 116,
+          "OTHER=1": 1
+        },
+        "3": {
+          "ALL5RDS=0": 66,
+          "DIED=0": 66,
+          "ENTRSRVY=0": 2,
+          "ENTRSRVY=1": 64,
+          "INST=0": 66,
+          "LEFTUS=0": 66,
+          "MILITARY=0": 64,
+          "MILITARY=1": 2,
+          "OTHER=0": 66
+        }
+      },
+      "cohort_reconciliation": {
+        "ALL5RDS=1": {
+          "documented": 7812,
+          "observed": 7812
+        },
+        "DIED=1": {
+          "documented": 149,
+          "observed": 149
+        },
+        "ENTRSRVY=1": {
+          "documented": 241,
+          "observed": 241
+        },
+        "INST=1": {
+          "documented": 31,
+          "observed": 31
+        },
+        "LEFTUS=1": {
+          "documented": 24,
+          "observed": 24
+        },
+        "MILITARY=1": {
+          "documented": 20,
+          "observed": 20
+        },
+        "OTHER=1": {
+          "documented": 24,
+          "observed": 24
+        },
+        "YEARIND=1": {
+          "documented": 8109,
+          "observed": 8109
+        },
+        "records_on_file": {
+          "documented": 8292,
+          "observed": 8292
+        }
+      },
+      "decimal_field_forms": {
+        "LONGWT": {
+          "explicit_point": 8292
+        },
+        "LSAQWT": {
+          "explicit_point": 8292
+        },
+        "POVLEVY1": {
+          "explicit_point": 8292
+        }
+      },
+      "design_structure": {
+        "all5rds_positive_longwt": {
+          "max_psus_in_a_stratum": 5,
+          "psus": 257,
+          "strata": 105,
+          "strata_with_1_psu": 0,
+          "strata_with_2_psus": 68,
+          "strata_with_3_or_more_psus": 37
+        },
+        "positive_longwt": {
+          "max_psus_in_a_stratum": 5,
+          "psus": 257,
+          "strata": 105,
+          "strata_with_1_psu": 0,
+          "strata_with_2_psus": 68,
+          "strata_with_3_or_more_psus": 37
+        },
+        "primary_candidate_yearind1_positive_longwt": {
+          "max_psus_in_a_stratum": 5,
+          "psus": 257,
+          "strata": 105,
+          "strata_with_1_psu": 0,
+          "strata_with_2_psus": 68,
+          "strata_with_3_or_more_psus": 37
+        }
+      },
+      "documented_weighted_all5rds_millions": 316.7,
+      "eligibility_rule_counts": {
+        "R0_all_records": 8292,
+        "R1_positive_longwt": 8292,
+        "R2_both_years": 8109,
+        "R3_both_years_positive_weight": 8109,
+        "R4_all_five_rounds": 7812,
+        "R5_both_years_no_death": 8048,
+        "R6_documented_all5_or_died_nonentrant": 7957,
+        "R7_documented_all5_or_died_in_both_years": 7873
+      },
+      "expenditure_fields": {
+        "TOTEXPY1": {
+          "applicable": 8226,
+          "records": 8292,
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "reserved_total": 66,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTEXPY2": {
+          "applicable": 8175,
+          "records": 8292,
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "reserved_total": 117,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTMCDY1": {
+          "applicable": 8226,
+          "records": 8292,
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "reserved_total": 66,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTMCDY2": {
+          "applicable": 8175,
+          "records": 8292,
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "reserved_total": 117,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTMCRY1": {
+          "applicable": 8226,
+          "records": 8292,
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "reserved_total": 66,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTMCRY2": {
+          "applicable": 8175,
+          "records": 8292,
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "reserved_total": 117,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTOFDY1": {
+          "applicable": 8226,
+          "records": 8292,
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "reserved_total": 66,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTOFDY2": {
+          "applicable": 8175,
+          "records": 8292,
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "reserved_total": 117,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTOSRY1": {
+          "applicable": 8226,
+          "records": 8292,
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "reserved_total": 66,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTOSRY2": {
+          "applicable": 8175,
+          "records": 8292,
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "reserved_total": 117,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTOTHY1": {
+          "applicable": 8226,
+          "records": 8292,
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "reserved_total": 66,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTOTHY2": {
+          "applicable": 8175,
+          "records": 8292,
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "reserved_total": 117,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTPRVY1": {
+          "applicable": 8226,
+          "records": 8292,
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "reserved_total": 66,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTPRVY2": {
+          "applicable": 8175,
+          "records": 8292,
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "reserved_total": 117,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTPTRY1": {
+          "applicable": 8226,
+          "records": 8292,
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "reserved_total": 66,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTPTRY2": {
+          "applicable": 8175,
+          "records": 8292,
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "reserved_total": 117,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTSLFY1": {
+          "applicable": 8226,
+          "records": 8292,
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "reserved_total": 66,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTSLFY2": {
+          "applicable": 8175,
+          "records": 8292,
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "reserved_total": 117,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTSTLY1": {
+          "applicable": 8226,
+          "records": 8292,
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "reserved_total": 66,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTSTLY2": {
+          "applicable": 8175,
+          "records": 8292,
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "reserved_total": 117,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTTCHY1": {
+          "applicable": 8226,
+          "records": 8292,
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "reserved_total": 66,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTTCHY2": {
+          "applicable": 8175,
+          "records": 8292,
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "reserved_total": 117,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTTRIY1": {
+          "applicable": 8226,
+          "records": 8292,
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "reserved_total": 66,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTTRIY2": {
+          "applicable": 8175,
+          "records": 8292,
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "reserved_total": 117,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTVAY1": {
+          "applicable": 8226,
+          "records": 8292,
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "reserved_total": 66,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTVAY2": {
+          "applicable": 8175,
+          "records": 8292,
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "reserved_total": 117,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTWCPY1": {
+          "applicable": 8226,
+          "records": 8292,
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "reserved_total": 66,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTWCPY2": {
+          "applicable": 8175,
+          "records": 8292,
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "reserved_total": 117,
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        }
+      },
+      "field_scan": {
+        "all_fields_scanned": 2648,
+        "character_fields_in_layout": 26,
+        "numeric_fields_tracked_for_reserved_codes": 147,
+        "problems": {}
+      },
+      "file_format": {
+        "blank_lines": 0,
+        "bytes_read": 62198292,
+        "crlf_terminated": 8292,
+        "lf_terminated": 0,
+        "malformed": 0,
+        "non_ascii": 0,
+        "records": 8292,
+        "stray_carriage_return": 0,
+        "unterminated_final": 0,
+        "wrong_length_long": 0,
+        "wrong_length_short": 0
+      },
+      "households": {
+        "households": 4050,
+        "households_spanning_multiple_yearind_groups": 131,
+        "households_with_inconsistent_stratum_psu": 0,
+        "households_with_primary_candidate_members": 4005,
+        "households_with_two_or_more_primary_candidate_members": 2103,
+        "size_distribution": {
+          "1": 1898,
+          "10": 2,
+          "2": 1097,
+          "3": 420,
+          "4": 377,
+          "5": 166,
+          "6": 62,
+          "7": 18,
+          "8": 6,
+          "9": 4
+        }
+      },
+      "identifiers": {
+        "datayear_y2_distinct_values": [
+          "-001",
+          "2023"
+        ],
+        "duid_pid_pairs_duplicated": 0,
+        "dupersid_unique": true,
+        "numeric_preservation_note": "DUID, PID and DUPERSID are read as exact text; PID keeps leading zeros",
+        "panel_field_distinct_values": [
+          "27"
+        ],
+        "problems": {},
+        "unique_persons": 8292
+      },
+      "longwt_class_by_yearind_and_all5rds": {
+        "1|ALL5RDS=0": {
+          "positive": 297,
+          "reserved_or_negative": 0,
+          "unparseable": 0,
+          "zero": 0
+        },
+        "1|ALL5RDS=1": {
+          "positive": 7812,
+          "reserved_or_negative": 0,
+          "unparseable": 0,
+          "zero": 0
+        },
+        "2|ALL5RDS=0": {
+          "positive": 117,
+          "reserved_or_negative": 0,
+          "unparseable": 0,
+          "zero": 0
+        },
+        "3|ALL5RDS=0": {
+          "positive": 66,
+          "reserved_or_negative": 0,
+          "unparseable": 0,
+          "zero": 0
+        }
+      },
+      "outcome_applicability_by_yearind": {
+        "TOTEXPY1|YEARIND=1": {
+          "applicable": 8109
+        },
+        "TOTEXPY1|YEARIND=2": {
+          "applicable": 117
+        },
+        "TOTEXPY1|YEARIND=3": {
+          "reserved:-1": 66
+        },
+        "TOTEXPY2|YEARIND=1": {
+          "applicable": 8109
+        },
+        "TOTEXPY2|YEARIND=2": {
+          "reserved:-1": 117
+        },
+        "TOTEXPY2|YEARIND=3": {
+          "applicable": 66
+        }
+      },
+      "private_coverage_transition_counts_yearind1": {
+        "PRVEVY1=1|PRVEVY2=1": 4486,
+        "PRVEVY1=1|PRVEVY2=2": 200,
+        "PRVEVY1=2|PRVEVY2=1": 275,
+        "PRVEVY1=2|PRVEVY2=2": 3148
+      },
+      "records": {
+        "documented_persons": 8292,
+        "matches_documentation": true,
+        "physical_records": 8292
+      },
+      "scope_status_tables": {
+        "INSCOPY1": {
+          "YEARIND=1|code=1": 8087,
+          "YEARIND=1|code=3": 21,
+          "YEARIND=1|code=5": 1,
+          "YEARIND=2|code=2": 27,
+          "YEARIND=2|code=5": 6,
+          "YEARIND=2|code=6": 84,
+          "YEARIND=3|code=-1": 66
+        },
+        "INSCOPY2": {
+          "YEARIND=1|code=1": 8010,
+          "YEARIND=1|code=2": 28,
+          "YEARIND=1|code=3": 4,
+          "YEARIND=1|code=5": 1,
+          "YEARIND=1|code=6": 66,
+          "YEARIND=2|code=-1": 117,
+          "YEARIND=3|code=1": 39,
+          "YEARIND=3|code=3": 27
+        },
+        "INSCPYR1": {
+          "YEARIND=1|code=1": 8109,
+          "YEARIND=2|code=1": 117,
+          "YEARIND=3|code=-1": 66
+        },
+        "INSCPYR2": {
+          "YEARIND=1|code=1": 8109,
+          "YEARIND=2|code=-1": 117,
+          "YEARIND=3|code=1": 66
+        },
+        "INSCY1": {
+          "YEARIND=1|code=1": 8108,
+          "YEARIND=1|code=2": 1,
+          "YEARIND=2|code=2": 117,
+          "YEARIND=3|code=-1": 66
+        },
+        "INSCY2": {
+          "YEARIND=1|code=1": 8014,
+          "YEARIND=1|code=2": 95,
+          "YEARIND=2|code=-1": 117,
+          "YEARIND=3|code=1": 66
+        },
+        "PRVEVY1": {
+          "YEARIND=1|code=1": 4686,
+          "YEARIND=1|code=2": 3423,
+          "YEARIND=2|code=1": 33,
+          "YEARIND=2|code=2": 84,
+          "YEARIND=3|code=-1": 66
+        },
+        "PRVEVY2": {
+          "YEARIND=1|code=1": 4761,
+          "YEARIND=1|code=2": 3348,
+          "YEARIND=2|code=-1": 117,
+          "YEARIND=3|code=1": 39,
+          "YEARIND=3|code=2": 27
+        }
+      },
+      "variable_reserved_code_counts": {
+        "ACTLIM1": {
+          "reserved_code_counts": {
+            "-1": 510,
+            "-7": 12,
+            "-8": 10
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "ACTLIM3": {
+          "reserved_code_counts": {
+            "-1": 530,
+            "-7": 17,
+            "-8": 2
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "ADHDADY1": {
+          "reserved_code_counts": {
+            "-1": 6979,
+            "-8": 1
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "ADLHLP1": {
+          "reserved_code_counts": {
+            "-1": 146,
+            "-7": 12,
+            "-8": 2
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "AGEY1X": {
+          "reserved_code_counts": {
+            "-1": 150
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "ALL5RDS": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "ANGIDXY1": {
+          "reserved_code_counts": {
+            "-1": 1665,
+            "-7": 3,
+            "-8": 5
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "ARTHDXY1": {
+          "reserved_code_counts": {
+            "-1": 1665,
+            "-7": 1,
+            "-8": 9
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "ASTHDXY1": {
+          "reserved_code_counts": {
+            "-1": 91,
+            "-7": 2,
+            "-8": 3
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "BORNUSA": {
+          "reserved_code_counts": {
+            "-1": 31,
+            "-7": 6,
+            "-8": 1
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "BPMLDXY1": {
+          "reserved_code_counts": {
+            "-1": 5813,
+            "-7": 1,
+            "-8": 43
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "CANCERY1": {
+          "reserved_code_counts": {
+            "-1": 1665,
+            "-15": 1,
+            "-7": 1,
+            "-8": 6
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "CHBRON1": {
+          "reserved_code_counts": {
+            "-1": 1746,
+            "-7": 15,
+            "-8": 27
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "CHBRON3": {
+          "reserved_code_counts": {
+            "-1": 1762,
+            "-7": 10,
+            "-8": 18
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "CHDDXY1": {
+          "reserved_code_counts": {
+            "-1": 1665,
+            "-7": 1,
+            "-8": 7
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "CHOLDXY1": {
+          "reserved_code_counts": {
+            "-1": 1665,
+            "-7": 2,
+            "-8": 13
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "COGLIM1": {
+          "reserved_code_counts": {
+            "-1": 1746,
+            "-8": 9
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "DIABDXY1_M18": {
+          "reserved_code_counts": {
+            "-1": 91,
+            "-7": 2,
+            "-8": 5
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "DIED": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "DOBMM": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "DOBYY": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "DUID": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "DVTEXPY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "DVTOTY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "EDUCYR": {
+          "reserved_code_counts": {
+            "-1": 473,
+            "-7": 20,
+            "-8": 51
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "ELGRNDY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "ELGRNDY2": {
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "EMPHDXY1": {
+          "reserved_code_counts": {
+            "-1": 1665,
+            "-7": 1,
+            "-8": 3
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "EMPST1H": {
+          "reserved_code_counts": {
+            "-1": 1541
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "EMPST2H": {
+          "reserved_code_counts": {
+            "-1": 1537
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "ENTRSRVY": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "ERTEXPY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "ERTOTY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "FAMINCY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 8,
+          "unparseable": 0
+        },
+        "FAMSY1": {
+          "reserved_code_counts": {
+            "-1": 752
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "HHAEXPY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "HHNEXPY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "HHTOTDY1": {
+          "reserved_code_counts": {
+            "-1": 66,
+            "-15": 33
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "HIBPDXY1": {
+          "reserved_code_counts": {
+            "-1": 1665,
+            "-7": 1,
+            "-8": 9
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "HIDEG": {
+          "reserved_code_counts": {
+            "-7": 21,
+            "-8": 45
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "HISPANX": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "HWELLSPK": {
+          "reserved_code_counts": {
+            "-1": 5758
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "IADLHP1": {
+          "reserved_code_counts": {
+            "-1": 146,
+            "-7": 19,
+            "-8": 9
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "INSCOP1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "INSCOP2": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "INSCOP3": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "INSCOP4": {
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "INSCOP5": {
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "INSCOPY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "INSCOPY2": {
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "INSCOVY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "INSCOVY2": {
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "INSCPYR1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "INSCPYR2": {
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "INSCY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "INSCY2": {
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "INST": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "INSURCY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "INSURCY2": {
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "INSY1X": {
+          "reserved_code_counts": {
+            "-1": 150
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "INTVLANG": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "IPDISY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "IPNGTDY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "IPTEXPY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "JTPAIN1_M18": {
+          "reserved_code_counts": {
+            "-1": 3292,
+            "-7": 15,
+            "-8": 27
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "JTPAIN3_M18": {
+          "reserved_code_counts": {
+            "-1": 3622,
+            "-7": 7,
+            "-8": 24
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "K6SUM2": {
+          "reserved_code_counts": {
+            "-1": 3891,
+            "-15": 198
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "LEFTUS": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "LONGWT": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "LSAQWT": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "MARRYY1X": {
+          "reserved_code_counts": {
+            "-1": 66,
+            "-7": 2
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "MCDEVY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "MCREVY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "MIDXY1": {
+          "reserved_code_counts": {
+            "-1": 1665,
+            "-7": 1,
+            "-8": 3
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "MILDIF1": {
+          "reserved_code_counts": {
+            "-1": 7280,
+            "-8": 15
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "MILITARY": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "MNHLTH1": {
+          "reserved_code_counts": {
+            "-1": 146,
+            "-7": 18,
+            "-8": 15
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "MNHLTH2": {
+          "reserved_code_counts": {
+            "-1": 158,
+            "-7": 11,
+            "-8": 14
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "MNHLTH3": {
+          "reserved_code_counts": {
+            "-1": 172,
+            "-7": 8,
+            "-8": 7
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "OBDRVY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "OBTOTVY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "OBVEXPY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "OHRTDXY1": {
+          "reserved_code_counts": {
+            "-1": 1665,
+            "-7": 1,
+            "-8": 4
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "OPDRVY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "OPTEXPY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "OPTOTVY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "OTHER": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "OTHEXPY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "OTHLGSPK": {
+          "reserved_code_counts": {
+            "-1": 31,
+            "-7": 6,
+            "-8": 2
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "PANEL": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "PHQ22": {
+          "reserved_code_counts": {
+            "-1": 3891,
+            "-15": 288
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "PID": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "POVCATY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "POVLEVY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 8,
+          "unparseable": 0
+        },
+        "PRVEVY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "PRVEVY2": {
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "RACETHX": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "RACEV1X": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "REGIONY1": {
+          "reserved_code_counts": {
+            "-1": 150
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "RTHLTH1": {
+          "reserved_code_counts": {
+            "-1": 146,
+            "-7": 17,
+            "-8": 5
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "RTHLTH2": {
+          "reserved_code_counts": {
+            "-1": 158,
+            "-7": 10,
+            "-8": 13
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "RTHLTH3": {
+          "reserved_code_counts": {
+            "-1": 172,
+            "-7": 4,
+            "-8": 7
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "RXEXPY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "RXTOTY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "SAQRDS24": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "SEX": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "SOCLIM1": {
+          "reserved_code_counts": {
+            "-1": 146,
+            "-7": 11,
+            "-8": 7
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "STRKDXY1": {
+          "reserved_code_counts": {
+            "-1": 1665,
+            "-7": 3,
+            "-8": 4
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTEXPY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTEXPY2": {
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTMCDY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTMCDY2": {
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTMCRY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTMCRY2": {
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTOFDY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTOFDY2": {
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTOSRY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTOSRY2": {
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTOTHY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTOTHY2": {
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTPRVY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTPRVY2": {
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTPTRY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTPTRY2": {
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTSLFY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTSLFY2": {
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTSTLY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTSTLY2": {
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTTCHY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTTCHY2": {
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTTRIY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTTRIY2": {
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTVAY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTVAY2": {
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTWCPY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TOTWCPY2": {
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "TRIEVY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "UNINSY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "UNINSY2": {
+          "reserved_code_counts": {
+            "-1": 117
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "VARPSU": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "VARSTR": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "VISEXPY1": {
+          "reserved_code_counts": {
+            "-1": 66
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "WLKDIF1": {
+          "reserved_code_counts": {
+            "-1": 7280,
+            "-8": 8
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "WLKLIM1": {
+          "reserved_code_counts": {
+            "-1": 146,
+            "-7": 13
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "WLKLIM3": {
+          "reserved_code_counts": {
+            "-1": 181,
+            "-7": 12,
+            "-8": 3
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "YEARIND": {
+          "reserved_code_counts": {},
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        },
+        "YRSINUS": {
+          "reserved_code_counts": {
+            "-1": 6820,
+            "-7": 23,
+            "-8": 7
+          },
+          "undocumented_negative_values": 0,
+          "unparseable": 0
+        }
+      },
+      "weight_population_totals_millions": {
+        "positive_longwt": "338.597",
+        "positive_longwt_and_all5rds": "316.722",
+        "positive_longwt_and_yearind1": "330.551"
+      },
+      "yearind_counts": {
+        "1": 8109,
+        "2": 117,
+        "3": 66
+      }
+    }
+  },
+  "phase": "2B",
+  "preflight_checksums": {
+    "all_match": true,
+    "artifacts_checked": 15,
+    "mismatches": []
+  },
+  "privacy_scan": {
+    "identifier_values_found_in_report": 0
+  },
+  "report_type": "structural_verification",
+  "schema_version": 1,
+  "scope": {
+    "authorized_sources": [
+      "HC-244",
+      "HC-252"
+    ],
+    "person_level_content_in_report": false,
+    "sealed_sources": [
+      "HC-257"
+    ],
+    "statistics_not_computed": [
+      "outcome mean or median",
+      "expenditure quantiles",
+      "outcome variance",
+      "high-cost prevalence",
+      "expenditure concentration",
+      "outcome correlations",
+      "predictor-outcome relationships",
+      "outcome distribution plots",
+      "model performance",
+      "group-level expenditure comparisons",
+      "zero-expenditure prevalence"
+    ]
+  },
+  "status": "STRUCTURAL AGGREGATE DIAGNOSTICS ONLY - NOT EXPLORATORY ANALYSIS"
+}

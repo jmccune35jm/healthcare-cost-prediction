@@ -1,0 +1,58 @@
+{
+  "ahrq_crosscheck": {
+    "note": "AHRQ 'Using Appropriate Price Indices' Table 3, 'PCE - Health', updated April 2026; an older vintage of the same BEA line, so small differences are revisions, not a different series.",
+    "values": {
+      "2021": "107.572",
+      "2022": "110.240",
+      "2023": "113.120",
+      "2024": "116.048"
+    }
+  },
+  "base_year_for_constant_dollars": 2024,
+  "conversion_formula": "amount_in_2024_dollars = nominal_amount * I_2024 / I_t, t = the variable's own calendar reference year",
+  "not_adjusted": "utilization counts, probabilities, categories, scores, weights",
+  "observations": {
+    "2017": "100.000",
+    "2021": "107.573",
+    "2022": "110.256",
+    "2023": "113.121",
+    "2024": "116.049"
+  },
+  "required_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "retrieval": {
+    "bea_file_last_modified_utc": "2026-11-25T13:30:02Z",
+    "register_sha256": "ca115f99e36952117ab91fdecc1b1a602296d6d70ee05ab5efec0a76d093c0d0",
+    "register_url": "https://apps.bea.gov/national/Release/TXT/SeriesRegister.txt",
+    "retrieved_at_utc": "2026-12-02T19:42:58Z",
+    "source_file_sha256": "ee5f1db60c96fa17784a6efe7c728f57a993187318b2989bea2fd296fd7f5b3c",
+    "source_file_size_bytes": 12094214,
+    "source_file_url": "https://apps.bea.gov/national/Release/TXT/NipaDataA.txt",
+    "vintage_note": "BEA revises these indexes (annual updates and comprehensive revisions). Values are pinned to the file whose SHA-256 is given; a later vintage may differ in the last decimals or more."
+  },
+  "schema_version": 1,
+  "series": {
+    "base_period": "2017=100",
+    "bea_series_code": "DHLTRG",
+    "bea_series_label": "Health",
+    "bea_table_line": "NIPA Table 2.5.4, line 37",
+    "bea_table_title": "Price Indexes for Personal Consumption Expenditures by Function",
+    "frequency": "annual",
+    "measure": "Fisher Price Index",
+    "name": "PCE-Health (as named in AHRQ price-index guidance)",
+    "publisher": "U.S. Bureau of Economic Analysis (BEA)",
+    "units": "index number"
+  },
+  "status": "verified_retrieved_not_frozen",
+  "substitution_policy": "No other series may be substituted without approval.",
+  "terms": {
+    "assessment": "BEA states that information on its Web site is in the public domain and may be reproduced without specific permission, so this small table is tracked; attribution is requested.",
+    "attribution": "Source: U.S. Bureau of Economic Analysis",
+    "quote": "unless stated otherwise, the information posted on the BEA Web site is in the public domain and may be used or reproduced without specific permission. A citation such as \"Source: U.S. Bureau of Economic Analysis\" would be appreciated.",
+    "url": "https://www.bea.gov/about/policies-and-information/linking"
+  }
+}

@@ -1,4 +1,4 @@
-# Cohort and Temporal Design (Phase 2A proposal)
+# Cohort and Temporal Design (Phase 2A proposal; Phase 2B update in Sec. 8)
 
 **Status: PROPOSED. Nothing in this document is frozen.** The partition below is
 a recommendation for human review. It has not been implemented in code and no
@@ -198,3 +198,67 @@ decline downloading HC-225 and HC-234 for Design C / extended sensitivities;
 
 The final holdout (Panel 28) is not inspected in Phase 2B except for
 identity/shape checks that do not read outcome values.
+
+## 8. Phase 2B update: approved design, observed structure, eligibility
+
+**Design decision (human review of Phase 2A).** Design B' is approved: HC-244 and
+HC-252 are pooled development data; HC-257 is a sealed holdout; HC-225, HC-234
+and HC-036 are not downloaded. The final evaluation is called a **later-cohort
+retrospective holdout with chronologically later outcomes and shared
+calendar-year exposure**. It is never called strictly prospective or fully
+out-of-time. The P26-to-P27 comparison is a development-only sensitivity, not
+external validation.
+
+**Observed structure** (aggregate counts from `reports/structural_verification.json`,
+development panels only). The record counts and every documented Table 2 count
+(YEARIND, ALL5RDS, DIED, INST, MILITARY, ENTRSRVY, LEFTUS, OTHER) are reproduced
+exactly: 6,741 / 8,292 records and 6,579 / 8,109 persons with YEARIND = 1. The
+weighted-population statement in the documentation (LONGWT applied to the
+ALL5RDS = 1 persons) is reproduced by the observed weight sums (311.5 M and 316.7
+M).
+
+| Rule | HC-244 | HC-252 |
+|---|---|---|
+| R0 all records | 6,741 | 8,292 |
+| R1 LONGWT > 0 | 6,741 | 8,292 |
+| R2 YEARIND = 1 | 6,579 | 8,109 |
+| R3 YEARIND = 1 and LONGWT > 0 | 6,579 | 8,109 |
+| R4 ALL5RDS = 1 | 6,295 | 7,812 |
+| R5 YEARIND = 1 and DIED = 0 | 6,512 | 8,048 |
+| R6 ALL5RDS = 1 or (ENTRSRVY = 0 and DIED = 1) | 6,446 | 7,957 |
+| R7 ALL5RDS = 1 or (DIED = 1 and YEARIND = 1) | 6,362 | 7,873 |
+
+Findings:
+
+* `LONGWT` is positive for **every** record on both files, in every YEARIND group
+  (so R1 = R0 and R3 = R2 here). This resolves the Phase 2A question.
+* `TOTEXPY1` is applicable exactly when YEARIND is 1 or 2 and `TOTEXPY2` exactly
+  when YEARIND is 1 or 3. YEARIND = 1 is therefore necessary and sufficient for
+  both annual totals to be defined.
+* Every rule uses second-year information (`YEARIND`, `ALL5RDS`, `DIED`); none
+  can be applied at a forecast origin. Results describe persons observed in both
+  years.
+* Households: 3,374 (HC-244) and 4,050 (HC-252); no household has members in two
+  (VARSTR, VARPSU) cells; 116 and 131 households have members in different
+  YEARIND groups. No DUID or DUPERSID is shared between the two panels; real
+  household recurrence across panels remains untestable.
+
+**Recommendation (proposed, decision required):** estimand A (primary): R3 (the
+least restrictive rule that defines both years); estimands B and C: R7 (the
+documentation's own analytic rule, whose weighted universe the documented
+population estimate describes). Sensitivities limited to: estimand A on R7, and
+R4 (excludes decedents). Partial-year exposure for decedents and entrants is not
+resolved.
+
+**Secondary outcome population (proposed):** persons in the primary cohort with
+any private insurance in the first year (`PRVEVY1`), never conditioned on
+second-year coverage. Structural counts of first-year-private persons who have no
+private coverage in the second year are in the report; they remain in the
+population.
+
+**Round 3 window:** the files contain no interview-date variable, so the Phase 2A
+question cannot be resolved from public data and remains a stated limitation.
+
+**Expenditure top-coding:** no top-coding or perturbation indicator was found in
+the documentation or the layouts; the question is unresolved and is not
+investigated by looking at expenditure extremes.

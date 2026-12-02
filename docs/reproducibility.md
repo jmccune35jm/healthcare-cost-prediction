@@ -139,9 +139,9 @@ SSL_CERT_FILE=/etc/ssl/cert.pem OMP_NUM_THREADS=2 \
   temporary file and `os.replace`, verifies pins, and is idempotent (an existing,
   matching file is not downloaded again; a mismatching file is an error).
 * Integrity is trust-on-first-use (AHRQ publishes no checksums on the pages
-  reviewed). Archives are listed from the ZIP central directory only; extraction
-  (`safe_extract`) is implemented and tested on synthetic archives but has **not**
-  been applied to the real files.
+  reviewed). In Phase 2A archives were listed from the ZIP central directory only;
+  in Phase 2B the two development archives were extracted under access grants
+  (below). The holdout archive has not been extracted.
 * The data are not committed and the repository license does not apply to them.
 
 ### Rebuilding the variable registry
@@ -155,6 +155,35 @@ This reads the official SAS layout text files only (names, positions, labels), n
 data records. The committed registry is validated by the test suite without the
 layout files.
 
+### Phase 2B commands
+
+```bash
+# Price index (BEA DHLTRG); SSL_CERT_FILE is needed on this python.org build
+SSL_CERT_FILE=/etc/ssl/cert.pem OMP_NUM_THREADS=2 \
+  .venv/bin/python -m healthcare_cost.data.price_index \
+  --dest data/raw/price_index --out configs/price_index.json \
+  --ahrq-crosscheck 2021=107.572 --ahrq-crosscheck 2022=110.240 \
+  --ahrq-crosscheck 2023=113.120 --ahrq-crosscheck 2024=116.048
+
+# Registry (reads layouts only)
+.venv/bin/python -m healthcare_cost.data.registry_spec \
+  --layout-dir data/raw/meps --out configs/variable_registry.json
+
+# Structural verification: development panels only; HC-257 cannot be authorized
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 \
+  .venv/bin/python -m healthcare_cost.data.structural_report \
+  --authorize HC-244 --authorize HC-252
+
+# Proposed specification (reads committed artifacts only)
+.venv/bin/python -m healthcare_cost.data.specification
+```
+
+`--authorize HC-257` exits with status 2 (sealed holdout). The structural run
+takes about 20 seconds and writes `reports/structural_verification.{json,md}`,
+`configs/documentation_checksums.json` and the git-ignored
+`data/processed/meps_dev/`. Thread variables are bounded at 2. No dependency was
+added; `requirements.lock` is unchanged.
+
 ### Phase 2A test files
 
 | File | Purpose |
@@ -167,3 +196,9 @@ layout files.
 Dependencies were not changed in Phase 2A; `requirements.lock` is unchanged and
 the acquisition code uses only the standard library. Thread variables remain
 bounded at 2 for every command above.
+
+### Phase 2B test file
+
+| File | Purpose |
+|---|---|
+| `tests/test_phase2b_structural.py` | default-deny access and holdout denial; fixed-width parsing, record-length and malformed-line handling, identifier text preservation, decimal semantics; eligibility rules, household keys and folds; structural diagnostics (reserved codes, accounting identities) on synthetic panels; absence of forbidden statistics and identifiers in reports; price-index conversion; end-to-end runner on a synthetic tree; registry timing policy; specification digest and consistency with committed artifacts |

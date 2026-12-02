@@ -88,10 +88,11 @@ def _entry(
     doc: str,
     transformation: str = "none (use as documented; reserved negative codes recoded to missing/indicator in Phase 2B)",
     permitted_uses: Sequence[str] = ("model_input",),
+    sensitivity_policy: str = "demographic_sensitivity",
 ) -> dict[str, Any]:
     policy = {
         "admit": ["primary", "demographic_sensitivity"],
-        "sensitivity_only": ["demographic_sensitivity"],
+        "sensitivity_only": [sensitivity_policy],
         "audit_only": ["fairness_audit"],
         "exclude": [],
     }[admission]
@@ -297,6 +298,7 @@ def _spec_entries() -> list[dict[str, Any]]:
     }
     for name, definition in dx.items():
         round1 = name in {"JTPAIN1_M18", "CHBRON1"}
+        unresolved = not round1
         add(
             _entry(
                 name,
@@ -308,13 +310,25 @@ def _spec_entries() -> list[dict[str, Any]]:
                 if round1
                 else "after_round_3_interview_early_year_2",
                 role="predictor",
-                admission="admit",
-                justification="Priority-condition flags are documented first-year survey items; "
-                + PRIMARY_JUSTIFICATION_NOTE,
+                admission="sensitivity_only" if unresolved else "admit",
+                sensitivity_policy="condition_flag_sensitivity",
+                justification=(
+                    "Annual 'ever diagnosed' flag whose timing relative to a forecast origin "
+                    "is unresolved (it may incorporate Round 3 reports, which are partly in "
+                    "the second year); excluded from the primary policy and admitted only "
+                    "to the pre-specified condition-flag sensitivity policy."
+                    if unresolved
+                    else "Round 1 item asked before any later-year information exists; "
+                    + PRIMARY_JUSTIFICATION_NOTE
+                ),
                 leakage=(
-                    "Priority Conditions Enumeration is asked in Round 1 (and for new members "
-                    "later); exact timing of updates within the first year must be confirmed "
-                    "in Phase 2B before the registry is frozen."
+                    "Annual priority-condition flags are built from the Priority Conditions "
+                    "Enumeration across rounds, and Round 3 straddles the year boundary; "
+                    "the documentation does not state whether a Round 3 report can set the "
+                    "first-year flag, so the flag may carry second-year information. "
+                    "Resolution requires information not in the public documentation."
+                    if unresolved
+                    else "Round 1 report; no second-year information."
                 ),
                 doc=_DOC_FYC + "Sec. 2.5.5; " + _DOC_LONG + "Sec. C.2.1.1 Table 1",
                 transformation="recode reserved negative codes; binary ever-diagnosed indicator + missing indicator",
@@ -717,6 +731,68 @@ def _spec_entries() -> list[dict[str, Any]]:
     return out
 
 
+def _timing_fields(entry: Mapping[str, Any]) -> dict[str, str]:
+    """Information-timing classification derived from the declared reference period."""
+    period = entry["reference_period"]
+    if entry["role"] not in {"predictor", "audit"} or period not in {
+        "time_invariant",
+        "R1",
+        "R2",
+        "Y1",
+    }:
+        return {
+            "information_timing": "not_a_predictor_input",
+            "forecast_origin_status": "not_applicable",
+            "retrospective_update_risk": "not_applicable",
+        }
+    if period == "time_invariant":
+        return {
+            "information_timing": "time_invariant",
+            "forecast_origin_status": "available_at_round_1_or_2_origin_candidate",
+            "retrospective_update_risk": "none_documented",
+        }
+    if period in {"R1", "R2"}:
+        return {
+            "information_timing": "round_1_report"
+            if period == "R1"
+            else "round_2_report",
+            "forecast_origin_status": "available_at_round_1_or_2_origin_candidate",
+            "retrospective_update_risk": "none_documented",
+        }
+    if entry["policy_membership"] == ["condition_flag_sensitivity"]:
+        return {
+            "information_timing": "first_year_condition_flag_timing_unresolved",
+            "forecast_origin_status": "timing_unresolved",
+            "retrospective_update_risk": "unresolved",
+        }
+    return {
+        "information_timing": "first_year_annual_aggregate",
+        "forecast_origin_status": "retrospective_first_year_measure",
+        "retrospective_update_risk": "possible_revision_after_year_end",
+    }
+
+
+def _cross_panel_summary(
+    layouts: Mapping[str, Mapping[str, Any]],
+    reserved: Mapping[str, Mapping[str, tuple[int, ...]]],
+    names: Sequence[str],
+) -> dict[str, Any]:
+    """Documentation-level cross-panel agreement of registered variables."""
+    width, reserved_diff = [], {}
+    names = [n for n in names if all(n in layouts[p] for p in layouts)]
+    for name in names:
+        if len({layouts[p][name].width for p in layouts}) > 1:
+            width.append(name)
+        if len({reserved[p].get(name, ()) for p in layouts}) > 1:
+            reserved_diff[name] = {p: list(reserved[p].get(name, ())) for p in layouts}
+    return {
+        "variables_checked": len(names),
+        "field_width_differs_between_panels": sorted(width),
+        "documented_reserved_codes_differ_between_panels": reserved_diff,
+        "note": "Same source name in every panel; widths and documented reserved-code sets are panel-specific and each panel is parsed with its own layout.",
+    }
+
+
 def sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("latin-1")).hexdigest()
 
@@ -740,6 +816,7 @@ def build_registry(layout_texts: Mapping[str, str]) -> dict[str, Any]:
         unregistered_counts[pid] = len(set(fields) - registered)
     for entry in entries:
         name = entry["harmonized_name"]
+        entry.update(_timing_fields(entry))
         entry["availability"] = {pid: name in layouts[pid] for pid in PANELS}
         codes: set[int] = set()
         for pid in PANELS:
@@ -763,6 +840,9 @@ def build_registry(layout_texts: Mapping[str, str]) -> dict[str, Any]:
         "unlisted_variables_policy": "exclude",
         "panels": panels,
         "unregistered_documented_variables_default_excluded": unregistered_counts,
+        "cross_panel_layout_summary": _cross_panel_summary(
+            layouts, reserved, sorted(registered)
+        ),
         "exclusion_rules": EXCLUSION_RULES,
         "policies": {
             "primary": "Proposed primary feature policy: first-year utilization, expenditure, "
@@ -770,6 +850,9 @@ def build_registry(layout_texts: Mapping[str, str]) -> dict[str, Any]:
             "no socioeconomic variables.",
             "demographic_sensitivity": "Primary plus socioeconomic variables and SAQ mental-health "
             "items, evaluated as a pre-specified sensitivity.",
+            "condition_flag_sensitivity": "Primary plus the annual first-year 'ever diagnosed' "
+            "condition flags whose timing relative to a forecast origin is unresolved; "
+            "evaluated only as a pre-specified sensitivity.",
             "fairness_audit": "Race, ethnicity, language and nativity used only to stratify "
             "evaluation; never model inputs.",
         },

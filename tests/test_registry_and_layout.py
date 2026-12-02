@@ -109,6 +109,9 @@ def _entry(**overrides: object) -> dict:
         "leakage_concerns": "A substantive leakage assessment statement.",
         "permitted_uses": ["model_input"],
         "documentation_reference": "synthetic",
+        "information_timing": "first_year_annual_aggregate",
+        "forecast_origin_status": "retrospective_first_year_measure",
+        "retrospective_update_risk": "possible_revision_after_year_end",
     }
     entry.update(overrides)
     return entry

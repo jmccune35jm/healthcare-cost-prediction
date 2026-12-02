@@ -1,4 +1,108 @@
 {
+  "cross_panel_layout_summary": {
+    "documented_reserved_codes_differ_between_panels": {
+      "FAMINCY1": {
+        "HC-244": [
+          -1
+        ],
+        "HC-252": [
+          -1
+        ],
+        "HC-257": [
+          -15,
+          -9,
+          -8,
+          -7,
+          -1
+        ]
+      },
+      "K6SUM2": {
+        "HC-244": [
+          -15,
+          -9,
+          -8,
+          -7,
+          -2,
+          -1
+        ],
+        "HC-252": [
+          -15,
+          -9,
+          -8,
+          -7,
+          -2,
+          -1
+        ],
+        "HC-257": [
+          -15,
+          -1
+        ]
+      },
+      "PHQ22": {
+        "HC-244": [
+          -15,
+          -9,
+          -8,
+          -7,
+          -2,
+          -1
+        ],
+        "HC-252": [
+          -15,
+          -9,
+          -8,
+          -7,
+          -2,
+          -1
+        ],
+        "HC-257": [
+          -15,
+          -1
+        ]
+      },
+      "POVLEVY1": {
+        "HC-244": [
+          -1
+        ],
+        "HC-252": [
+          -1
+        ],
+        "HC-257": [
+          -15,
+          -9,
+          -8,
+          -7,
+          -2,
+          -1
+        ]
+      }
+    },
+    "field_width_differs_between_panels": [
+      "CANCERY1",
+      "CHBRON1",
+      "ERTEXPY1",
+      "FAMINCY1",
+      "HHNEXPY1",
+      "IPNGTDY1",
+      "MILDIF1",
+      "OBDRVY1",
+      "OPTOTVY1",
+      "POVLEVY1",
+      "RXEXPY1",
+      "TOTEXPY1",
+      "TOTEXPY2",
+      "TOTMCDY1",
+      "TOTMCDY2",
+      "TOTOFDY2",
+      "TOTOTHY1",
+      "TOTSLFY1",
+      "TOTTRIY1",
+      "VISEXPY1",
+      "WLKDIF1"
+    ],
+    "note": "Same source name in every panel; widths and documented reserved-code sets are panel-specific and each panel is parsed with its own layout.",
+    "variables_checked": 142
+  },
   "default_admission": "exclude",
   "exclusion_rules": [
     {
@@ -63,6 +167,7 @@
     }
   },
   "policies": {
+    "condition_flag_sensitivity": "Primary plus the annual first-year 'ever diagnosed' condition flags whose timing relative to a forecast origin is unresolved; evaluated only as a pre-specified sensitivity.",
     "demographic_sensitivity": "Primary plus socioeconomic variables and SAQ mental-health items, evaluated as a pre-specified sensitivity.",
     "fairness_audit": "Race, ethnicity, language and nativity used only to stratify evaluation; never model inputs.",
     "primary": "Proposed primary feature policy: first-year utilization, expenditure, conditions, health status, insurance, age, sex, region. No race/ethnicity, no socioeconomic variables."
@@ -93,7 +198,9 @@
         -1
       ],
       "earliest_availability": "after_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "TOTEXPY2",
+      "information_timing": "not_a_predictor_input",
       "justification": "Provisional PRIMARY outcome.",
       "layout": {
         "HC-244": {
@@ -125,6 +232,7 @@
       ],
       "policy_membership": [],
       "reference_period": "Y2",
+      "retrospective_update_risk": "not_applicable",
       "role": "outcome",
       "source_names": {
         "HC-244": "TOTEXPY2",
@@ -152,7 +260,9 @@
         -1
       ],
       "earliest_availability": "after_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "TOTPRVY2",
+      "information_timing": "not_a_predictor_input",
       "justification": "Provisional SECONDARY outcome (conditional on a coverage definition to be fixed).",
       "layout": {
         "HC-244": {
@@ -184,6 +294,7 @@
       ],
       "policy_membership": [],
       "reference_period": "Y2",
+      "retrospective_update_risk": "not_applicable",
       "role": "outcome",
       "source_names": {
         "HC-244": "TOTPRVY2",
@@ -211,7 +322,9 @@
         -1
       ],
       "earliest_availability": "after_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "TOTMCRY2",
+      "information_timing": "not_a_predictor_input",
       "justification": "Candidate descriptive/decomposition outcome; not a confirmatory target.",
       "layout": {
         "HC-244": {
@@ -243,6 +356,7 @@
       ],
       "policy_membership": [],
       "reference_period": "Y2",
+      "retrospective_update_risk": "not_applicable",
       "role": "outcome",
       "source_names": {
         "HC-244": "TOTMCRY2",
@@ -270,7 +384,9 @@
         -1
       ],
       "earliest_availability": "after_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "TOTMCDY2",
+      "information_timing": "not_a_predictor_input",
       "justification": "Candidate descriptive/decomposition outcome; not a confirmatory target.",
       "layout": {
         "HC-244": {
@@ -302,6 +418,7 @@
       ],
       "policy_membership": [],
       "reference_period": "Y2",
+      "retrospective_update_risk": "not_applicable",
       "role": "outcome",
       "source_names": {
         "HC-244": "TOTMCDY2",
@@ -329,7 +446,9 @@
         -1
       ],
       "earliest_availability": "after_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "TOTSLFY2",
+      "information_timing": "not_a_predictor_input",
       "justification": "Candidate descriptive/decomposition outcome; not a confirmatory target.",
       "layout": {
         "HC-244": {
@@ -361,6 +480,7 @@
       ],
       "policy_membership": [],
       "reference_period": "Y2",
+      "retrospective_update_risk": "not_applicable",
       "role": "outcome",
       "source_names": {
         "HC-244": "TOTSLFY2",
@@ -388,7 +508,9 @@
         -1
       ],
       "earliest_availability": "after_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "TOTVAY2",
+      "information_timing": "not_a_predictor_input",
       "justification": "Candidate descriptive/decomposition outcome; not a confirmatory target.",
       "layout": {
         "HC-244": {
@@ -420,6 +542,7 @@
       ],
       "policy_membership": [],
       "reference_period": "Y2",
+      "retrospective_update_risk": "not_applicable",
       "role": "outcome",
       "source_names": {
         "HC-244": "TOTVAY2",
@@ -447,7 +570,9 @@
         -1
       ],
       "earliest_availability": "after_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "TOTTRIY2",
+      "information_timing": "not_a_predictor_input",
       "justification": "Candidate descriptive/decomposition outcome; not a confirmatory target.",
       "layout": {
         "HC-244": {
@@ -479,6 +604,7 @@
       ],
       "policy_membership": [],
       "reference_period": "Y2",
+      "retrospective_update_risk": "not_applicable",
       "role": "outcome",
       "source_names": {
         "HC-244": "TOTTRIY2",
@@ -506,7 +632,9 @@
         -1
       ],
       "earliest_availability": "after_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "TOTOFDY2",
+      "information_timing": "not_a_predictor_input",
       "justification": "Candidate descriptive/decomposition outcome; not a confirmatory target.",
       "layout": {
         "HC-244": {
@@ -538,6 +666,7 @@
       ],
       "policy_membership": [],
       "reference_period": "Y2",
+      "retrospective_update_risk": "not_applicable",
       "role": "outcome",
       "source_names": {
         "HC-244": "TOTOFDY2",
@@ -565,7 +694,9 @@
         -1
       ],
       "earliest_availability": "after_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "TOTSTLY2",
+      "information_timing": "not_a_predictor_input",
       "justification": "Candidate descriptive/decomposition outcome; not a confirmatory target.",
       "layout": {
         "HC-244": {
@@ -597,6 +728,7 @@
       ],
       "policy_membership": [],
       "reference_period": "Y2",
+      "retrospective_update_risk": "not_applicable",
       "role": "outcome",
       "source_names": {
         "HC-244": "TOTSTLY2",
@@ -624,7 +756,9 @@
         -1
       ],
       "earliest_availability": "after_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "TOTWCPY2",
+      "information_timing": "not_a_predictor_input",
       "justification": "Candidate descriptive/decomposition outcome; not a confirmatory target.",
       "layout": {
         "HC-244": {
@@ -656,6 +790,7 @@
       ],
       "policy_membership": [],
       "reference_period": "Y2",
+      "retrospective_update_risk": "not_applicable",
       "role": "outcome",
       "source_names": {
         "HC-244": "TOTWCPY2",
@@ -683,7 +818,9 @@
         -1
       ],
       "earliest_availability": "after_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "TOTOSRY2",
+      "information_timing": "not_a_predictor_input",
       "justification": "Candidate descriptive/decomposition outcome; not a confirmatory target.",
       "layout": {
         "HC-244": {
@@ -715,6 +852,7 @@
       ],
       "policy_membership": [],
       "reference_period": "Y2",
+      "retrospective_update_risk": "not_applicable",
       "role": "outcome",
       "source_names": {
         "HC-244": "TOTOSRY2",
@@ -742,7 +880,9 @@
         -1
       ],
       "earliest_availability": "after_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "TOTPTRY2",
+      "information_timing": "not_a_predictor_input",
       "justification": "Candidate descriptive/decomposition outcome; not a confirmatory target.",
       "layout": {
         "HC-244": {
@@ -774,6 +914,7 @@
       ],
       "policy_membership": [],
       "reference_period": "Y2",
+      "retrospective_update_risk": "not_applicable",
       "role": "outcome",
       "source_names": {
         "HC-244": "TOTPTRY2",
@@ -801,7 +942,9 @@
         -1
       ],
       "earliest_availability": "after_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "TOTOTHY2",
+      "information_timing": "not_a_predictor_input",
       "justification": "Candidate descriptive/decomposition outcome; not a confirmatory target.",
       "layout": {
         "HC-244": {
@@ -833,6 +976,7 @@
       ],
       "policy_membership": [],
       "reference_period": "Y2",
+      "retrospective_update_risk": "not_applicable",
       "role": "outcome",
       "source_names": {
         "HC-244": "TOTOTHY2",
@@ -860,7 +1004,9 @@
         -1
       ],
       "earliest_availability": "after_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "TOTTCHY2",
+      "information_timing": "not_a_predictor_input",
       "justification": "Charges are not expenditures (payments); never an outcome; excludes Rx.",
       "layout": {
         "HC-244": {
@@ -891,6 +1037,7 @@
       ],
       "policy_membership": [],
       "reference_period": "Y2",
+      "retrospective_update_risk": "not_applicable",
       "role": "audit",
       "source_names": {
         "HC-244": "TOTTCHY2",
@@ -918,7 +1065,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "TOTEXPY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "Prior-year spending is the standard strongest risk signal; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -952,6 +1101,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "TOTEXPY1",
@@ -979,7 +1129,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "TOTSLFY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "Prior-year spending is the standard strongest risk signal; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -1013,6 +1165,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "TOTSLFY1",
@@ -1040,7 +1193,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "TOTMCRY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "Prior-year spending is the standard strongest risk signal; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -1074,6 +1229,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "TOTMCRY1",
@@ -1101,7 +1257,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "TOTMCDY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "Prior-year spending is the standard strongest risk signal; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -1135,6 +1293,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "TOTMCDY1",
@@ -1162,7 +1321,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "TOTPRVY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "Prior-year spending is the standard strongest risk signal; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -1196,6 +1357,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "TOTPRVY1",
@@ -1223,7 +1385,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "TOTVAY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "Prior-year spending is the standard strongest risk signal; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -1257,6 +1421,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "TOTVAY1",
@@ -1284,7 +1449,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "TOTTRIY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "Prior-year spending is the standard strongest risk signal; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -1318,6 +1485,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "TOTTRIY1",
@@ -1345,7 +1513,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "TOTWCPY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "Prior-year spending is the standard strongest risk signal; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -1379,6 +1549,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "TOTWCPY1",
@@ -1406,7 +1577,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "TOTOTHY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "Prior-year spending is the standard strongest risk signal; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -1440,6 +1613,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "TOTOTHY1",
@@ -1467,7 +1641,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "RXEXPY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "Prior-year spending is the standard strongest risk signal; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -1501,6 +1677,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "RXEXPY1",
@@ -1528,7 +1705,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "OBVEXPY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "Prior-year spending is the standard strongest risk signal; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -1562,6 +1741,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "OBVEXPY1",
@@ -1589,7 +1769,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "OPTEXPY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "Prior-year spending is the standard strongest risk signal; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -1623,6 +1805,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "OPTEXPY1",
@@ -1650,7 +1833,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "ERTEXPY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "Prior-year spending is the standard strongest risk signal; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -1684,6 +1869,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "ERTEXPY1",
@@ -1711,7 +1897,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "IPTEXPY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "Prior-year spending is the standard strongest risk signal; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -1745,6 +1933,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "IPTEXPY1",
@@ -1772,7 +1961,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "DVTEXPY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "Prior-year spending is the standard strongest risk signal; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -1806,6 +1997,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "DVTEXPY1",
@@ -1833,7 +2025,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "HHAEXPY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "Prior-year spending is the standard strongest risk signal; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -1867,6 +2061,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "HHAEXPY1",
@@ -1894,7 +2089,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "HHNEXPY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "Prior-year spending is the standard strongest risk signal; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -1928,6 +2125,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "HHNEXPY1",
@@ -1955,7 +2153,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "VISEXPY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "Prior-year spending is the standard strongest risk signal; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -1989,6 +2189,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "VISEXPY1",
@@ -2016,7 +2217,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "OTHEXPY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "Prior-year spending is the standard strongest risk signal; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -2050,6 +2253,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "OTHEXPY1",
@@ -2077,7 +2281,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "TOTTCHY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "Charges are list-price artifacts, exclude Rx and add no documented information beyond payments; default exclude.",
       "layout": {
         "HC-244": {
@@ -2108,6 +2314,7 @@
       ],
       "policy_membership": [],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "TOTTCHY1",
@@ -2136,7 +2343,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "OBTOTVY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "First-year utilization is a standard prior-use signal; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -2170,6 +2379,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "OBTOTVY1",
@@ -2198,7 +2408,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "OBDRVY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "First-year utilization is a standard prior-use signal; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -2232,6 +2444,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "OBDRVY1",
@@ -2260,7 +2473,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "OPTOTVY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "First-year utilization is a standard prior-use signal; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -2294,6 +2509,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "OPTOTVY1",
@@ -2322,7 +2538,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "OPDRVY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "First-year utilization is a standard prior-use signal; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -2356,6 +2574,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "OPDRVY1",
@@ -2384,7 +2603,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "ERTOTY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "First-year utilization is a standard prior-use signal; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -2418,6 +2639,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "ERTOTY1",
@@ -2446,7 +2668,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "IPDISY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "First-year utilization is a standard prior-use signal; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -2480,6 +2704,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "IPDISY1",
@@ -2508,7 +2733,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "IPNGTDY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "First-year utilization is a standard prior-use signal; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -2542,6 +2769,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "IPNGTDY1",
@@ -2570,7 +2798,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "DVTOTY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "First-year utilization is a standard prior-use signal; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -2604,6 +2834,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "DVTOTY1",
@@ -2632,7 +2863,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "HHTOTDY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "First-year utilization is a standard prior-use signal; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -2666,6 +2899,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "HHTOTDY1",
@@ -2694,7 +2928,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "RXTOTY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "First-year utilization is a standard prior-use signal; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -2728,6 +2964,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "RXTOTY1",
@@ -2739,7 +2976,7 @@
       "units": "count"
     },
     {
-      "admission": "admit",
+      "admission": "sensitivity_only",
       "availability": {
         "HC-244": true,
         "HC-252": true,
@@ -2756,8 +2993,10 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "timing_unresolved",
       "harmonized_name": "HIBPDXY1",
-      "justification": "Priority-condition flags are documented first-year survey items; Proposed admission for human review; first-year information only.",
+      "information_timing": "first_year_condition_flag_timing_unresolved",
+      "justification": "Annual 'ever diagnosed' flag whose timing relative to a forecast origin is unresolved (it may incorporate Round 3 reports, which are partly in the second year); excluded from the primary policy and admitted only to the pre-specified condition-flag sensitivity policy.",
       "layout": {
         "HC-244": {
           "decimals": 0,
@@ -2781,15 +3020,15 @@
           "width": 2
         }
       },
-      "leakage_concerns": "Priority Conditions Enumeration is asked in Round 1 (and for new members later); exact timing of updates within the first year must be confirmed in Phase 2B before the registry is frozen.",
+      "leakage_concerns": "Annual priority-condition flags are built from the Priority Conditions Enumeration across rounds, and Round 3 straddles the year boundary; the documentation does not state whether a Round 3 report can set the first-year flag, so the flag may carry second-year information. Resolution requires information not in the public documentation.",
       "permitted_uses": [
         "model_input"
       ],
       "policy_membership": [
-        "primary",
-        "demographic_sensitivity"
+        "condition_flag_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "unresolved",
       "role": "predictor",
       "source_names": {
         "HC-244": "HIBPDXY1",
@@ -2801,7 +3040,7 @@
       "units": "coded category"
     },
     {
-      "admission": "admit",
+      "admission": "sensitivity_only",
       "availability": {
         "HC-244": true,
         "HC-252": true,
@@ -2818,8 +3057,10 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "timing_unresolved",
       "harmonized_name": "CHDDXY1",
-      "justification": "Priority-condition flags are documented first-year survey items; Proposed admission for human review; first-year information only.",
+      "information_timing": "first_year_condition_flag_timing_unresolved",
+      "justification": "Annual 'ever diagnosed' flag whose timing relative to a forecast origin is unresolved (it may incorporate Round 3 reports, which are partly in the second year); excluded from the primary policy and admitted only to the pre-specified condition-flag sensitivity policy.",
       "layout": {
         "HC-244": {
           "decimals": 0,
@@ -2843,15 +3084,15 @@
           "width": 2
         }
       },
-      "leakage_concerns": "Priority Conditions Enumeration is asked in Round 1 (and for new members later); exact timing of updates within the first year must be confirmed in Phase 2B before the registry is frozen.",
+      "leakage_concerns": "Annual priority-condition flags are built from the Priority Conditions Enumeration across rounds, and Round 3 straddles the year boundary; the documentation does not state whether a Round 3 report can set the first-year flag, so the flag may carry second-year information. Resolution requires information not in the public documentation.",
       "permitted_uses": [
         "model_input"
       ],
       "policy_membership": [
-        "primary",
-        "demographic_sensitivity"
+        "condition_flag_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "unresolved",
       "role": "predictor",
       "source_names": {
         "HC-244": "CHDDXY1",
@@ -2863,7 +3104,7 @@
       "units": "coded category"
     },
     {
-      "admission": "admit",
+      "admission": "sensitivity_only",
       "availability": {
         "HC-244": true,
         "HC-252": true,
@@ -2880,8 +3121,10 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "timing_unresolved",
       "harmonized_name": "ANGIDXY1",
-      "justification": "Priority-condition flags are documented first-year survey items; Proposed admission for human review; first-year information only.",
+      "information_timing": "first_year_condition_flag_timing_unresolved",
+      "justification": "Annual 'ever diagnosed' flag whose timing relative to a forecast origin is unresolved (it may incorporate Round 3 reports, which are partly in the second year); excluded from the primary policy and admitted only to the pre-specified condition-flag sensitivity policy.",
       "layout": {
         "HC-244": {
           "decimals": 0,
@@ -2905,15 +3148,15 @@
           "width": 2
         }
       },
-      "leakage_concerns": "Priority Conditions Enumeration is asked in Round 1 (and for new members later); exact timing of updates within the first year must be confirmed in Phase 2B before the registry is frozen.",
+      "leakage_concerns": "Annual priority-condition flags are built from the Priority Conditions Enumeration across rounds, and Round 3 straddles the year boundary; the documentation does not state whether a Round 3 report can set the first-year flag, so the flag may carry second-year information. Resolution requires information not in the public documentation.",
       "permitted_uses": [
         "model_input"
       ],
       "policy_membership": [
-        "primary",
-        "demographic_sensitivity"
+        "condition_flag_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "unresolved",
       "role": "predictor",
       "source_names": {
         "HC-244": "ANGIDXY1",
@@ -2925,7 +3168,7 @@
       "units": "coded category"
     },
     {
-      "admission": "admit",
+      "admission": "sensitivity_only",
       "availability": {
         "HC-244": true,
         "HC-252": true,
@@ -2942,8 +3185,10 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "timing_unresolved",
       "harmonized_name": "MIDXY1",
-      "justification": "Priority-condition flags are documented first-year survey items; Proposed admission for human review; first-year information only.",
+      "information_timing": "first_year_condition_flag_timing_unresolved",
+      "justification": "Annual 'ever diagnosed' flag whose timing relative to a forecast origin is unresolved (it may incorporate Round 3 reports, which are partly in the second year); excluded from the primary policy and admitted only to the pre-specified condition-flag sensitivity policy.",
       "layout": {
         "HC-244": {
           "decimals": 0,
@@ -2967,15 +3212,15 @@
           "width": 2
         }
       },
-      "leakage_concerns": "Priority Conditions Enumeration is asked in Round 1 (and for new members later); exact timing of updates within the first year must be confirmed in Phase 2B before the registry is frozen.",
+      "leakage_concerns": "Annual priority-condition flags are built from the Priority Conditions Enumeration across rounds, and Round 3 straddles the year boundary; the documentation does not state whether a Round 3 report can set the first-year flag, so the flag may carry second-year information. Resolution requires information not in the public documentation.",
       "permitted_uses": [
         "model_input"
       ],
       "policy_membership": [
-        "primary",
-        "demographic_sensitivity"
+        "condition_flag_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "unresolved",
       "role": "predictor",
       "source_names": {
         "HC-244": "MIDXY1",
@@ -2987,7 +3232,7 @@
       "units": "coded category"
     },
     {
-      "admission": "admit",
+      "admission": "sensitivity_only",
       "availability": {
         "HC-244": true,
         "HC-252": true,
@@ -3004,8 +3249,10 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "timing_unresolved",
       "harmonized_name": "OHRTDXY1",
-      "justification": "Priority-condition flags are documented first-year survey items; Proposed admission for human review; first-year information only.",
+      "information_timing": "first_year_condition_flag_timing_unresolved",
+      "justification": "Annual 'ever diagnosed' flag whose timing relative to a forecast origin is unresolved (it may incorporate Round 3 reports, which are partly in the second year); excluded from the primary policy and admitted only to the pre-specified condition-flag sensitivity policy.",
       "layout": {
         "HC-244": {
           "decimals": 0,
@@ -3029,15 +3276,15 @@
           "width": 2
         }
       },
-      "leakage_concerns": "Priority Conditions Enumeration is asked in Round 1 (and for new members later); exact timing of updates within the first year must be confirmed in Phase 2B before the registry is frozen.",
+      "leakage_concerns": "Annual priority-condition flags are built from the Priority Conditions Enumeration across rounds, and Round 3 straddles the year boundary; the documentation does not state whether a Round 3 report can set the first-year flag, so the flag may carry second-year information. Resolution requires information not in the public documentation.",
       "permitted_uses": [
         "model_input"
       ],
       "policy_membership": [
-        "primary",
-        "demographic_sensitivity"
+        "condition_flag_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "unresolved",
       "role": "predictor",
       "source_names": {
         "HC-244": "OHRTDXY1",
@@ -3049,7 +3296,7 @@
       "units": "coded category"
     },
     {
-      "admission": "admit",
+      "admission": "sensitivity_only",
       "availability": {
         "HC-244": true,
         "HC-252": true,
@@ -3066,8 +3313,10 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "timing_unresolved",
       "harmonized_name": "STRKDXY1",
-      "justification": "Priority-condition flags are documented first-year survey items; Proposed admission for human review; first-year information only.",
+      "information_timing": "first_year_condition_flag_timing_unresolved",
+      "justification": "Annual 'ever diagnosed' flag whose timing relative to a forecast origin is unresolved (it may incorporate Round 3 reports, which are partly in the second year); excluded from the primary policy and admitted only to the pre-specified condition-flag sensitivity policy.",
       "layout": {
         "HC-244": {
           "decimals": 0,
@@ -3091,15 +3340,15 @@
           "width": 2
         }
       },
-      "leakage_concerns": "Priority Conditions Enumeration is asked in Round 1 (and for new members later); exact timing of updates within the first year must be confirmed in Phase 2B before the registry is frozen.",
+      "leakage_concerns": "Annual priority-condition flags are built from the Priority Conditions Enumeration across rounds, and Round 3 straddles the year boundary; the documentation does not state whether a Round 3 report can set the first-year flag, so the flag may carry second-year information. Resolution requires information not in the public documentation.",
       "permitted_uses": [
         "model_input"
       ],
       "policy_membership": [
-        "primary",
-        "demographic_sensitivity"
+        "condition_flag_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "unresolved",
       "role": "predictor",
       "source_names": {
         "HC-244": "STRKDXY1",
@@ -3111,7 +3360,7 @@
       "units": "coded category"
     },
     {
-      "admission": "admit",
+      "admission": "sensitivity_only",
       "availability": {
         "HC-244": true,
         "HC-252": true,
@@ -3128,8 +3377,10 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "timing_unresolved",
       "harmonized_name": "EMPHDXY1",
-      "justification": "Priority-condition flags are documented first-year survey items; Proposed admission for human review; first-year information only.",
+      "information_timing": "first_year_condition_flag_timing_unresolved",
+      "justification": "Annual 'ever diagnosed' flag whose timing relative to a forecast origin is unresolved (it may incorporate Round 3 reports, which are partly in the second year); excluded from the primary policy and admitted only to the pre-specified condition-flag sensitivity policy.",
       "layout": {
         "HC-244": {
           "decimals": 0,
@@ -3153,15 +3404,15 @@
           "width": 2
         }
       },
-      "leakage_concerns": "Priority Conditions Enumeration is asked in Round 1 (and for new members later); exact timing of updates within the first year must be confirmed in Phase 2B before the registry is frozen.",
+      "leakage_concerns": "Annual priority-condition flags are built from the Priority Conditions Enumeration across rounds, and Round 3 straddles the year boundary; the documentation does not state whether a Round 3 report can set the first-year flag, so the flag may carry second-year information. Resolution requires information not in the public documentation.",
       "permitted_uses": [
         "model_input"
       ],
       "policy_membership": [
-        "primary",
-        "demographic_sensitivity"
+        "condition_flag_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "unresolved",
       "role": "predictor",
       "source_names": {
         "HC-244": "EMPHDXY1",
@@ -3173,7 +3424,7 @@
       "units": "coded category"
     },
     {
-      "admission": "admit",
+      "admission": "sensitivity_only",
       "availability": {
         "HC-244": true,
         "HC-252": true,
@@ -3190,8 +3441,10 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "timing_unresolved",
       "harmonized_name": "CHOLDXY1",
-      "justification": "Priority-condition flags are documented first-year survey items; Proposed admission for human review; first-year information only.",
+      "information_timing": "first_year_condition_flag_timing_unresolved",
+      "justification": "Annual 'ever diagnosed' flag whose timing relative to a forecast origin is unresolved (it may incorporate Round 3 reports, which are partly in the second year); excluded from the primary policy and admitted only to the pre-specified condition-flag sensitivity policy.",
       "layout": {
         "HC-244": {
           "decimals": 0,
@@ -3215,15 +3468,15 @@
           "width": 2
         }
       },
-      "leakage_concerns": "Priority Conditions Enumeration is asked in Round 1 (and for new members later); exact timing of updates within the first year must be confirmed in Phase 2B before the registry is frozen.",
+      "leakage_concerns": "Annual priority-condition flags are built from the Priority Conditions Enumeration across rounds, and Round 3 straddles the year boundary; the documentation does not state whether a Round 3 report can set the first-year flag, so the flag may carry second-year information. Resolution requires information not in the public documentation.",
       "permitted_uses": [
         "model_input"
       ],
       "policy_membership": [
-        "primary",
-        "demographic_sensitivity"
+        "condition_flag_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "unresolved",
       "role": "predictor",
       "source_names": {
         "HC-244": "CHOLDXY1",
@@ -3235,7 +3488,7 @@
       "units": "coded category"
     },
     {
-      "admission": "admit",
+      "admission": "sensitivity_only",
       "availability": {
         "HC-244": true,
         "HC-252": true,
@@ -3252,8 +3505,10 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "timing_unresolved",
       "harmonized_name": "CANCERY1",
-      "justification": "Priority-condition flags are documented first-year survey items; Proposed admission for human review; first-year information only.",
+      "information_timing": "first_year_condition_flag_timing_unresolved",
+      "justification": "Annual 'ever diagnosed' flag whose timing relative to a forecast origin is unresolved (it may incorporate Round 3 reports, which are partly in the second year); excluded from the primary policy and admitted only to the pre-specified condition-flag sensitivity policy.",
       "layout": {
         "HC-244": {
           "decimals": 0,
@@ -3277,15 +3532,15 @@
           "width": 2
         }
       },
-      "leakage_concerns": "Priority Conditions Enumeration is asked in Round 1 (and for new members later); exact timing of updates within the first year must be confirmed in Phase 2B before the registry is frozen.",
+      "leakage_concerns": "Annual priority-condition flags are built from the Priority Conditions Enumeration across rounds, and Round 3 straddles the year boundary; the documentation does not state whether a Round 3 report can set the first-year flag, so the flag may carry second-year information. Resolution requires information not in the public documentation.",
       "permitted_uses": [
         "model_input"
       ],
       "policy_membership": [
-        "primary",
-        "demographic_sensitivity"
+        "condition_flag_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "unresolved",
       "role": "predictor",
       "source_names": {
         "HC-244": "CANCERY1",
@@ -3297,7 +3552,7 @@
       "units": "coded category"
     },
     {
-      "admission": "admit",
+      "admission": "sensitivity_only",
       "availability": {
         "HC-244": true,
         "HC-252": true,
@@ -3314,8 +3569,10 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "timing_unresolved",
       "harmonized_name": "ARTHDXY1",
-      "justification": "Priority-condition flags are documented first-year survey items; Proposed admission for human review; first-year information only.",
+      "information_timing": "first_year_condition_flag_timing_unresolved",
+      "justification": "Annual 'ever diagnosed' flag whose timing relative to a forecast origin is unresolved (it may incorporate Round 3 reports, which are partly in the second year); excluded from the primary policy and admitted only to the pre-specified condition-flag sensitivity policy.",
       "layout": {
         "HC-244": {
           "decimals": 0,
@@ -3339,15 +3596,15 @@
           "width": 2
         }
       },
-      "leakage_concerns": "Priority Conditions Enumeration is asked in Round 1 (and for new members later); exact timing of updates within the first year must be confirmed in Phase 2B before the registry is frozen.",
+      "leakage_concerns": "Annual priority-condition flags are built from the Priority Conditions Enumeration across rounds, and Round 3 straddles the year boundary; the documentation does not state whether a Round 3 report can set the first-year flag, so the flag may carry second-year information. Resolution requires information not in the public documentation.",
       "permitted_uses": [
         "model_input"
       ],
       "policy_membership": [
-        "primary",
-        "demographic_sensitivity"
+        "condition_flag_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "unresolved",
       "role": "predictor",
       "source_names": {
         "HC-244": "ARTHDXY1",
@@ -3359,7 +3616,7 @@
       "units": "coded category"
     },
     {
-      "admission": "admit",
+      "admission": "sensitivity_only",
       "availability": {
         "HC-244": true,
         "HC-252": true,
@@ -3376,8 +3633,10 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "timing_unresolved",
       "harmonized_name": "DIABDXY1_M18",
-      "justification": "Priority-condition flags are documented first-year survey items; Proposed admission for human review; first-year information only.",
+      "information_timing": "first_year_condition_flag_timing_unresolved",
+      "justification": "Annual 'ever diagnosed' flag whose timing relative to a forecast origin is unresolved (it may incorporate Round 3 reports, which are partly in the second year); excluded from the primary policy and admitted only to the pre-specified condition-flag sensitivity policy.",
       "layout": {
         "HC-244": {
           "decimals": 0,
@@ -3401,15 +3660,15 @@
           "width": 2
         }
       },
-      "leakage_concerns": "Priority Conditions Enumeration is asked in Round 1 (and for new members later); exact timing of updates within the first year must be confirmed in Phase 2B before the registry is frozen.",
+      "leakage_concerns": "Annual priority-condition flags are built from the Priority Conditions Enumeration across rounds, and Round 3 straddles the year boundary; the documentation does not state whether a Round 3 report can set the first-year flag, so the flag may carry second-year information. Resolution requires information not in the public documentation.",
       "permitted_uses": [
         "model_input"
       ],
       "policy_membership": [
-        "primary",
-        "demographic_sensitivity"
+        "condition_flag_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "unresolved",
       "role": "predictor",
       "source_names": {
         "HC-244": "DIABDXY1_M18",
@@ -3421,7 +3680,7 @@
       "units": "coded category"
     },
     {
-      "admission": "admit",
+      "admission": "sensitivity_only",
       "availability": {
         "HC-244": true,
         "HC-252": true,
@@ -3438,8 +3697,10 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "timing_unresolved",
       "harmonized_name": "ASTHDXY1",
-      "justification": "Priority-condition flags are documented first-year survey items; Proposed admission for human review; first-year information only.",
+      "information_timing": "first_year_condition_flag_timing_unresolved",
+      "justification": "Annual 'ever diagnosed' flag whose timing relative to a forecast origin is unresolved (it may incorporate Round 3 reports, which are partly in the second year); excluded from the primary policy and admitted only to the pre-specified condition-flag sensitivity policy.",
       "layout": {
         "HC-244": {
           "decimals": 0,
@@ -3463,15 +3724,15 @@
           "width": 2
         }
       },
-      "leakage_concerns": "Priority Conditions Enumeration is asked in Round 1 (and for new members later); exact timing of updates within the first year must be confirmed in Phase 2B before the registry is frozen.",
+      "leakage_concerns": "Annual priority-condition flags are built from the Priority Conditions Enumeration across rounds, and Round 3 straddles the year boundary; the documentation does not state whether a Round 3 report can set the first-year flag, so the flag may carry second-year information. Resolution requires information not in the public documentation.",
       "permitted_uses": [
         "model_input"
       ],
       "policy_membership": [
-        "primary",
-        "demographic_sensitivity"
+        "condition_flag_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "unresolved",
       "role": "predictor",
       "source_names": {
         "HC-244": "ASTHDXY1",
@@ -3483,7 +3744,7 @@
       "units": "coded category"
     },
     {
-      "admission": "admit",
+      "admission": "sensitivity_only",
       "availability": {
         "HC-244": true,
         "HC-252": true,
@@ -3500,8 +3761,10 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "timing_unresolved",
       "harmonized_name": "ADHDADY1",
-      "justification": "Priority-condition flags are documented first-year survey items; Proposed admission for human review; first-year information only.",
+      "information_timing": "first_year_condition_flag_timing_unresolved",
+      "justification": "Annual 'ever diagnosed' flag whose timing relative to a forecast origin is unresolved (it may incorporate Round 3 reports, which are partly in the second year); excluded from the primary policy and admitted only to the pre-specified condition-flag sensitivity policy.",
       "layout": {
         "HC-244": {
           "decimals": 0,
@@ -3525,15 +3788,15 @@
           "width": 2
         }
       },
-      "leakage_concerns": "Priority Conditions Enumeration is asked in Round 1 (and for new members later); exact timing of updates within the first year must be confirmed in Phase 2B before the registry is frozen.",
+      "leakage_concerns": "Annual priority-condition flags are built from the Priority Conditions Enumeration across rounds, and Round 3 straddles the year boundary; the documentation does not state whether a Round 3 report can set the first-year flag, so the flag may carry second-year information. Resolution requires information not in the public documentation.",
       "permitted_uses": [
         "model_input"
       ],
       "policy_membership": [
-        "primary",
-        "demographic_sensitivity"
+        "condition_flag_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "unresolved",
       "role": "predictor",
       "source_names": {
         "HC-244": "ADHDADY1",
@@ -3545,7 +3808,7 @@
       "units": "coded category"
     },
     {
-      "admission": "admit",
+      "admission": "sensitivity_only",
       "availability": {
         "HC-244": true,
         "HC-252": true,
@@ -3562,8 +3825,10 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "timing_unresolved",
       "harmonized_name": "BPMLDXY1",
-      "justification": "Priority-condition flags are documented first-year survey items; Proposed admission for human review; first-year information only.",
+      "information_timing": "first_year_condition_flag_timing_unresolved",
+      "justification": "Annual 'ever diagnosed' flag whose timing relative to a forecast origin is unresolved (it may incorporate Round 3 reports, which are partly in the second year); excluded from the primary policy and admitted only to the pre-specified condition-flag sensitivity policy.",
       "layout": {
         "HC-244": {
           "decimals": 0,
@@ -3587,15 +3852,15 @@
           "width": 2
         }
       },
-      "leakage_concerns": "Priority Conditions Enumeration is asked in Round 1 (and for new members later); exact timing of updates within the first year must be confirmed in Phase 2B before the registry is frozen.",
+      "leakage_concerns": "Annual priority-condition flags are built from the Priority Conditions Enumeration across rounds, and Round 3 straddles the year boundary; the documentation does not state whether a Round 3 report can set the first-year flag, so the flag may carry second-year information. Resolution requires information not in the public documentation.",
       "permitted_uses": [
         "model_input"
       ],
       "policy_membership": [
-        "primary",
-        "demographic_sensitivity"
+        "condition_flag_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "unresolved",
       "role": "predictor",
       "source_names": {
         "HC-244": "BPMLDXY1",
@@ -3624,8 +3889,10 @@
         -1
       ],
       "earliest_availability": "round_1_interview",
+      "forecast_origin_status": "available_at_round_1_or_2_origin_candidate",
       "harmonized_name": "JTPAIN1_M18",
-      "justification": "Priority-condition flags are documented first-year survey items; Proposed admission for human review; first-year information only.",
+      "information_timing": "round_1_report",
+      "justification": "Round 1 item asked before any later-year information exists; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
           "decimals": 0,
@@ -3649,7 +3916,7 @@
           "width": 2
         }
       },
-      "leakage_concerns": "Priority Conditions Enumeration is asked in Round 1 (and for new members later); exact timing of updates within the first year must be confirmed in Phase 2B before the registry is frozen.",
+      "leakage_concerns": "Round 1 report; no second-year information.",
       "permitted_uses": [
         "model_input"
       ],
@@ -3658,6 +3925,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "R1",
+      "retrospective_update_risk": "none_documented",
       "role": "predictor",
       "source_names": {
         "HC-244": "JTPAIN1_M18",
@@ -3686,8 +3954,10 @@
         -1
       ],
       "earliest_availability": "round_1_interview",
+      "forecast_origin_status": "available_at_round_1_or_2_origin_candidate",
       "harmonized_name": "CHBRON1",
-      "justification": "Priority-condition flags are documented first-year survey items; Proposed admission for human review; first-year information only.",
+      "information_timing": "round_1_report",
+      "justification": "Round 1 item asked before any later-year information exists; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
           "decimals": 0,
@@ -3711,7 +3981,7 @@
           "width": 2
         }
       },
-      "leakage_concerns": "Priority Conditions Enumeration is asked in Round 1 (and for new members later); exact timing of updates within the first year must be confirmed in Phase 2B before the registry is frozen.",
+      "leakage_concerns": "Round 1 report; no second-year information.",
       "permitted_uses": [
         "model_input"
       ],
@@ -3720,6 +3990,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "R1",
+      "retrospective_update_risk": "none_documented",
       "role": "predictor",
       "source_names": {
         "HC-244": "CHBRON1",
@@ -3748,7 +4019,9 @@
         -1
       ],
       "earliest_availability": "round_1_interview",
+      "forecast_origin_status": "available_at_round_1_or_2_origin_candidate",
       "harmonized_name": "RTHLTH1",
+      "information_timing": "round_1_report",
       "justification": "Self-reported health and function measured within the first year; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -3782,6 +4055,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "R1",
+      "retrospective_update_risk": "none_documented",
       "role": "predictor",
       "source_names": {
         "HC-244": "RTHLTH1",
@@ -3810,7 +4084,9 @@
         -1
       ],
       "earliest_availability": "round_2_interview",
+      "forecast_origin_status": "available_at_round_1_or_2_origin_candidate",
       "harmonized_name": "RTHLTH2",
+      "information_timing": "round_2_report",
       "justification": "Self-reported health and function measured within the first year; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -3844,6 +4120,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "R2",
+      "retrospective_update_risk": "none_documented",
       "role": "predictor",
       "source_names": {
         "HC-244": "RTHLTH2",
@@ -3872,7 +4149,9 @@
         -1
       ],
       "earliest_availability": "round_1_interview",
+      "forecast_origin_status": "available_at_round_1_or_2_origin_candidate",
       "harmonized_name": "MNHLTH1",
+      "information_timing": "round_1_report",
       "justification": "Self-reported health and function measured within the first year; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -3906,6 +4185,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "R1",
+      "retrospective_update_risk": "none_documented",
       "role": "predictor",
       "source_names": {
         "HC-244": "MNHLTH1",
@@ -3934,7 +4214,9 @@
         -1
       ],
       "earliest_availability": "round_2_interview",
+      "forecast_origin_status": "available_at_round_1_or_2_origin_candidate",
       "harmonized_name": "MNHLTH2",
+      "information_timing": "round_2_report",
       "justification": "Self-reported health and function measured within the first year; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -3968,6 +4250,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "R2",
+      "retrospective_update_risk": "none_documented",
       "role": "predictor",
       "source_names": {
         "HC-244": "MNHLTH2",
@@ -3996,7 +4279,9 @@
         -1
       ],
       "earliest_availability": "round_1_interview",
+      "forecast_origin_status": "available_at_round_1_or_2_origin_candidate",
       "harmonized_name": "ACTLIM1",
+      "information_timing": "round_1_report",
       "justification": "Self-reported health and function measured within the first year; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -4030,6 +4315,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "R1",
+      "retrospective_update_risk": "none_documented",
       "role": "predictor",
       "source_names": {
         "HC-244": "ACTLIM1",
@@ -4058,7 +4344,9 @@
         -1
       ],
       "earliest_availability": "round_1_interview",
+      "forecast_origin_status": "available_at_round_1_or_2_origin_candidate",
       "harmonized_name": "ADLHLP1",
+      "information_timing": "round_1_report",
       "justification": "Self-reported health and function measured within the first year; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -4092,6 +4380,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "R1",
+      "retrospective_update_risk": "none_documented",
       "role": "predictor",
       "source_names": {
         "HC-244": "ADLHLP1",
@@ -4120,7 +4409,9 @@
         -1
       ],
       "earliest_availability": "round_1_interview",
+      "forecast_origin_status": "available_at_round_1_or_2_origin_candidate",
       "harmonized_name": "IADLHP1",
+      "information_timing": "round_1_report",
       "justification": "Self-reported health and function measured within the first year; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -4154,6 +4445,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "R1",
+      "retrospective_update_risk": "none_documented",
       "role": "predictor",
       "source_names": {
         "HC-244": "IADLHP1",
@@ -4182,7 +4474,9 @@
         -1
       ],
       "earliest_availability": "round_1_interview",
+      "forecast_origin_status": "available_at_round_1_or_2_origin_candidate",
       "harmonized_name": "WLKLIM1",
+      "information_timing": "round_1_report",
       "justification": "Self-reported health and function measured within the first year; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -4216,6 +4510,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "R1",
+      "retrospective_update_risk": "none_documented",
       "role": "predictor",
       "source_names": {
         "HC-244": "WLKLIM1",
@@ -4244,7 +4539,9 @@
         -1
       ],
       "earliest_availability": "round_1_interview",
+      "forecast_origin_status": "available_at_round_1_or_2_origin_candidate",
       "harmonized_name": "COGLIM1",
+      "information_timing": "round_1_report",
       "justification": "Self-reported health and function measured within the first year; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -4278,6 +4575,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "R1",
+      "retrospective_update_risk": "none_documented",
       "role": "predictor",
       "source_names": {
         "HC-244": "COGLIM1",
@@ -4306,7 +4604,9 @@
         -1
       ],
       "earliest_availability": "round_1_interview",
+      "forecast_origin_status": "available_at_round_1_or_2_origin_candidate",
       "harmonized_name": "SOCLIM1",
+      "information_timing": "round_1_report",
       "justification": "Self-reported health and function measured within the first year; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -4340,6 +4640,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "R1",
+      "retrospective_update_risk": "none_documented",
       "role": "predictor",
       "source_names": {
         "HC-244": "SOCLIM1",
@@ -4368,7 +4669,9 @@
         -1
       ],
       "earliest_availability": "round_1_interview",
+      "forecast_origin_status": "available_at_round_1_or_2_origin_candidate",
       "harmonized_name": "WLKDIF1",
+      "information_timing": "round_1_report",
       "justification": "Self-reported health and function measured within the first year; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -4402,6 +4705,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "R1",
+      "retrospective_update_risk": "none_documented",
       "role": "predictor",
       "source_names": {
         "HC-244": "WLKDIF1",
@@ -4430,7 +4734,9 @@
         -1
       ],
       "earliest_availability": "round_1_interview",
+      "forecast_origin_status": "available_at_round_1_or_2_origin_candidate",
       "harmonized_name": "MILDIF1",
+      "information_timing": "round_1_report",
       "justification": "Self-reported health and function measured within the first year; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -4464,6 +4770,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "R1",
+      "retrospective_update_risk": "none_documented",
       "role": "predictor",
       "source_names": {
         "HC-244": "MILDIF1",
@@ -4492,7 +4799,9 @@
         -1
       ],
       "earliest_availability": "round_2_interview",
+      "forecast_origin_status": "available_at_round_1_or_2_origin_candidate",
       "harmonized_name": "K6SUM2",
+      "information_timing": "round_2_report",
       "justification": "Self-administered questionnaire items have structural non-response; held out of the primary set pending a missingness review.",
       "layout": {
         "HC-244": {
@@ -4525,6 +4834,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "R2",
+      "retrospective_update_risk": "none_documented",
       "role": "predictor",
       "source_names": {
         "HC-244": "K6SUM2",
@@ -4553,7 +4863,9 @@
         -1
       ],
       "earliest_availability": "round_2_interview",
+      "forecast_origin_status": "available_at_round_1_or_2_origin_candidate",
       "harmonized_name": "PHQ22",
+      "information_timing": "round_2_report",
       "justification": "Self-administered questionnaire items have structural non-response; held out of the primary set pending a missingness review.",
       "layout": {
         "HC-244": {
@@ -4586,6 +4898,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "R2",
+      "retrospective_update_risk": "none_documented",
       "role": "predictor",
       "source_names": {
         "HC-244": "PHQ22",
@@ -4614,7 +4927,9 @@
         -1
       ],
       "earliest_availability": "round_3_interview_early_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "RTHLTH3",
+      "information_timing": "not_a_predictor_input",
       "justification": "Round 3 is interviewed in the second year; excluded from the primary policy. A post-Round-3 prediction date would be a separate, pre-specified design.",
       "layout": {
         "HC-244": {
@@ -4645,6 +4960,7 @@
       ],
       "policy_membership": [],
       "reference_period": "R3",
+      "retrospective_update_risk": "not_applicable",
       "role": "predictor",
       "source_names": {
         "HC-244": "RTHLTH3",
@@ -4673,7 +4989,9 @@
         -1
       ],
       "earliest_availability": "round_3_interview_early_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "MNHLTH3",
+      "information_timing": "not_a_predictor_input",
       "justification": "Round 3 is interviewed in the second year; excluded from the primary policy. A post-Round-3 prediction date would be a separate, pre-specified design.",
       "layout": {
         "HC-244": {
@@ -4704,6 +5022,7 @@
       ],
       "policy_membership": [],
       "reference_period": "R3",
+      "retrospective_update_risk": "not_applicable",
       "role": "predictor",
       "source_names": {
         "HC-244": "MNHLTH3",
@@ -4732,7 +5051,9 @@
         -1
       ],
       "earliest_availability": "round_3_interview_early_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "ACTLIM3",
+      "information_timing": "not_a_predictor_input",
       "justification": "Round 3 is interviewed in the second year; excluded from the primary policy. A post-Round-3 prediction date would be a separate, pre-specified design.",
       "layout": {
         "HC-244": {
@@ -4763,6 +5084,7 @@
       ],
       "policy_membership": [],
       "reference_period": "R3",
+      "retrospective_update_risk": "not_applicable",
       "role": "predictor",
       "source_names": {
         "HC-244": "ACTLIM3",
@@ -4791,7 +5113,9 @@
         -1
       ],
       "earliest_availability": "round_3_interview_early_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "WLKLIM3",
+      "information_timing": "not_a_predictor_input",
       "justification": "Round 3 is interviewed in the second year; excluded from the primary policy. A post-Round-3 prediction date would be a separate, pre-specified design.",
       "layout": {
         "HC-244": {
@@ -4822,6 +5146,7 @@
       ],
       "policy_membership": [],
       "reference_period": "R3",
+      "retrospective_update_risk": "not_applicable",
       "role": "predictor",
       "source_names": {
         "HC-244": "WLKLIM3",
@@ -4850,7 +5175,9 @@
         -1
       ],
       "earliest_availability": "round_3_interview_early_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "JTPAIN3_M18",
+      "information_timing": "not_a_predictor_input",
       "justification": "Round 3 is interviewed in the second year; excluded from the primary policy. A post-Round-3 prediction date would be a separate, pre-specified design.",
       "layout": {
         "HC-244": {
@@ -4881,6 +5208,7 @@
       ],
       "policy_membership": [],
       "reference_period": "R3",
+      "retrospective_update_risk": "not_applicable",
       "role": "predictor",
       "source_names": {
         "HC-244": "JTPAIN3_M18",
@@ -4909,7 +5237,9 @@
         -1
       ],
       "earliest_availability": "round_3_interview_early_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "CHBRON3",
+      "information_timing": "not_a_predictor_input",
       "justification": "Round 3 is interviewed in the second year; excluded from the primary policy. A post-Round-3 prediction date would be a separate, pre-specified design.",
       "layout": {
         "HC-244": {
@@ -4940,6 +5270,7 @@
       ],
       "policy_membership": [],
       "reference_period": "R3",
+      "retrospective_update_risk": "not_applicable",
       "role": "predictor",
       "source_names": {
         "HC-244": "CHBRON3",
@@ -4968,7 +5299,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "INSCOVY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "Coverage drives who pays and the extent of care; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -5002,6 +5335,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "INSCOVY1",
@@ -5030,7 +5364,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "UNINSY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "Coverage drives who pays and the extent of care; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -5064,6 +5400,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "UNINSY1",
@@ -5092,7 +5429,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "INSURCY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "Coverage drives who pays and the extent of care; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -5126,6 +5465,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "INSURCY1",
@@ -5154,7 +5494,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "PRVEVY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "Coverage drives who pays and the extent of care; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -5188,6 +5530,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "PRVEVY1",
@@ -5216,7 +5559,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "MCREVY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "Coverage drives who pays and the extent of care; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -5250,6 +5595,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "MCREVY1",
@@ -5278,7 +5624,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "MCDEVY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "Coverage drives who pays and the extent of care; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -5312,6 +5660,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "MCDEVY1",
@@ -5340,7 +5689,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "TRIEVY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "Coverage drives who pays and the extent of care; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -5374,6 +5725,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "TRIEVY1",
@@ -5402,7 +5754,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "INSY1X",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "Coverage drives who pays and the extent of care; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -5436,6 +5790,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "INSY1X",
@@ -5464,7 +5819,9 @@
         -1
       ],
       "earliest_availability": "after_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "INSCOVY2",
+      "information_timing": "not_a_predictor_input",
       "justification": "Known only retrospectively; may define the outcome population (e.g. secondary private-payment outcome) but never a feature.",
       "layout": {
         "HC-244": {
@@ -5495,6 +5852,7 @@
       ],
       "policy_membership": [],
       "reference_period": "Y2",
+      "retrospective_update_risk": "not_applicable",
       "role": "cohort_definition",
       "source_names": {
         "HC-244": "INSCOVY2",
@@ -5523,7 +5881,9 @@
         -1
       ],
       "earliest_availability": "after_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "UNINSY2",
+      "information_timing": "not_a_predictor_input",
       "justification": "Known only retrospectively; may define the outcome population (e.g. secondary private-payment outcome) but never a feature.",
       "layout": {
         "HC-244": {
@@ -5554,6 +5914,7 @@
       ],
       "policy_membership": [],
       "reference_period": "Y2",
+      "retrospective_update_risk": "not_applicable",
       "role": "cohort_definition",
       "source_names": {
         "HC-244": "UNINSY2",
@@ -5582,7 +5943,9 @@
         -1
       ],
       "earliest_availability": "after_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "INSURCY2",
+      "information_timing": "not_a_predictor_input",
       "justification": "Known only retrospectively; may define the outcome population (e.g. secondary private-payment outcome) but never a feature.",
       "layout": {
         "HC-244": {
@@ -5613,6 +5976,7 @@
       ],
       "policy_membership": [],
       "reference_period": "Y2",
+      "retrospective_update_risk": "not_applicable",
       "role": "cohort_definition",
       "source_names": {
         "HC-244": "INSURCY2",
@@ -5641,7 +6005,9 @@
         -1
       ],
       "earliest_availability": "after_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "PRVEVY2",
+      "information_timing": "not_a_predictor_input",
       "justification": "Known only retrospectively; may define the outcome population (e.g. secondary private-payment outcome) but never a feature.",
       "layout": {
         "HC-244": {
@@ -5672,6 +6038,7 @@
       ],
       "policy_membership": [],
       "reference_period": "Y2",
+      "retrospective_update_risk": "not_applicable",
       "role": "cohort_definition",
       "source_names": {
         "HC-244": "PRVEVY2",
@@ -5700,7 +6067,9 @@
         -1
       ],
       "earliest_availability": "after_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "INSCPYR2",
+      "information_timing": "not_a_predictor_input",
       "justification": "Known only retrospectively; may define the outcome population (e.g. secondary private-payment outcome) but never a feature.",
       "layout": {
         "HC-244": {
@@ -5731,6 +6100,7 @@
       ],
       "policy_membership": [],
       "reference_period": "Y2",
+      "retrospective_update_risk": "not_applicable",
       "role": "cohort_definition",
       "source_names": {
         "HC-244": "INSCPYR2",
@@ -5759,7 +6129,9 @@
         -1
       ],
       "earliest_availability": "after_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "INSCY2",
+      "information_timing": "not_a_predictor_input",
       "justification": "Known only retrospectively; may define the outcome population (e.g. secondary private-payment outcome) but never a feature.",
       "layout": {
         "HC-244": {
@@ -5790,6 +6162,7 @@
       ],
       "policy_membership": [],
       "reference_period": "Y2",
+      "retrospective_update_risk": "not_applicable",
       "role": "cohort_definition",
       "source_names": {
         "HC-244": "INSCY2",
@@ -5818,7 +6191,9 @@
         -1
       ],
       "earliest_availability": "after_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "ELGRNDY2",
+      "information_timing": "not_a_predictor_input",
       "justification": "Known only retrospectively; may define the outcome population (e.g. secondary private-payment outcome) but never a feature.",
       "layout": {
         "HC-244": {
@@ -5849,6 +6224,7 @@
       ],
       "policy_membership": [],
       "reference_period": "Y2",
+      "retrospective_update_risk": "not_applicable",
       "role": "cohort_definition",
       "source_names": {
         "HC-244": "ELGRNDY2",
@@ -5877,7 +6253,9 @@
         -1
       ],
       "earliest_availability": "sampling_frame",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "AGEY1X",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "Age is the dominant, legitimate actuarial risk factor; Proposed admission for human review; first-year information only.",
       "layout": {
         "HC-244": {
@@ -5912,6 +6290,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "AGEY1X",
@@ -5940,7 +6319,9 @@
         -1
       ],
       "earliest_availability": "sampling_frame",
+      "forecast_origin_status": "available_at_round_1_or_2_origin_candidate",
       "harmonized_name": "SEX",
+      "information_timing": "time_invariant",
       "justification": "Sex is a standard risk-adjustment factor in health-cost modeling; inclusion is a proposed decision that requires explicit human approval.",
       "layout": {
         "HC-244": {
@@ -5975,6 +6356,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "time_invariant",
+      "retrospective_update_risk": "none_documented",
       "role": "predictor",
       "source_names": {
         "HC-244": "SEX",
@@ -6003,7 +6385,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "REGIONY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "Geographic price and practice-pattern variation; coarse (4 regions).",
       "layout": {
         "HC-244": {
@@ -6038,6 +6422,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "REGIONY1",
@@ -6066,7 +6451,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "POVCATY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "Socioeconomic factors are excluded from the primary policy by default and evaluated as a pre-specified sensitivity to quantify their contribution.",
       "layout": {
         "HC-244": {
@@ -6100,6 +6487,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "POVCATY1",
@@ -6128,7 +6516,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "POVLEVY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "Socioeconomic factors are excluded from the primary policy by default and evaluated as a pre-specified sensitivity to quantify their contribution.",
       "layout": {
         "HC-244": {
@@ -6162,6 +6552,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "POVLEVY1",
@@ -6182,7 +6573,6 @@
       "definition": "Family total income, first year (income top-coded per documentation)",
       "documentation_reference": "HC-256/HC-251/HC-243/HC-233 documentation (Full-Year Consolidated), Sec. 2.5.3-2.5.4, 2.5.10",
       "documented_reserved_codes": [
-        -300,
         -15,
         -9,
         -8,
@@ -6190,7 +6580,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "FAMINCY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "Socioeconomic factors are excluded from the primary policy by default and evaluated as a pre-specified sensitivity to quantify their contribution.",
       "layout": {
         "HC-244": {
@@ -6224,6 +6616,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "FAMINCY1",
@@ -6252,7 +6645,9 @@
         -1
       ],
       "earliest_availability": "round_1_interview",
+      "forecast_origin_status": "available_at_round_1_or_2_origin_candidate",
       "harmonized_name": "EDUCYR",
+      "information_timing": "time_invariant",
       "justification": "Socioeconomic factors are excluded from the primary policy by default and evaluated as a pre-specified sensitivity to quantify their contribution.",
       "layout": {
         "HC-244": {
@@ -6286,6 +6681,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "time_invariant",
+      "retrospective_update_risk": "none_documented",
       "role": "predictor",
       "source_names": {
         "HC-244": "EDUCYR",
@@ -6314,7 +6710,9 @@
         -1
       ],
       "earliest_availability": "round_1_interview",
+      "forecast_origin_status": "available_at_round_1_or_2_origin_candidate",
       "harmonized_name": "HIDEG",
+      "information_timing": "time_invariant",
       "justification": "Socioeconomic factors are excluded from the primary policy by default and evaluated as a pre-specified sensitivity to quantify their contribution.",
       "layout": {
         "HC-244": {
@@ -6348,6 +6746,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "time_invariant",
+      "retrospective_update_risk": "none_documented",
       "role": "predictor",
       "source_names": {
         "HC-244": "HIDEG",
@@ -6376,7 +6775,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "MARRYY1X",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "Socioeconomic factors are excluded from the primary policy by default and evaluated as a pre-specified sensitivity to quantify their contribution.",
       "layout": {
         "HC-244": {
@@ -6410,6 +6811,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "MARRYY1X",
@@ -6438,7 +6840,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "retrospective_first_year_measure",
       "harmonized_name": "FAMSY1",
+      "information_timing": "first_year_annual_aggregate",
       "justification": "Socioeconomic factors are excluded from the primary policy by default and evaluated as a pre-specified sensitivity to quantify their contribution.",
       "layout": {
         "HC-244": {
@@ -6472,6 +6876,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "Y1",
+      "retrospective_update_risk": "possible_revision_after_year_end",
       "role": "predictor",
       "source_names": {
         "HC-244": "FAMSY1",
@@ -6500,7 +6905,9 @@
         -1
       ],
       "earliest_availability": "round_1_interview",
+      "forecast_origin_status": "available_at_round_1_or_2_origin_candidate",
       "harmonized_name": "EMPST1H",
+      "information_timing": "round_1_report",
       "justification": "Socioeconomic factors are excluded from the primary policy by default and evaluated as a pre-specified sensitivity to quantify their contribution.",
       "layout": {
         "HC-244": {
@@ -6534,6 +6941,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "R1",
+      "retrospective_update_risk": "none_documented",
       "role": "predictor",
       "source_names": {
         "HC-244": "EMPST1H",
@@ -6562,7 +6970,9 @@
         -1
       ],
       "earliest_availability": "round_2_interview",
+      "forecast_origin_status": "available_at_round_1_or_2_origin_candidate",
       "harmonized_name": "EMPST2H",
+      "information_timing": "round_2_report",
       "justification": "Socioeconomic factors are excluded from the primary policy by default and evaluated as a pre-specified sensitivity to quantify their contribution.",
       "layout": {
         "HC-244": {
@@ -6596,6 +7006,7 @@
         "demographic_sensitivity"
       ],
       "reference_period": "R2",
+      "retrospective_update_risk": "none_documented",
       "role": "predictor",
       "source_names": {
         "HC-244": "EMPST2H",
@@ -6624,7 +7035,9 @@
         -1
       ],
       "earliest_availability": "sampling_frame",
+      "forecast_origin_status": "available_at_round_1_or_2_origin_candidate",
       "harmonized_name": "RACETHX",
+      "information_timing": "time_invariant",
       "justification": "Protected or proxy attribute reserved for fairness and subgroup audits; the credit-risk exclusion policy is not imported, this is a fresh proposed decision.",
       "layout": {
         "HC-244": {
@@ -6657,6 +7070,7 @@
         "fairness_audit"
       ],
       "reference_period": "time_invariant",
+      "retrospective_update_risk": "none_documented",
       "role": "audit",
       "source_names": {
         "HC-244": "RACETHX",
@@ -6685,7 +7099,9 @@
         -1
       ],
       "earliest_availability": "sampling_frame",
+      "forecast_origin_status": "available_at_round_1_or_2_origin_candidate",
       "harmonized_name": "RACEV1X",
+      "information_timing": "time_invariant",
       "justification": "Protected or proxy attribute reserved for fairness and subgroup audits; the credit-risk exclusion policy is not imported, this is a fresh proposed decision.",
       "layout": {
         "HC-244": {
@@ -6718,6 +7134,7 @@
         "fairness_audit"
       ],
       "reference_period": "time_invariant",
+      "retrospective_update_risk": "none_documented",
       "role": "audit",
       "source_names": {
         "HC-244": "RACEV1X",
@@ -6746,7 +7163,9 @@
         -1
       ],
       "earliest_availability": "sampling_frame",
+      "forecast_origin_status": "available_at_round_1_or_2_origin_candidate",
       "harmonized_name": "HISPANX",
+      "information_timing": "time_invariant",
       "justification": "Protected or proxy attribute reserved for fairness and subgroup audits; the credit-risk exclusion policy is not imported, this is a fresh proposed decision.",
       "layout": {
         "HC-244": {
@@ -6779,6 +7198,7 @@
         "fairness_audit"
       ],
       "reference_period": "time_invariant",
+      "retrospective_update_risk": "none_documented",
       "role": "audit",
       "source_names": {
         "HC-244": "HISPANX",
@@ -6807,7 +7227,9 @@
         -1
       ],
       "earliest_availability": "sampling_frame",
+      "forecast_origin_status": "available_at_round_1_or_2_origin_candidate",
       "harmonized_name": "BORNUSA",
+      "information_timing": "time_invariant",
       "justification": "Protected or proxy attribute reserved for fairness and subgroup audits; the credit-risk exclusion policy is not imported, this is a fresh proposed decision.",
       "layout": {
         "HC-244": {
@@ -6840,6 +7262,7 @@
         "fairness_audit"
       ],
       "reference_period": "time_invariant",
+      "retrospective_update_risk": "none_documented",
       "role": "audit",
       "source_names": {
         "HC-244": "BORNUSA",
@@ -6868,7 +7291,9 @@
         -1
       ],
       "earliest_availability": "sampling_frame",
+      "forecast_origin_status": "available_at_round_1_or_2_origin_candidate",
       "harmonized_name": "YRSINUS",
+      "information_timing": "time_invariant",
       "justification": "Protected or proxy attribute reserved for fairness and subgroup audits; the credit-risk exclusion policy is not imported, this is a fresh proposed decision.",
       "layout": {
         "HC-244": {
@@ -6901,6 +7326,7 @@
         "fairness_audit"
       ],
       "reference_period": "time_invariant",
+      "retrospective_update_risk": "none_documented",
       "role": "audit",
       "source_names": {
         "HC-244": "YRSINUS",
@@ -6929,7 +7355,9 @@
         -1
       ],
       "earliest_availability": "sampling_frame",
+      "forecast_origin_status": "available_at_round_1_or_2_origin_candidate",
       "harmonized_name": "INTVLANG",
+      "information_timing": "time_invariant",
       "justification": "Protected or proxy attribute reserved for fairness and subgroup audits; the credit-risk exclusion policy is not imported, this is a fresh proposed decision.",
       "layout": {
         "HC-244": {
@@ -6962,6 +7390,7 @@
         "fairness_audit"
       ],
       "reference_period": "time_invariant",
+      "retrospective_update_risk": "none_documented",
       "role": "audit",
       "source_names": {
         "HC-244": "INTVLANG",
@@ -6990,7 +7419,9 @@
         -1
       ],
       "earliest_availability": "sampling_frame",
+      "forecast_origin_status": "available_at_round_1_or_2_origin_candidate",
       "harmonized_name": "HWELLSPK",
+      "information_timing": "time_invariant",
       "justification": "Protected or proxy attribute reserved for fairness and subgroup audits; the credit-risk exclusion policy is not imported, this is a fresh proposed decision.",
       "layout": {
         "HC-244": {
@@ -7023,6 +7454,7 @@
         "fairness_audit"
       ],
       "reference_period": "time_invariant",
+      "retrospective_update_risk": "none_documented",
       "role": "audit",
       "source_names": {
         "HC-244": "HWELLSPK",
@@ -7051,7 +7483,9 @@
         -1
       ],
       "earliest_availability": "sampling_frame",
+      "forecast_origin_status": "available_at_round_1_or_2_origin_candidate",
       "harmonized_name": "OTHLGSPK",
+      "information_timing": "time_invariant",
       "justification": "Protected or proxy attribute reserved for fairness and subgroup audits; the credit-risk exclusion policy is not imported, this is a fresh proposed decision.",
       "layout": {
         "HC-244": {
@@ -7084,6 +7518,7 @@
         "fairness_audit"
       ],
       "reference_period": "time_invariant",
+      "retrospective_update_risk": "none_documented",
       "role": "audit",
       "source_names": {
         "HC-244": "OTHLGSPK",
@@ -7105,7 +7540,9 @@
       "documentation_reference": "HC-244/252/257 documentation, Sec. C.2.1.1 Table 1; Sec. C.2.0 (DUPERSID construction)",
       "documented_reserved_codes": [],
       "earliest_availability": "sampling_frame",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "DUID",
+      "information_timing": "not_a_predictor_input",
       "justification": "Identifiers never enter models; DUID/FAMID are used only for grouped resampling.",
       "layout": {
         "HC-244": {
@@ -7137,6 +7574,7 @@
       ],
       "policy_membership": [],
       "reference_period": "not_applicable",
+      "retrospective_update_risk": "not_applicable",
       "role": "identifier",
       "source_names": {
         "HC-244": "DUID",
@@ -7165,7 +7603,9 @@
         -1
       ],
       "earliest_availability": "sampling_frame",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "PID",
+      "information_timing": "not_a_predictor_input",
       "justification": "Identifiers never enter models; DUID/FAMID are used only for grouped resampling.",
       "layout": {
         "HC-244": {
@@ -7196,6 +7636,7 @@
       ],
       "policy_membership": [],
       "reference_period": "not_applicable",
+      "retrospective_update_risk": "not_applicable",
       "role": "identifier",
       "source_names": {
         "HC-244": "PID",
@@ -7217,7 +7658,9 @@
       "documentation_reference": "HC-244/252/257 documentation, Sec. C.2.1.1 Table 1; Sec. C.2.0 (DUPERSID construction)",
       "documented_reserved_codes": [],
       "earliest_availability": "sampling_frame",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "DUPERSID",
+      "information_timing": "not_a_predictor_input",
       "justification": "Identifiers never enter models; DUID/FAMID are used only for grouped resampling.",
       "layout": {
         "HC-244": {
@@ -7249,6 +7692,7 @@
       ],
       "policy_membership": [],
       "reference_period": "not_applicable",
+      "retrospective_update_risk": "not_applicable",
       "role": "identifier",
       "source_names": {
         "HC-244": "DUPERSID",
@@ -7277,7 +7721,9 @@
         -1
       ],
       "earliest_availability": "sampling_frame",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "DOBMM",
+      "information_timing": "not_a_predictor_input",
       "justification": "Identifiers never enter models; DUID/FAMID are used only for grouped resampling.",
       "layout": {
         "HC-244": {
@@ -7308,6 +7754,7 @@
       ],
       "policy_membership": [],
       "reference_period": "not_applicable",
+      "retrospective_update_risk": "not_applicable",
       "role": "identifier",
       "source_names": {
         "HC-244": "DOBMM",
@@ -7336,7 +7783,9 @@
         -1
       ],
       "earliest_availability": "sampling_frame",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "DOBYY",
+      "information_timing": "not_a_predictor_input",
       "justification": "Identifiers never enter models; DUID/FAMID are used only for grouped resampling.",
       "layout": {
         "HC-244": {
@@ -7367,6 +7816,7 @@
       ],
       "policy_membership": [],
       "reference_period": "not_applicable",
+      "retrospective_update_risk": "not_applicable",
       "role": "identifier",
       "source_names": {
         "HC-244": "DOBYY",
@@ -7388,7 +7838,9 @@
       "documentation_reference": "HC-244/252/257 documentation, Sec. C.2.1.1 Table 1; Sec. C.2.0 (DUPERSID construction)",
       "documented_reserved_codes": [],
       "earliest_availability": "sampling_frame",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "FAMIDYR1",
+      "information_timing": "not_a_predictor_input",
       "justification": "Identifiers never enter models; DUID/FAMID are used only for grouped resampling.",
       "layout": {
         "HC-244": {
@@ -7420,6 +7872,7 @@
       ],
       "policy_membership": [],
       "reference_period": "not_applicable",
+      "retrospective_update_risk": "not_applicable",
       "role": "identifier",
       "source_names": {
         "HC-244": "FAMIDYR1",
@@ -7441,7 +7894,9 @@
       "documentation_reference": "HC-244/252/257 documentation, Sec. C.2.1.1 Table 1; Sec. C.2.0 (DUPERSID construction)",
       "documented_reserved_codes": [],
       "earliest_availability": "sampling_frame",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "FAMIDYR2",
+      "information_timing": "not_a_predictor_input",
       "justification": "Identifiers never enter models; DUID/FAMID are used only for grouped resampling.",
       "layout": {
         "HC-244": {
@@ -7472,6 +7927,7 @@
       ],
       "policy_membership": [],
       "reference_period": "not_applicable",
+      "retrospective_update_risk": "not_applicable",
       "role": "identifier",
       "source_names": {
         "HC-244": "FAMIDYR2",
@@ -7493,7 +7949,9 @@
       "documentation_reference": "HC-244/252/257 documentation, Sec. C.2.1.1 Table 1; Sec. C.2.0 (DUPERSID construction)",
       "documented_reserved_codes": [],
       "earliest_availability": "sampling_frame",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "CPSFAMY1",
+      "information_timing": "not_a_predictor_input",
       "justification": "Identifiers never enter models; DUID/FAMID are used only for grouped resampling.",
       "layout": {
         "HC-244": {
@@ -7524,6 +7982,7 @@
       ],
       "policy_membership": [],
       "reference_period": "not_applicable",
+      "retrospective_update_risk": "not_applicable",
       "role": "identifier",
       "source_names": {
         "HC-244": "CPSFAMY1",
@@ -7545,7 +8004,9 @@
       "documentation_reference": "HC-244/252/257 documentation, Sec. C.2.1.1 Table 1; Sec. C.2.0 (DUPERSID construction)",
       "documented_reserved_codes": [],
       "earliest_availability": "sampling_frame",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "CPSFAMY2",
+      "information_timing": "not_a_predictor_input",
       "justification": "Identifiers never enter models; DUID/FAMID are used only for grouped resampling.",
       "layout": {
         "HC-244": {
@@ -7576,6 +8037,7 @@
       ],
       "policy_membership": [],
       "reference_period": "not_applicable",
+      "retrospective_update_risk": "not_applicable",
       "role": "identifier",
       "source_names": {
         "HC-244": "CPSFAMY2",
@@ -7597,7 +8059,9 @@
       "documentation_reference": "HC-244/252/257 documentation, Sec. C.2.1.1 Table 1; Sec. C.2.0 (DUPERSID construction)",
       "documented_reserved_codes": [],
       "earliest_availability": "sampling_frame",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "HIEUIDY1",
+      "information_timing": "not_a_predictor_input",
       "justification": "Identifiers never enter models; DUID/FAMID are used only for grouped resampling.",
       "layout": {
         "HC-244": {
@@ -7629,6 +8093,7 @@
       ],
       "policy_membership": [],
       "reference_period": "not_applicable",
+      "retrospective_update_risk": "not_applicable",
       "role": "identifier",
       "source_names": {
         "HC-244": "HIEUIDY1",
@@ -7650,7 +8115,9 @@
       "documentation_reference": "HC-244/252/257 documentation, Sec. C.2.1.1 Table 1; Sec. C.2.0 (DUPERSID construction)",
       "documented_reserved_codes": [],
       "earliest_availability": "sampling_frame",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "HIEUIDY2",
+      "information_timing": "not_a_predictor_input",
       "justification": "Identifiers never enter models; DUID/FAMID are used only for grouped resampling.",
       "layout": {
         "HC-244": {
@@ -7681,6 +8148,7 @@
       ],
       "policy_membership": [],
       "reference_period": "not_applicable",
+      "retrospective_update_risk": "not_applicable",
       "role": "identifier",
       "source_names": {
         "HC-244": "HIEUIDY2",
@@ -7709,7 +8177,9 @@
         -1
       ],
       "earliest_availability": "after_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "LONGWT",
+      "information_timing": "not_a_predictor_input",
       "justification": "Survey design information; never a model input.",
       "layout": {
         "HC-244": {
@@ -7740,6 +8210,7 @@
       ],
       "policy_membership": [],
       "reference_period": "two_year",
+      "retrospective_update_risk": "not_applicable",
       "role": "survey_design",
       "source_names": {
         "HC-244": "LONGWT",
@@ -7768,7 +8239,9 @@
         -1
       ],
       "earliest_availability": "after_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "VARSTR",
+      "information_timing": "not_a_predictor_input",
       "justification": "Survey design information; never a model input.",
       "layout": {
         "HC-244": {
@@ -7799,6 +8272,7 @@
       ],
       "policy_membership": [],
       "reference_period": "two_year",
+      "retrospective_update_risk": "not_applicable",
       "role": "survey_design",
       "source_names": {
         "HC-244": "VARSTR",
@@ -7827,7 +8301,9 @@
         -1
       ],
       "earliest_availability": "after_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "VARPSU",
+      "information_timing": "not_a_predictor_input",
       "justification": "Survey design information; never a model input.",
       "layout": {
         "HC-244": {
@@ -7858,6 +8334,7 @@
       ],
       "policy_membership": [],
       "reference_period": "two_year",
+      "retrospective_update_risk": "not_applicable",
       "role": "survey_design",
       "source_names": {
         "HC-244": "VARPSU",
@@ -7886,7 +8363,9 @@
         -1
       ],
       "earliest_availability": "after_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "LSAQWT",
+      "information_timing": "not_a_predictor_input",
       "justification": "Survey design information; never a model input.",
       "layout": {
         "HC-244": {
@@ -7917,6 +8396,7 @@
       ],
       "policy_membership": [],
       "reference_period": "two_year",
+      "retrospective_update_risk": "not_applicable",
       "role": "survey_design",
       "source_names": {
         "HC-244": "LSAQWT",
@@ -7945,7 +8425,9 @@
         -1
       ],
       "earliest_availability": "sampling_frame",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "PANEL",
+      "information_timing": "not_a_predictor_input",
       "justification": "Defines eligibility/cohort membership; some are constructed from both years and therefore condition on the future if used to restrict a prediction population.",
       "layout": {
         "HC-244": {
@@ -7977,6 +8459,7 @@
       ],
       "policy_membership": [],
       "reference_period": "time_invariant",
+      "retrospective_update_risk": "not_applicable",
       "role": "cohort_definition",
       "source_names": {
         "HC-244": "PANEL",
@@ -7998,7 +8481,9 @@
       "documentation_reference": "HC-244/252/257 documentation, Sec. C.2.1.2 (constructed variables for selection of group)",
       "documented_reserved_codes": [],
       "earliest_availability": "after_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "YEARIND",
+      "information_timing": "not_a_predictor_input",
       "justification": "Defines eligibility/cohort membership; some are constructed from both years and therefore condition on the future if used to restrict a prediction population.",
       "layout": {
         "HC-244": {
@@ -8030,6 +8515,7 @@
       ],
       "policy_membership": [],
       "reference_period": "two_year",
+      "retrospective_update_risk": "not_applicable",
       "role": "cohort_definition",
       "source_names": {
         "HC-244": "YEARIND",
@@ -8051,7 +8537,9 @@
       "documentation_reference": "HC-244/252/257 documentation, Sec. C.2.1.2 (constructed variables for selection of group)",
       "documented_reserved_codes": [],
       "earliest_availability": "after_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "ALL5RDS",
+      "information_timing": "not_a_predictor_input",
       "justification": "Defines eligibility/cohort membership; some are constructed from both years and therefore condition on the future if used to restrict a prediction population.",
       "layout": {
         "HC-244": {
@@ -8083,6 +8571,7 @@
       ],
       "policy_membership": [],
       "reference_period": "two_year",
+      "retrospective_update_risk": "not_applicable",
       "role": "cohort_definition",
       "source_names": {
         "HC-244": "ALL5RDS",
@@ -8104,7 +8593,9 @@
       "documentation_reference": "HC-244/252/257 documentation, Sec. C.2.1.2 (constructed variables for selection of group)",
       "documented_reserved_codes": [],
       "earliest_availability": "after_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "DIED",
+      "information_timing": "not_a_predictor_input",
       "justification": "Defines eligibility/cohort membership; some are constructed from both years and therefore condition on the future if used to restrict a prediction population.",
       "layout": {
         "HC-244": {
@@ -8136,6 +8627,7 @@
       ],
       "policy_membership": [],
       "reference_period": "two_year",
+      "retrospective_update_risk": "not_applicable",
       "role": "cohort_definition",
       "source_names": {
         "HC-244": "DIED",
@@ -8157,7 +8649,9 @@
       "documentation_reference": "HC-244/252/257 documentation, Sec. C.2.1.2 (constructed variables for selection of group)",
       "documented_reserved_codes": [],
       "earliest_availability": "after_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "INST",
+      "information_timing": "not_a_predictor_input",
       "justification": "Defines eligibility/cohort membership; some are constructed from both years and therefore condition on the future if used to restrict a prediction population.",
       "layout": {
         "HC-244": {
@@ -8189,6 +8683,7 @@
       ],
       "policy_membership": [],
       "reference_period": "two_year",
+      "retrospective_update_risk": "not_applicable",
       "role": "cohort_definition",
       "source_names": {
         "HC-244": "INST",
@@ -8210,7 +8705,9 @@
       "documentation_reference": "HC-244/252/257 documentation, Sec. C.2.1.2 (constructed variables for selection of group)",
       "documented_reserved_codes": [],
       "earliest_availability": "after_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "MILITARY",
+      "information_timing": "not_a_predictor_input",
       "justification": "Defines eligibility/cohort membership; some are constructed from both years and therefore condition on the future if used to restrict a prediction population.",
       "layout": {
         "HC-244": {
@@ -8242,6 +8739,7 @@
       ],
       "policy_membership": [],
       "reference_period": "two_year",
+      "retrospective_update_risk": "not_applicable",
       "role": "cohort_definition",
       "source_names": {
         "HC-244": "MILITARY",
@@ -8263,7 +8761,9 @@
       "documentation_reference": "HC-244/252/257 documentation, Sec. C.2.1.2 (constructed variables for selection of group)",
       "documented_reserved_codes": [],
       "earliest_availability": "after_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "ENTRSRVY",
+      "information_timing": "not_a_predictor_input",
       "justification": "Defines eligibility/cohort membership; some are constructed from both years and therefore condition on the future if used to restrict a prediction population.",
       "layout": {
         "HC-244": {
@@ -8295,6 +8795,7 @@
       ],
       "policy_membership": [],
       "reference_period": "two_year",
+      "retrospective_update_risk": "not_applicable",
       "role": "cohort_definition",
       "source_names": {
         "HC-244": "ENTRSRVY",
@@ -8316,7 +8817,9 @@
       "documentation_reference": "HC-244/252/257 documentation, Sec. C.2.1.2 (constructed variables for selection of group)",
       "documented_reserved_codes": [],
       "earliest_availability": "after_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "LEFTUS",
+      "information_timing": "not_a_predictor_input",
       "justification": "Defines eligibility/cohort membership; some are constructed from both years and therefore condition on the future if used to restrict a prediction population.",
       "layout": {
         "HC-244": {
@@ -8348,6 +8851,7 @@
       ],
       "policy_membership": [],
       "reference_period": "two_year",
+      "retrospective_update_risk": "not_applicable",
       "role": "cohort_definition",
       "source_names": {
         "HC-244": "LEFTUS",
@@ -8369,7 +8873,9 @@
       "documentation_reference": "HC-244/252/257 documentation, Sec. C.2.1.2 (constructed variables for selection of group)",
       "documented_reserved_codes": [],
       "earliest_availability": "after_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "OTHER",
+      "information_timing": "not_a_predictor_input",
       "justification": "Defines eligibility/cohort membership; some are constructed from both years and therefore condition on the future if used to restrict a prediction population.",
       "layout": {
         "HC-244": {
@@ -8401,6 +8907,7 @@
       ],
       "policy_membership": [],
       "reference_period": "two_year",
+      "retrospective_update_risk": "not_applicable",
       "role": "cohort_definition",
       "source_names": {
         "HC-244": "OTHER",
@@ -8429,7 +8936,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "INSCPYR1",
+      "information_timing": "not_a_predictor_input",
       "justification": "Defines eligibility/cohort membership; some are constructed from both years and therefore condition on the future if used to restrict a prediction population.",
       "layout": {
         "HC-244": {
@@ -8461,6 +8970,7 @@
       ],
       "policy_membership": [],
       "reference_period": "Y1",
+      "retrospective_update_risk": "not_applicable",
       "role": "cohort_definition",
       "source_names": {
         "HC-244": "INSCPYR1",
@@ -8489,7 +8999,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "INSCY1",
+      "information_timing": "not_a_predictor_input",
       "justification": "Defines eligibility/cohort membership; some are constructed from both years and therefore condition on the future if used to restrict a prediction population.",
       "layout": {
         "HC-244": {
@@ -8521,6 +9033,7 @@
       ],
       "policy_membership": [],
       "reference_period": "Y1",
+      "retrospective_update_risk": "not_applicable",
       "role": "cohort_definition",
       "source_names": {
         "HC-244": "INSCY1",
@@ -8549,7 +9062,9 @@
         -1
       ],
       "earliest_availability": "after_round_3_interview_early_year_2",
+      "forecast_origin_status": "not_applicable",
       "harmonized_name": "ELGRNDY1",
+      "information_timing": "not_a_predictor_input",
       "justification": "Defines eligibility/cohort membership; some are constructed from both years and therefore condition on the future if used to restrict a prediction population.",
       "layout": {
         "HC-244": {
@@ -8581,6 +9096,7 @@
       ],
       "policy_membership": [],
       "reference_period": "Y1",
+      "retrospective_update_risk": "not_applicable",
       "role": "cohort_definition",
       "source_names": {
         "HC-244": "ELGRNDY1",

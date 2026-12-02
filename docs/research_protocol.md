@@ -17,7 +17,9 @@ Phase 2A adds descriptive tags used in the Phase 2A documents:
 settled by documentation; **[DEFERRED-2B]** a structural check for Phase 2B;
 **[FROZEN]** none exists.
 
-**Current state (end of Phase 2A): nothing is frozen.** All plans, hypotheses, the
+**Current state (end of Phase 2B): nothing is frozen.** (Phase 2B added structural verification and `configs/research_specification_proposed.json`, a partially specified proposal awaiting approval; no freeze tag exists.)
+
+Phase 2A text follows. **Phase 2A state: nothing is frozen.** All plans, hypotheses, the
 dataset partition and every empirical comparison are PROVISIONAL. Phase 2A
 verified documentation, acquired the approved archives and produced *proposals*
 (`cohort_design.md`, `survey_methodology.md`, `variable_dictionary.md`,
@@ -255,6 +257,8 @@ reported.
 
 ## 11. Deferred to Phase 2B and later
 
+*Phase 2B status:* done except the items listed in `decisions_required` and `to_finalize_before_freeze` in `configs/research_specification_proposed.json`. The price index was retrieved, structural checks were run on the development panels and the holdout stayed sealed.
+
 Phase 2B (structural checks, no modeling): items listed in section 3; price-index
 retrieval; reserved-code usage in expenditure fields; single-PSU stratum rule;
 weight handling when pooling; the human decisions on HC-225, HC-234 and HC-036.
@@ -278,3 +282,5 @@ text are recorded in the Phase 2A commit message, not here.
 | # | Date | Section | Change | Justification | Approved by | Commit |
 |---|---|---|---|---|---|---|
 | - | - | - | - | - | - | - |
+
+Phase 2B changes to PROVISIONAL text (condition flags moved out of the primary policy; price index retrieved; design B-prime recorded as approved) are recorded in the Phase 2B commit message; nothing was frozen.

@@ -26,7 +26,41 @@ ROLES = frozenset(
     }
 )
 ADMISSIONS = frozenset({"admit", "sensitivity_only", "audit_only", "exclude"})
-POLICIES = frozenset({"primary", "demographic_sensitivity", "fairness_audit"})
+POLICIES = frozenset(
+    {
+        "primary",
+        "demographic_sensitivity",
+        "condition_flag_sensitivity",
+        "fairness_audit",
+    }
+)
+SENSITIVITY_POLICIES = ("demographic_sensitivity", "condition_flag_sensitivity")
+INFORMATION_TIMING = frozenset(
+    {
+        "time_invariant",
+        "round_1_report",
+        "round_2_report",
+        "first_year_annual_aggregate",
+        "first_year_condition_flag_timing_unresolved",
+        "not_a_predictor_input",
+    }
+)
+FORECAST_ORIGIN_STATUS = frozenset(
+    {
+        "available_at_round_1_or_2_origin_candidate",
+        "retrospective_first_year_measure",
+        "timing_unresolved",
+        "not_applicable",
+    }
+)
+RETROSPECTIVE_UPDATE_RISK = frozenset(
+    {
+        "none_documented",
+        "possible_revision_after_year_end",
+        "unresolved",
+        "not_applicable",
+    }
+)
 REFERENCE_PERIODS = frozenset(
     {
         "time_invariant",
@@ -85,6 +119,9 @@ REQUIRED_VARIABLE_FIELDS = (
     "leakage_concerns",
     "permitted_uses",
     "documentation_reference",
+    "information_timing",
+    "forecast_origin_status",
+    "retrospective_update_risk",
 )
 _ADMITTING = frozenset({"admit", "sensitivity_only"})
 
@@ -166,6 +203,11 @@ def validate_registry(
         _check_enum(entry, "type", VARIABLE_TYPES, where, bad)
         _check_enum(entry, "reference_period", REFERENCE_PERIODS, where, bad)
         _check_enum(entry, "earliest_availability", EARLIEST_AVAILABILITY, where, bad)
+        _check_enum(entry, "information_timing", INFORMATION_TIMING, where, bad)
+        _check_enum(entry, "forecast_origin_status", FORECAST_ORIGIN_STATUS, where, bad)
+        _check_enum(
+            entry, "retrospective_update_risk", RETROSPECTIVE_UPDATE_RISK, where, bad
+        )
 
         source_names = entry["source_names"]
         availability = entry["availability"]
@@ -231,8 +273,11 @@ def _check_admission_rules(
         if set(memberships) != expected:
             bad(f"{where}: 'admit' must belong to exactly {sorted(expected)}")
     elif admission == "sensitivity_only":
-        if set(memberships) != {"demographic_sensitivity"}:
-            bad(f"{where}: 'sensitivity_only' belongs only to demographic_sensitivity")
+        if len(memberships) != 1 or memberships[0] not in SENSITIVITY_POLICIES:
+            bad(
+                f"{where}: 'sensitivity_only' belongs to exactly one of "
+                f"{list(SENSITIVITY_POLICIES)}"
+            )
     elif admission == "audit_only":
         if set(memberships) != {"fairness_audit"}:
             bad(f"{where}: 'audit_only' must belong only to fairness_audit")
@@ -242,6 +287,11 @@ def _check_admission_rules(
     if admission in _ADMITTING:
         if role != "predictor":
             bad(f"{where}: role '{role}' can never be admitted as a predictor")
+        if (
+            entry["forecast_origin_status"] == "timing_unresolved"
+            and admission == "admit"
+        ):
+            bad(f"{where}: timing-unresolved variables cannot enter the primary policy")
         if entry["reference_period"] not in ADMISSIBLE_PERIODS:
             bad(f"{where}: reference period {entry['reference_period']} inadmissible")
         if entry["earliest_availability"] not in {

@@ -18,6 +18,10 @@ Safety properties (each is covered by synthetic tests, no network required):
   silently replaced.
 * **Idempotence.**  Re-running with the file already present re-verifies it and
   performs no network request.
+* **Panel authorization (Phase 2B).**  Extraction of person-level files needs a
+  :class:`~healthcare_cost.data.access.PanelAccessGrant`, which an
+  :class:`~healthcare_cost.data.access.AccessPolicy` never issues for a sealed
+  holdout source (default deny).  Metadata listing and hashing need no grant.
 * **Safe archive handling.**  Archive members are listed from the central
   directory (metadata only).  Extraction, when requested, rejects absolute
   paths, ``..`` traversal, symlinks, special files, duplicate names, oversized
@@ -50,6 +54,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import IO, Any
 from urllib.parse import urlsplit
+
+from healthcare_cost.data.access import AccessPolicy, PanelAccessGrant
 
 OFFICIAL_HOSTS: frozenset[str] = frozenset({"meps.ahrq.gov"})
 OFFICIAL_PATH_PREFIXES: tuple[str, ...] = (
@@ -203,18 +209,35 @@ def write_json_atomic(path: Path, payload: Mapping[str, Any]) -> None:
 class _OfficialRedirectGuard(urllib.request.HTTPRedirectHandler):
     """Re-apply the source policy to every redirect target."""
 
+    def __init__(
+        self,
+        hosts: frozenset[str] = OFFICIAL_HOSTS,
+        path_prefixes: Sequence[str] = OFFICIAL_PATH_PREFIXES,
+    ) -> None:
+        super().__init__()
+        self._hosts = hosts
+        self._path_prefixes = tuple(path_prefixes)
+
     def redirect_request(self, req, fp, code, msg, headers, newurl):  # type: ignore[no-untyped-def]
         try:
-            validate_official_url(newurl)
+            validate_official_url(
+                newurl, hosts=self._hosts, path_prefixes=self._path_prefixes
+            )
         except UntrustedSourceError as exc:
             raise urllib.error.URLError(f"redirect rejected: {exc}") from exc
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-def default_opener(url: str, *, timeout: float = 60.0) -> IO[bytes]:
+def default_opener(
+    url: str,
+    *,
+    timeout: float = 60.0,
+    hosts: frozenset[str] = OFFICIAL_HOSTS,
+    path_prefixes: Sequence[str] = OFFICIAL_PATH_PREFIXES,
+) -> IO[bytes]:
     """Open an official URL with redirect validation (network access)."""
-    validate_official_url(url)
-    director = urllib.request.build_opener(_OfficialRedirectGuard)
+    validate_official_url(url, hosts=hosts, path_prefixes=path_prefixes)
+    director = urllib.request.build_opener(_OfficialRedirectGuard(hosts, path_prefixes))
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     return director.open(request, timeout=timeout)  # type: ignore[return-value]
 
@@ -240,9 +263,16 @@ def acquire_file(
     expected_size_bytes: int | None = None,
     max_bytes: int = DEFAULT_MAX_DOWNLOAD_BYTES,
     opener: Opener | None = None,
+    hosts: frozenset[str] = OFFICIAL_HOSTS,
+    path_prefixes: Sequence[str] = OFFICIAL_PATH_PREFIXES,
 ) -> FileRecord:
-    """Fetch ``url`` into ``dest_dir/filename`` with verification and atomicity."""
-    validate_official_url(url)
+    """Fetch ``url`` into ``dest_dir/filename`` with verification and atomicity.
+
+    ``hosts``/``path_prefixes`` default to the MEPS allow-list; a caller fetching
+    another official source (e.g. the BEA price index) must pass its own explicit
+    allow-list, which is applied to the URL and to every redirect.
+    """
+    validate_official_url(url, hosts=hosts, path_prefixes=path_prefixes)
     validate_filename(filename)
     expected_sha256 = _validate_sha256(expected_sha256, "expected_sha256")
     if expected_size_bytes is not None and (
@@ -267,7 +297,14 @@ def acquire_file(
         )
         return FileRecord(filename, url, size, digest, "already_present", pinned)
 
-    open_url = opener if opener is not None else default_opener
+    open_url: Opener
+    if opener is not None:
+        open_url = opener
+    else:
+
+        def open_url(u: str) -> IO[bytes]:
+            return default_opener(u, hosts=hosts, path_prefixes=path_prefixes)
+
     fd, tmp_name = tempfile.mkstemp(dir=dest_dir, prefix=".partial-")
     tmp = Path(tmp_name)
     try:
@@ -379,6 +416,7 @@ def safe_extract(
     zip_path: Path,
     dest_dir: Path,
     *,
+    grant: PanelAccessGrant,
     max_members: int = DEFAULT_MAX_ARCHIVE_MEMBERS,
     max_total_bytes: int = DEFAULT_MAX_EXTRACT_BYTES,
     max_compression_ratio: float = DEFAULT_MAX_COMPRESSION_RATIO,
@@ -390,7 +428,16 @@ def safe_extract(
     inflate output), verifies the stored CRC-32 and moves the result into place
     atomically.  Existing identical files are left untouched (idempotent); an
     existing file with different content is an error.
+
+    ``grant`` is mandatory (Phase 2B): extraction writes person-level files, so
+    it needs a grant for the *extract* purpose issued by an
+    :class:`~healthcare_cost.data.access.AccessPolicy`; no grant is ever issued
+    for a sealed holdout source.  The grant's source must be the one that owns
+    ``zip_path`` (checked by :func:`extract_authorized`).
     """
+    if not isinstance(grant, PanelAccessGrant):
+        raise TypeError("safe_extract requires a PanelAccessGrant")
+    grant.require(grant.source_id, "extract")
     try:
         archive = zipfile.ZipFile(zip_path)
     except zipfile.BadZipFile as exc:
@@ -491,9 +538,50 @@ def _extract_member(
     return size
 
 
+def extract_authorized(
+    config: Mapping[str, Any],
+    policy: AccessPolicy,
+    source_id: str,
+    raw_root: Path,
+    dest_root: Path,
+) -> tuple[Path, ...]:
+    """Verify the pinned archive of ``source_id`` and extract it under a grant.
+
+    Order of operations: (1) obtain a grant (default deny, never for a sealed
+    holdout) **before touching the archive**; (2) verify the archive against its
+    pinned SHA-256 and size, stopping on any mismatch; (3) extract safely into
+    ``dest_root/<dest_subdir>``.  Returns the extracted paths.
+    """
+    grant = policy.grant(source_id, "extract")
+    validate_sources_config(config)
+    matches = [s for s in config["sources"] if s["source_id"] == source_id]
+    if len(matches) != 1:
+        raise UntrustedSourceError(f"unknown source id: {source_id}")
+    source = matches[0]
+    data = [a for a in source.get("artifacts", []) if a.get("role") == "data"]
+    if len(data) != 1:
+        raise UntrustedSourceError(f"{source_id}: expected exactly one data artifact")
+    artifact = data[0]
+    subdir = source["dest_subdir"]
+    archive = raw_root / subdir / artifact["filename"]
+    if not archive.is_file() or archive.is_symlink():
+        raise IntegrityError(f"{source_id}: archive missing or not a regular file")
+    digest, size = sha256_file(archive)
+    _check_expectations(
+        artifact["filename"],
+        digest,
+        size,
+        artifact.get("expected_sha256"),
+        artifact.get("expected_size_bytes"),
+    )
+    return safe_extract(archive, dest_root / subdir, grant=grant)
+
+
 # --------------------------------------------------------------------------- #
 # Configuration and manifest
 # --------------------------------------------------------------------------- #
+
+_SOURCE_ROLES = frozenset({"development", "holdout", "candidate_not_approved"})
 
 _ARTIFACT_ROLES = frozenset(
     {"data", "programming_statements", "codebook", "documentation"}
@@ -518,6 +606,8 @@ def validate_sources_config(config: Mapping[str, Any]) -> None:
         if source_id in seen_ids:
             raise UntrustedSourceError(f"duplicate source_id: {source_id}")
         seen_ids.add(source_id)
+        if "role" in source and source["role"] not in _SOURCE_ROLES:
+            raise UntrustedSourceError(f"{source_id}: invalid role")
         if not isinstance(source.get("download_authorized"), bool):
             raise UntrustedSourceError(f"{source_id}: download_authorized must be bool")
         artifacts = source.get("artifacts", [])

@@ -1,6 +1,12 @@
 {
   "documentation_retrieved_at_utc": "2026-12-02T18:46:55Z",
   "license_statement": "No open-source or Creative Commons license is assigned to the data. Use is governed by the AHRQ/NCHS data use agreement quoted in the official documentation (Sec. A).",
+  "phase2b_decision": {
+    "additional_panels_approved": false,
+    "approved_by": "human review of Phase 2A (checkpoint 7a2e0c37b39240cb1ac4a61f981fcfca67d2c616)",
+    "design": "B_prime",
+    "note": "HC-225, HC-234 and HC-036 must not be downloaded at this stage."
+  },
   "schema_version": 1,
   "sources": [
     {
@@ -60,11 +66,13 @@
       "detail_page": "https://meps.ahrq.gov/mepsweb/data_stats/download_data_files_detail.jsp?cboPufNumber=HC-244",
       "download_authorized": true,
       "panel": 26,
+      "person_level_access": "authorized_for_structural_verification_and_development",
       "reference_years": [
         2021,
         2022
       ],
       "release_date": "2024-09-27",
+      "role": "development",
       "source_id": "HC-244",
       "status": "approved_candidate_downloaded",
       "title": "MEPS Panel 26 Longitudinal Data File"
@@ -126,11 +134,13 @@
       "detail_page": "https://meps.ahrq.gov/mepsweb/data_stats/download_data_files_detail.jsp?cboPufNumber=HC-252",
       "download_authorized": true,
       "panel": 27,
+      "person_level_access": "authorized_for_structural_verification_and_development",
       "reference_years": [
         2022,
         2023
       ],
       "release_date": "2025-09-26",
+      "role": "development",
       "source_id": "HC-252",
       "status": "approved_candidate_downloaded",
       "title": "MEPS Panel 27 Longitudinal Data File"
@@ -192,11 +202,13 @@
       "detail_page": "https://meps.ahrq.gov/mepsweb/data_stats/download_data_files_detail.jsp?cboPufNumber=HC-257",
       "download_authorized": true,
       "panel": 28,
+      "person_level_access": "sealed_no_extraction_no_parsing_no_inspection",
       "reference_years": [
         2023,
         2024
       ],
       "release_date": "2026-09-18",
+      "role": "holdout",
       "source_id": "HC-257",
       "status": "approved_candidate_downloaded",
       "title": "MEPS Panel 28 Longitudinal Data File"
@@ -206,13 +218,15 @@
       "detail_page": "https://meps.ahrq.gov/mepsweb/data_stats/download_data_files_detail.jsp?cboPufNumber=HC-234",
       "download_authorized": false,
       "panel": 25,
+      "person_level_access": "not_downloaded",
       "reference_years": [
         2020,
         2021
       ],
       "release_date": "2023-10-13",
+      "role": "candidate_not_approved",
       "source_id": "HC-234",
-      "status": "proposed_for_human_approval_not_downloaded",
+      "status": "not_approved_do_not_download",
       "title": "MEPS Panel 25 Longitudinal Data File"
     },
     {
@@ -220,13 +234,15 @@
       "detail_page": "https://meps.ahrq.gov/mepsweb/data_stats/download_data_files_detail.jsp?cboPufNumber=HC-225",
       "download_authorized": false,
       "panel": 24,
+      "person_level_access": "not_downloaded",
       "reference_years": [
         2019,
         2020
       ],
       "release_date": "2022-09-23",
+      "role": "candidate_not_approved",
       "source_id": "HC-225",
-      "status": "proposed_for_human_approval_not_downloaded",
+      "status": "not_approved_do_not_download",
       "title": "MEPS Panel 24 Longitudinal Data File"
     },
     {
@@ -234,13 +250,15 @@
       "detail_page": "https://meps.ahrq.gov/mepsweb/data_stats/download_data_files_detail.jsp?cboPufNumber=HC-036",
       "download_authorized": false,
       "panel": null,
+      "person_level_access": "not_downloaded",
       "reference_years": [
         1996,
         2024
       ],
       "release_date": "2026-08-28",
+      "role": "candidate_not_approved",
       "source_id": "HC-036",
-      "status": "proposed_for_human_approval_not_downloaded",
+      "status": "not_approved_do_not_download",
       "title": "1996-2024 Pooled Linkage File for Common Variance Structure"
     }
   ]

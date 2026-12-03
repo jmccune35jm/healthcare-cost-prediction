@@ -67,6 +67,7 @@ _NON_PERSON_PARTS: Final = (
     "top_k",
 )
 _LONG_DIGITS = re.compile(r"\d{9,}")
+_HEX_DIGEST = re.compile(r"\b(?:[0-9a-f]{64}|[0-9a-f]{40})\b")
 _EXEMPT_COUNT_KEYS: Final = frozenset(
     {
         "n_strata",
@@ -252,7 +253,7 @@ def _walk(node: Any, path: str, problems: list[str]) -> None:
     elif isinstance(node, float):
         if not math.isfinite(node):
             problems.append(f"{path}: non-finite number")
-    elif isinstance(node, str) and _LONG_DIGITS.search(node):
+    elif isinstance(node, str) and _LONG_DIGITS.search(_HEX_DIGEST.sub("", node)):
         problems.append(f"{path}: long digit string (possible identifier)")
 
 

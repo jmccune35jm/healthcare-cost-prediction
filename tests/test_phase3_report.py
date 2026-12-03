@@ -429,3 +429,52 @@ def test_committed_protocol_if_present_verifies() -> None:
     if not (ROOT / protocol.PROTOCOL_PATH).exists():
         pytest.skip("protocol not locked yet")
     assert protocol.verify_protocol(ROOT, check_code=True) == []
+
+
+# ------------------------------------------------ audit false positives, addendum
+def test_audit_accepts_hex_digests_but_still_flags_long_digit_runs() -> None:
+    digest_with_digits = "829237" + "ec3d" + "1" * 9 + "a" * 45
+    assert len(digest_with_digits) == 64
+    sha1 = "12345678901234567890abcdef1234567890abcd"
+    assert dz.audit_report({"a": digest_with_digits, "b": sha1}) == []
+    assert dz.audit_report({"id": "2600123456789"})
+    assert dz.audit_report({"id": "x" + digest_with_digits})  # not a whole digest
+
+
+def addendum_fixture(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    root = tmp_path
+    files = {
+        rel: (ROOT / rel).read_bytes()
+        for rel in [str(f.relative_to(ROOT)) for f in protocol.code_files(ROOT)]
+    }
+    for rel, data in files.items():
+        (root / rel).parent.mkdir(parents=True, exist_ok=True)
+        (root / rel).write_bytes(data)
+    (root / "configs").mkdir(exist_ok=True)
+    doc = locked_doc(monkeypatch)
+    (root / protocol.PROTOCOL_PATH).write_text(json.dumps(doc))
+    return root
+
+
+def test_addendum_chains_to_the_protocol_and_covers_only_declared_code(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = addendum_fixture(tmp_path, monkeypatch)
+    assert protocol.code_lock_status(root)["locked_by"] == "protocol"
+    victim = root / "src/healthcare_cost/analysis/disclosure.py"
+    victim.write_text(victim.read_text() + "\n# audit fix\n")
+    assert protocol.code_lock_status(root)["matches"] is False  # no addendum yet
+    add = protocol.build_addendum(root, "audit false positive", ["disclosure.py"])
+    (root / protocol.ADDENDUM_PATH).write_text(json.dumps(add))
+    status = protocol.code_lock_status(root)
+    assert status == {"matches": True, "locked_by": "addendum_001", "problems": []}
+    assert add["no_empirical_result_computed_before_addendum"] is True
+    # any further code change breaks the lock again
+    victim.write_text(victim.read_text() + "\n# another\n")
+    assert protocol.code_lock_status(root)["matches"] is False
+    # tampering with the addendum is detected
+    victim.write_text(victim.read_text().replace("\n# another\n", ""))
+    forged = dict(add, reason="edited")
+    (root / protocol.ADDENDUM_PATH).write_text(json.dumps(forged))
+    status = protocol.code_lock_status(root)
+    assert not status["matches"] and status["problems"]

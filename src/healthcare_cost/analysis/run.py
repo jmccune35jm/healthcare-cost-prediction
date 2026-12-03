@@ -57,6 +57,7 @@ def environment() -> dict[str, str]:
 def provenance(root: Path, authorized: Sequence[str]) -> dict[str, Any]:
     doc = protocol.load_protocol(root)
     code_digest, _ = protocol.analysis_code_digest(root)
+    lock = protocol.code_lock_status(root, doc=doc)
     approved = json.loads(
         (root / "configs/amendments/research_spec_v1_amendment_001.json").read_text()
     )
@@ -66,8 +67,13 @@ def provenance(root: Path, authorized: Sequence[str]) -> dict[str, Any]:
         "protocol_digest_sha256": doc["integrity"]["protocol_digest_sha256"],
         "protocol_code_commit": doc["code_reference"]["code_commit"],
         "analysis_code_digest_sha256": code_digest,
-        "analysis_code_matches_protocol": code_digest
-        == doc["code_reference"]["analysis_code_digest_sha256"],
+        "analysis_code_matches_protocol": lock["matches"],
+        "analysis_code_locked_by": lock["locked_by"],
+        "protocol_addendum_digest_sha256": (
+            (protocol.load_addendum(root) or {})
+            .get("integrity", {})
+            .get("addendum_digest_sha256")
+        ),
         "specification_digest_sha256": si.FROZEN_V1_DIGEST,
         "amendment_digest_sha256": approved["integrity"]["amendment_digest_sha256"],
         "registry_file_sha256": si.file_sha256(root / "configs/variable_registry.json"),

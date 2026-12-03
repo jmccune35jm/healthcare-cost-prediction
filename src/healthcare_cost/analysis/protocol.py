@@ -43,6 +43,7 @@ from healthcare_cost.governance import amendment_approval as aa
 from healthcare_cost.governance import spec_integrity as si
 
 PROTOCOL_PATH: Final = "configs/exploratory_analysis_protocol.json"
+ADDENDUM_PATH: Final = "configs/exploratory_analysis_protocol_addendum_001.json"
 CODE_GLOBS: Final = (
     "src/healthcare_cost/analysis/*.py",
     "src/healthcare_cost/data/dev_frame.py",
@@ -287,18 +288,96 @@ def verify_protocol(
     if weighted_mod.THRESHOLDS != high_cost.FIXED_THRESHOLDS_CONSTANT_2024:
         problems.append("weighted thresholds differ from the frozen thresholds")
     if check_code:
-        digest, _ = analysis_code_digest(root)
-        if digest != d.get("code_reference", {}).get("analysis_code_digest_sha256"):
+        status = code_lock_status(root, doc=d)
+        if not status["matches"]:
             problems.append("analysis code changed since the protocol was locked")
+        problems += status["problems"]
     return problems
+
+
+def load_addendum(root: Path) -> dict[str, Any] | None:
+    path = root / ADDENDUM_PATH
+    if not path.is_file():
+        return None
+    return json.loads(path.read_text(encoding="utf-8"))  # type: ignore[no-any-return]
+
+
+def code_lock_status(
+    root: Path, *, doc: dict[str, Any] | None = None
+) -> dict[str, Any]:
+    """Does the analysis code match the locked protocol (or its disclosed addendum)?
+
+    The protocol itself is immutable.  A single disclosed addendum may record a
+    code change made before any empirical result existed; it must chain to the
+    protocol digest, carry its own digest and declare that no result had been seen.
+    """
+    d = doc if doc is not None else load_protocol(root)
+    digest, _ = analysis_code_digest(root)
+    locked = d.get("code_reference", {}).get("analysis_code_digest_sha256")
+    if digest == locked:
+        return {"matches": True, "locked_by": "protocol", "problems": []}
+    add = load_addendum(root)
+    problems: list[str] = []
+    if add is None:
+        return {"matches": False, "locked_by": None, "problems": problems}
+    if add.get("integrity", {}).get(
+        "addendum_digest_sha256"
+    ) != spec_mod.canonical_digest(add):
+        problems.append("addendum digest does not recompute")
+    if add.get("protocol_digest_sha256") != d.get("integrity", {}).get(
+        "protocol_digest_sha256"
+    ):
+        problems.append("addendum does not chain to the locked protocol")
+    if add.get("previous_code_digest_sha256") != locked:
+        problems.append("addendum does not start from the locked code digest")
+    if add.get("no_empirical_result_computed_before_addendum") is not True:
+        problems.append("addendum does not declare that no result had been seen")
+    matches = not problems and add.get("analysis_code_digest_sha256") == digest
+    return {
+        "matches": bool(matches),
+        "locked_by": "addendum_001" if matches else None,
+        "problems": problems,
+    }
+
+
+def build_addendum(root: Path, reason: str, changed: list[str]) -> dict[str, Any]:
+    """Record a pre-result code change (e.g. a defect found by the output audit)."""
+    d = load_protocol(root)
+    digest, hashes = analysis_code_digest(root)
+    dirty = _git(root, "status", "--porcelain", "--", "src", "tests", "pyproject.toml")
+    if dirty:
+        raise ProtocolError("commit the analysis code before recording the addendum")
+    doc: dict[str, Any] = {
+        "document": "exploratory_analysis_protocol_addendum",
+        "number": 1,
+        "protocol_digest_sha256": d["integrity"]["protocol_digest_sha256"],
+        "previous_code_digest_sha256": d["code_reference"][
+            "analysis_code_digest_sha256"
+        ],
+        "reason": reason,
+        "changed_files": changed,
+        "scope": "output-disclosure audit only; no statistic, estimator, cohort, threshold or policy changed",
+        "no_empirical_result_computed_before_addendum": True,
+        "analysis_code_digest_sha256": digest,
+        "files": hashes,
+        "code_commit": _git(root, "rev-parse", "HEAD"),
+    }
+    doc["integrity"] = {
+        "addendum_digest_sha256": spec_mod.canonical_digest(doc),
+        "digest_convention": "sha256 of canonical JSON excluding 'integrity'",
+    }
+    return doc
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="command", required=True)
-    for name in ("build", "verify"):
+    for name in ("build", "verify", "addendum"):
         p = sub.add_parser(name)
         p.add_argument("--root", type=Path, default=Path("."))
+        if name == "addendum":
+            p.add_argument("--reason", required=True)
+            p.add_argument("--changed", action="append", default=[])
     args = parser.parse_args(argv)
     if args.command == "build":
         target = args.root / PROTOCOL_PATH
@@ -309,6 +388,16 @@ def main(argv: Sequence[str] | None = None) -> int:
             json.dumps(doc, indent=2, sort_keys=True) + "\n", encoding="utf-8"
         )
         print(doc["integrity"]["protocol_digest_sha256"])
+        return 0
+    if args.command == "addendum":
+        target = args.root / ADDENDUM_PATH
+        if target.exists():
+            raise SystemExit("refusing to overwrite an addendum")
+        add = build_addendum(args.root, args.reason, args.changed)
+        target.write_text(
+            json.dumps(add, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        )
+        print(add["integrity"]["addendum_digest_sha256"])
         return 0
     problems = verify_protocol(args.root)
     for p in problems:

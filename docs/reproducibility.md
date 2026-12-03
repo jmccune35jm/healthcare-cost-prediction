@@ -99,6 +99,20 @@ Threads remain bounded at 2 (`healthcare_cost` import sets the variables before
 NumPy loads); matplotlib uses the non-interactive `Agg` backend and a repository-local
 configuration directory so no global setting is touched.
 
+## Phase 3 reproduction
+
+```bash
+.venv/bin/python -m healthcare_cost.analysis.protocol verify
+.venv/bin/python -m healthcare_cost.analysis.run --authorize HC-244 --authorize HC-252
+.venv/bin/python -m healthcare_cost.analysis.run --check
+```
+
+The analysis uses no random numbers. On the development machine a regeneration takes
+about 6 seconds and reproduces `reports/exploratory_analysis.json`, the Markdown and
+all eleven PNG files byte for byte; `--check` compares the JSON at relative tolerance
+1e-9 (the `environment` block is ignored) so other platforms can verify numerically.
+The raw MEPS files are not in git, so this step needs the local development data.
+
 ## Bounded parallelism and threads
 
 Project policy is at most **two** workers and **two** native threads by default.

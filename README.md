@@ -9,15 +9,18 @@ financial forecasting from publicly available longitudinal survey data.
 no causal, regulatory-compliance or production-readiness claims, and uses no
 employer data, proprietary data or protected health information.
 
-## Status: Phase 2C (specification frozen; no empirical results)
+## Status: Phase 3 (exploratory analysis of the development panels; no models)
 
-Phase 1 delivered pure mathematical utilities tested on synthetic inputs. Phases 2A-2C
-verified data provenance, performed structural (aggregate-only) checks on the two
-development panels and froze the initial research design
-([`docs/specification_freeze_v1.md`](docs/specification_freeze_v1.md),
-`configs/research_specification_v1.json`). **No expenditure statistic, model or
-holdout result exists**: the holdout (HC-257) is sealed and unopened, and no model has
-been fitted. Hypotheses are fixed in the frozen specification; see
+Phase 1 delivered pure mathematical utilities tested on synthetic inputs. Phases 2A-2D
+verified data provenance, performed structural checks, froze the research design
+([`docs/specification_freeze_v1.md`](docs/specification_freeze_v1.md)) and approved
+inference amendment 001. Phase 3 is a **development-only, aggregate-only, exploratory**
+analysis of Panels 26 and 27 ([`docs/phase3_exploratory_analysis.md`](docs/phase3_exploratory_analysis.md),
+`reports/exploratory_analysis.md`). **No predictive model, hyperparameter search or
+holdout result exists**: the holdout (HC-257) is sealed and unopened. Nothing in
+Phase 3 confirms a hypothesis or freezes a decision; EDA-informed proposals for Phase 4A
+are listed for human review in [`docs/phase3_proposed_decisions.md`](docs/phase3_proposed_decisions.md).
+Hypotheses are fixed in the frozen specification; see
 [`docs/research_protocol.md`](docs/research_protocol.md).
 
 Data: AHRQ Medical Expenditure Panel Survey (MEPS) longitudinal files (data are not committed) - see [`docs/data_provenance.md`](docs/data_provenance.md).
@@ -31,7 +34,9 @@ Data: AHRQ Medical Expenditure Panel Survey (MEPS) longitudinal files (data are 
 | `healthcare_cost.statistics` | top-k share, Lorenz curve, Gini coefficient |
 | `healthcare_cost.financial_risk` | aggregate expenditure, Value at Risk, Expected Shortfall, excess of loss |
 | `healthcare_cost.governance` | bounded-thread/worker defaults |
-| `healthcare_cost.data`, `.features` | intentionally empty until Phase 2 |
+| `healthcare_cost.data` | MEPS ingestion, cohorts, registry and the development-only frame builder |
+| `healthcare_cost.analysis` | Phase 3 aggregate-only exploratory analysis, disclosure rules, figures, protocol |
+| `healthcare_cost.features` | intentionally empty until Phase 4 |
 
 Definitions, conventions and derivations:
 [`docs/mathematical_foundations.md`](docs/mathematical_foundations.md).

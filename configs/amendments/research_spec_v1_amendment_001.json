@@ -1,0 +1,140 @@
+{
+  "amendment_id": "v1-amendment-001",
+  "amends_version": "v1",
+  "approval_basis": "written instruction opening Phase 3 (approving checkpoint fcac2fa with the final restrictions recorded below)",
+  "approval_scope": "specification amendment 001 only: survey eligibility, inference restrictions, multiplicity treatment and the PSU-grouped CV sensitivity; authorizes development-only exploratory analysis in Phase 3",
+  "approved_at": "2026-12-02",
+  "approved_by": "project owner (human review); identity not cryptographically verified",
+  "document": "research_spec_amendment",
+  "file_hashes": {
+    "code": {
+      "src/healthcare_cost/governance/amendment_approval.py": "bea79105d84c83f4884b8e4aa659f091a7d7b74076fdb0185298edf784a08aa1",
+      "src/healthcare_cost/inference/conditions.py": "5b7776c84b0fc3f44df8f20b6e376324d2f8247e5ad3f55a9f657e5fc6add8af"
+    }
+  },
+  "final_restrictions": [
+    {
+      "id": "R1",
+      "provision": "Estimand A is unchanged. Primary estimands B and C use A AND ALL5RDS == 1. The expanded R7 cohort is retained as a sensitivity. The approved equal-panel composite weighting formulas are preserved and composite totals stay distinct from equal-panel means.",
+      "topic": "survey eligibility"
+    },
+    {
+      "id": "R2",
+      "provision": "Approved: PSU-clustered stratified linearized t procedure on paired squared-error differences, one-sided, Student t with design df (#PSU - #strata), minimum design df 100, conditional on the fitted models, with the synthetic-validation limitations disclosed. The primary effect size is the RMSE improvement in dollars. A finite, strictly positive variance estimate is required. The influential-PSU diagnostics and numerical failure conditions are predefined (see inferential_conditions). The design-df threshold alone is not evidence of inferential validity. If any required condition fails, the affected comparison is reported descriptively without a formal rejection claim. No alternative inference method may be chosen after holdout results are inspected.",
+      "topic": "H1-H3 inference"
+    },
+    {
+      "id": "R3",
+      "provision": "H4 is retained as a prespecified DESCRIPTIVE expenditure-capture research question. No formal confirmatory rejection claim is made with the fixed-top-k linearized t procedure, because the fixed-set procedure does not fully account for uncertainty in the sample-dependent ranking cutoff. Retained: top-5% capacity as the primary descriptive comparison; top-1% and top-10% sensitivities; full-rank-recomputation Rao-Wu uncertainty diagnostics; household-bootstrap diagnostics; the perfect-hindsight upper bound. These uncertainty diagnostics are labelled as diagnostics with limitations; nominal 95% coverage and nominal 5% error control are not claimed unless independently justified.",
+      "topic": "H4"
+    },
+    {
+      "id": "R4",
+      "provision": "The original four-comparison Holm family is preserved. H4 receives a non-rejecting placeholder p-value of 1 solely for the multiplicity calculation; the placeholder is never reported as an estimated H4 p-value. The same conservative placeholder is applied to any H1-H3 comparison that fails its prespecified inferential requirements. The multiplicity burden is never reduced after observing results.",
+      "topic": "multiplicity"
+    },
+    {
+      "id": "R5",
+      "provision": "The PSU-grouped cross-validation sensitivity is approved. Weighted B/C and secondary-payer inference remain descriptive. The post hoc synthetic scenarios and their explicit deviation labels are preserved. No further synthetic inference method search is conducted in Phase 3.",
+      "topic": "other decisions"
+    },
+    {
+      "id": "R6",
+      "provision": "This record is a separate immutable record linked to the proposal and to the original specification; research-spec-v1 and its tag remain unchanged. No signature is claimed. No remote or push is authorized.",
+      "topic": "finality"
+    }
+  ],
+  "freeze_tag": "research-spec-v1-amendment-001",
+  "governance": {
+    "holdout_access_changed": false,
+    "holdout_state": "sealed",
+    "push_authorized": false,
+    "remote": null
+  },
+  "h4_descriptive_programme": {
+    "diagnostics": [
+      "full-rank-recomputation Rao-Wu",
+      "household bootstrap",
+      "perfect-hindsight upper bound"
+    ],
+    "limitations": "diagnostics only; they ignore weights and any dependence beyond the resampling unit; nominal coverage is not claimed",
+    "primary_capacity": "top 5% (k = ceil(0.05 n))",
+    "sensitivities": [
+      "top 1%",
+      "top 10%"
+    ]
+  },
+  "inferential_conditions": {
+    "alpha": 0.05,
+    "condition_codes": [
+      "C1_denominator_positive_and_finite",
+      "C2_statistic_finite",
+      "C3_variance_finite_and_positive",
+      "C4_design_df_at_least_minimum",
+      "C5_single_psu_strata_fraction_within_range",
+      "C6_lonely_psu_scale_within_range",
+      "C7_max_leave_one_psu_out_shift_within_range",
+      "C8_max_psu_variance_share_within_range",
+      "C9_p_value_computed_in_unit_interval"
+    ],
+    "max_leave_one_psu_out_shift_in_standard_errors": 0.5,
+    "max_lonely_scale": 1.25,
+    "max_psu_share_of_variance": 0.1,
+    "max_single_psu_stratum_fraction": 0.15,
+    "min_design_df": 100,
+    "p_value_placeholder": 1.0
+  },
+  "inferential_conditions_note": "predefined before any holdout access; prespecified conventions, not simulation-calibrated; applied only at confirmation; Phase 3 evaluates them on synthetic input only",
+  "integrity": {
+    "amendment_digest_sha256": "d47fe154ec96d8183c930a66d6a163d1751785b063f170ac47fb6b8fd1d8d74f",
+    "amends_spec_digest_sha256": "114f2a421ac0683a26de3322962b7c5978ca82485ec3d811aaa673cccc380846",
+    "digest_convention": "sha256 of canonical JSON (sorted keys, compact separators, ascii) of every top-level field except 'integrity'",
+    "is_freeze_digest": false
+  },
+  "multiplicity": {
+    "family": [
+      "H1",
+      "H2",
+      "H3",
+      "H4"
+    ],
+    "h4_placeholder_p_value": 1.0,
+    "method": "Holm step-down at alpha = 0.05, m = 4 (unchanged)",
+    "placeholder_is_not_an_estimate": true
+  },
+  "opens_holdout": false,
+  "parent": {
+    "digest_sha256": "114f2a421ac0683a26de3322962b7c5978ca82485ec3d811aaa673cccc380846",
+    "file_sha256": "aaca3d9755f12fa81ab34ca223147bfd9f8985e1849912395ed20851e1bad868",
+    "freeze_tag": "research-spec-v1",
+    "treatment": "preserved byte-for-byte; never edited"
+  },
+  "proposal": {
+    "amendment_digest_sha256": "fa46f2df08020514954e6269648c077dd8f63b30b840520cd6a3911705cb79d8",
+    "approved_checkpoint_commit": "fcac2fa",
+    "file_sha256": "c00871f395c54950ecb2b17fed60ba9c7dbf9bef44f40ec750ccebfbc1f5a97b",
+    "path": "configs/amendments/research_spec_v1_amendment_001_proposed.json",
+    "treatment": "preserved byte-for-byte; superseded only where this record says so"
+  },
+  "schema_version": 1,
+  "sequence": 1,
+  "signature": {
+    "cryptographically_signed": false,
+    "note": "no signing key is configured; the annotated git tag is unsigned and no cryptographic signing is claimed"
+  },
+  "status": "APPROVED",
+  "superseded_proposal_provisions": [
+    {
+      "final": "H4 is descriptive only; the fixed-set procedure is not used for a rejection claim",
+      "proposal_provision": "H4: formal inference retained conditionally with the fixed-top-k linearized t"
+    },
+    {
+      "final": "Holm over H1-H4 with the placeholder p = 1 for H4 and for any failed H1-H3 comparison",
+      "proposal_provision": "Holm over H1-H4 using each procedure's p-values"
+    },
+    {
+      "final": "design df >= 100 is necessary, not sufficient; the full set of inferential conditions applies",
+      "proposal_provision": "fallback to descriptive reporting when design df < 100"
+    }
+  ]
+}

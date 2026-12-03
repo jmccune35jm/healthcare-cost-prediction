@@ -1,0 +1,20 @@
+{
+  "amendments": [
+    {
+      "amendment_id": "v1-amendment-001",
+      "approval_scope": "specification amendment 001 only: survey eligibility, inference restrictions, multiplicity treatment and the PSU-grouped CV sensitivity; authorizes development-only exploratory analysis in Phase 3",
+      "digest_sha256": "d47fe154ec96d8183c930a66d6a163d1751785b063f170ac47fb6b8fd1d8d74f",
+      "file_sha256": "59bbc292be9c25431c8d7b27bba915afb67d96a6cebe029b25df658392ae13da",
+      "path": "configs/amendments/research_spec_v1_amendment_001.json",
+      "proposal_digest_sha256": "fa46f2df08020514954e6269648c077dd8f63b30b840520cd6a3911705cb79d8",
+      "signed": false,
+      "status": "APPROVED",
+      "tag": "research-spec-v1-amendment-001",
+      "tag_target": "recorded in amendment_001_tag_record.json (the commit that introduces this manifest's record)"
+    }
+  ],
+  "document": "amendment_manifest",
+  "parent_specification_digest_sha256": "114f2a421ac0683a26de3322962b7c5978ca82485ec3d811aaa673cccc380846",
+  "rule": "approved amendments only; the original specification manifest is not modified",
+  "schema_version": 1
+}

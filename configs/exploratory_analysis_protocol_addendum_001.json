@@ -1,0 +1,36 @@
+{
+  "analysis_code_digest_sha256": "a5e308ce6f2ff07e3051e6928b9167a338079ad35ebadf896c49f7b73ead04ef",
+  "changed_files": [
+    "src/healthcare_cost/analysis/disclosure.py",
+    "src/healthcare_cost/analysis/protocol.py",
+    "src/healthcare_cost/analysis/run.py"
+  ],
+  "code_commit": "7e89257c5123a8341c7ceb19a6dc35e5a4bc4de6",
+  "document": "exploratory_analysis_protocol_addendum",
+  "files": {
+    "src/healthcare_cost/analysis/__init__.py": "9b0982713fa036dba3c7c83f322390f8090d41aec6a5e5acd17dae1a45facbef",
+    "src/healthcare_cost/analysis/associations.py": "cd20a5925982c0d2244e48b71fca7dd6eff584faf4634e6ce9128a82d7865837",
+    "src/healthcare_cost/analysis/composition.py": "b99faa3a9bf2e72cd97957e6e4f80c9f55b4952754eb5aa55a9ab28a20ac786f",
+    "src/healthcare_cost/analysis/diagnostics.py": "1a4a7aeb42121379372e4418288c3969025dbe1ed334e9550d9f19989ffea664",
+    "src/healthcare_cost/analysis/disclosure.py": "9bb179740a959e333e7390b472a6ee43f6477941cdc13be3cc89031b003d7269",
+    "src/healthcare_cost/analysis/dynamics.py": "5d46e26a1a05f326e1c7c6aa90eeb90ceb3ce480d8861d5473e49c82af56cad8",
+    "src/healthcare_cost/analysis/figures.py": "146b421e09f70d43d436b4aae828e2bfe8006a181313cd155456d3d6beca2994",
+    "src/healthcare_cost/analysis/markdown.py": "b5fc2321d69d449a7880954dd0a9744b848946996a1949d74d9931f67a8d99f5",
+    "src/healthcare_cost/analysis/protocol.py": "927eac6f299bdd241c08430f943915d8dd0be5be884b50a62e3fb0e00fe2f40b",
+    "src/healthcare_cost/analysis/report.py": "1a252514a0104a80a70b99383840716ef1d37e8afa8d7fd96c7c5ef4b8eb24b1",
+    "src/healthcare_cost/analysis/run.py": "9c17bc2f5b1b11f8154df73a1dfa338ab13e3172656bd44598d9106b29a4ad27",
+    "src/healthcare_cost/analysis/summaries.py": "ec84721e81b6b69c1d8a433ec3e6b70afe63b851c763104959ac495826d44ede",
+    "src/healthcare_cost/analysis/weighted.py": "32dc10cc0b4398f09e709ef1d82a378a2072d41c8b6577e671c63036f7823b93",
+    "src/healthcare_cost/data/dev_frame.py": "89bc0b5ab2d9dc6cb1a5c8686589e21514fbdd2c4e1d23475fbab9261ebb2e29"
+  },
+  "integrity": {
+    "addendum_digest_sha256": "8abb8fbd8f8df419bbd5ca32d0c935b4eaf1847f1b8370d4f9a76e5d96121640",
+    "digest_convention": "sha256 of canonical JSON excluding 'integrity'"
+  },
+  "no_empirical_result_computed_before_addendum": true,
+  "number": 1,
+  "previous_code_digest_sha256": "c6af41d4d1cc6e1df4ed1093bd1e6c3c308f4496cbc3941064361071c1c6447f",
+  "protocol_digest_sha256": "671143be43baf6edc2d340b622650d7e3a351295d0a230dde5c8ef7e0e1f1675",
+  "reason": "Output audit rejected SHA-256 digests in the provenance block as possible identifiers (nine or more consecutive decimal digits inside a hexadecimal digest); the audit now ignores whole 40/64-hex digests. The run aborted before any statistic was written or inspected.",
+  "scope": "output-disclosure audit only; no statistic, estimator, cohort, threshold or policy changed"
+}

@@ -17,16 +17,21 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Topic :: Scientific/Engineering",
 ]
-# Runtime dependencies are intentionally minimal. pandas, SciPy, statsmodels,
-# scikit-learn and matplotlib were evaluated for wheel availability on
-# macOS arm64 and Linux x86-64 (see docs/reproducibility.md) but are NOT added
-# until a phase demonstrably needs them.
+# Runtime dependencies stay minimal. Phase 3 (exploratory analysis) approved
+# pandas, SciPy and matplotlib; statsmodels and scikit-learn are NOT added (the
+# analysis needs neither). The frozen v1 lock (requirements.lock) is preserved
+# byte-for-byte because the specification pins its hash; installs use
+# requirements-phase3.lock (see docs/reproducibility.md).
 dependencies = [
     "numpy>=2.5,<3",
+    "pandas>=3,<4",
+    "scipy>=1.18,<2",
+    "matplotlib>=3.11,<4",
 ]
 
 [project.optional-dependencies]
 dev = [
+    "nbformat>=5.10,<6",
     "pytest>=9,<10",
     "ruff>=0.17,<0.18",
     # Needed so the package can be installed with --no-build-isolation against

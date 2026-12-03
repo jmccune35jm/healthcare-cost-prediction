@@ -44,7 +44,7 @@ Requires CPython 3.12 (developed on python.org 3.12.6).
 
 ```bash
 python3.12 -m venv .venv
-.venv/bin/python -m pip install --require-hashes -r requirements.lock
+.venv/bin/python -m pip install --require-hashes -r requirements-phase3.lock
 .venv/bin/python -m pip install --no-deps --no-build-isolation -e .
 ```
 

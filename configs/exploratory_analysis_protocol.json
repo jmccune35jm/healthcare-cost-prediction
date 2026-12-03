@@ -1,0 +1,317 @@
+{
+  "authorized_development_panels": {
+    "HC-244": {
+      "panel": 26,
+      "years": [
+        2021,
+        2022
+      ]
+    },
+    "HC-252": {
+      "panel": 27,
+      "years": [
+        2022,
+        2023
+      ]
+    }
+  },
+  "change_control": "any proposed change to frozen hypotheses, thresholds or primary feature policies is documented separately for human review (docs/phase3_proposed_decisions.md)",
+  "code_reference": {
+    "analysis_code_digest_sha256": "c6af41d4d1cc6e1df4ed1093bd1e6c3c308f4496cbc3941064361071c1c6447f",
+    "code_commit": "6c681a2f53322bce6435e3db6d8d7b0c0ca18834",
+    "code_commit_note": "the commit immediately before the protocol commit",
+    "files": {
+      "src/healthcare_cost/analysis/__init__.py": "9b0982713fa036dba3c7c83f322390f8090d41aec6a5e5acd17dae1a45facbef",
+      "src/healthcare_cost/analysis/associations.py": "cd20a5925982c0d2244e48b71fca7dd6eff584faf4634e6ce9128a82d7865837",
+      "src/healthcare_cost/analysis/composition.py": "b99faa3a9bf2e72cd97957e6e4f80c9f55b4952754eb5aa55a9ab28a20ac786f",
+      "src/healthcare_cost/analysis/diagnostics.py": "1a4a7aeb42121379372e4418288c3969025dbe1ed334e9550d9f19989ffea664",
+      "src/healthcare_cost/analysis/disclosure.py": "c8ef2abee8fa6c03c03adcbd581ae68e55efad55cec987fb66df245bda59f57f",
+      "src/healthcare_cost/analysis/dynamics.py": "5d46e26a1a05f326e1c7c6aa90eeb90ceb3ce480d8861d5473e49c82af56cad8",
+      "src/healthcare_cost/analysis/figures.py": "146b421e09f70d43d436b4aae828e2bfe8006a181313cd155456d3d6beca2994",
+      "src/healthcare_cost/analysis/markdown.py": "b5fc2321d69d449a7880954dd0a9744b848946996a1949d74d9931f67a8d99f5",
+      "src/healthcare_cost/analysis/protocol.py": "b109a693aaa429de8d8d1d2da8dc87811504fd64bf7cdf4f9786306292b7d132",
+      "src/healthcare_cost/analysis/report.py": "1a252514a0104a80a70b99383840716ef1d37e8afa8d7fd96c7c5ef4b8eb24b1",
+      "src/healthcare_cost/analysis/run.py": "be5c77e5b61137be3850a135698b7f57a072235aa0d75b338bd40ed2d7b96abb",
+      "src/healthcare_cost/analysis/summaries.py": "ec84721e81b6b69c1d8a433ec3e6b70afe63b851c763104959ac495826d44ede",
+      "src/healthcare_cost/analysis/weighted.py": "32dc10cc0b4398f09e709ef1d82a378a2072d41c8b6577e671c63036f7823b93",
+      "src/healthcare_cost/data/dev_frame.py": "89bc0b5ab2d9dc6cb1a5c8686589e21514fbdd2c4e1d23475fbab9261ebb2e29"
+    }
+  },
+  "cohorts": {
+    "A": "YEARIND == 1 and LONGWT > 0 and TOTEXPY1, TOTEXPY2 applicable (unweighted observed sample)",
+    "A_not_BC": "A and not primary B/C (common-population stratum)",
+    "R7_sensitivity": "A and (ALL5RDS == 1 or (DIED == 1 and YEARIND == 1))",
+    "pooled_observed_sample": "concatenation of both panels' persons; NOT an equal-panel weighted statistic",
+    "primary_BC": "A and ALL5RDS == 1 (amended estimands B and C)",
+    "secondary_payer": "base cohort and PRVEVY1 == 1 and TOTPRVY2 applicable; coverage loss retained"
+  },
+  "disclosure_restrictions": {
+    "automatic_audit": "disclosure.audit_report on the finished report",
+    "complementary_suppression": "applied to count tables with displayed margins",
+    "max_quantile": 0.99,
+    "min_cell": 11,
+    "no_maxima_or_minima": true,
+    "quantile_rule": "report q only if n(1-q) >= 11"
+  },
+  "document": "exploratory_analysis_protocol",
+  "feature_policies": {
+    "evaluated": [
+      "primary",
+      "no_prior_year_expenditure",
+      "demographic_ablation",
+      "demographic_sensitivity",
+      "condition_flag_sensitivity"
+    ],
+    "fairness_audit": "audit stratification only; never a feature matrix",
+    "primary_unchanged": true,
+    "source": "configs/variable_registry.json"
+  },
+  "governing_records": {
+    "amendment_digest_sha256": "d47fe154ec96d8183c930a66d6a163d1751785b063f170ac47fb6b8fd1d8d74f",
+    "amendment_tag": "research-spec-v1-amendment-001",
+    "frozen_hypotheses": "unchanged (H1-H3 formal under amendment 001 conditions, H4 descriptive); none is tested here",
+    "specification_digest_sha256": "114f2a421ac0683a26de3322962b7c5978ca82485ec3d811aaa673cccc380846",
+    "specification_tag": "research-spec-v1"
+  },
+  "integrity": {
+    "digest_convention": "sha256 of canonical JSON (sorted keys, compact separators, ascii) excluding 'integrity'",
+    "protocol_digest_sha256": "671143be43baf6edc2d340b622650d7e3a351295d0a230dde5c8ef7e0e1f1675"
+  },
+  "locked_on": "2026-12-02",
+  "missingness_conventions": "structural / item-missing / valid (valid zero reported separately); no inference about selection-bias direction",
+  "monetary_units": {
+    "arithmetic": "Decimal conversion, stored as float64",
+    "never_adjusted": "counts, scores, categories, weights, design codes",
+    "primary": "constant 2024 US dollars: amount x I_2024 / I_t, t = the variable's own reference calendar year (BEA DHLTRG health Fisher index in configs/price_index.json)",
+    "sensitivity": "nominal dollars"
+  },
+  "nature": "exploratory and retrospective; not confirmatory; freezes nothing",
+  "output_locations": {
+    "figures": "reports/figures/",
+    "matplotlib_config": "artifacts/mplconfig (git-ignored)",
+    "notebook": "notebooks/01_exploratory_analysis.ipynb",
+    "person_level_data": "memory only; never written",
+    "report_json": "reports/exploratory_analysis.json",
+    "report_markdown": "reports/exploratory_analysis.md"
+  },
+  "plotting_conventions": {
+    "backend": "Agg",
+    "figures": [
+      "fig01_expenditure_distribution",
+      "fig02_positive_expenditure_distribution",
+      "fig03_tail_distribution",
+      "fig04_lorenz_curves",
+      "fig05_top_fraction_concentration",
+      "fig06_high_cost_transition_matrix",
+      "fig07_persistence_by_baseline_group",
+      "fig08_historical_ranking_capture",
+      "fig09_panel_comparison",
+      "fig10_predictor_missingness",
+      "fig11_correlation_diagnostics"
+    ],
+    "rendered_from": "the aggregate report only",
+    "tails": "truncated where fewer than 11 persons remain; limit rounded down to 2 significant digits",
+    "zero_handling": "labelled in every figure"
+  },
+  "prohibited_activities": [
+    "fitting any predictive model",
+    "hyperparameter search or tuning",
+    "any access to HC-257 (extract, parse, inspect, summarize), or building a holdout feature pipeline",
+    "inspecting Panel 28 or any panel other than HC-244 and HC-252",
+    "simulating future portfolios",
+    "starting Phase 4",
+    "printing person-level records or identifiers",
+    "reporting individual maxima or any quantile above the 99th percentile",
+    "reporting cells with fewer than 11 persons",
+    "supervised or outcome-informed feature selection or construction",
+    "changing frozen hypotheses, thresholds or primary feature policies on the basis of observed associations",
+    "causal or discrimination claims",
+    "treating retrospective cohorts as prospective forecasts",
+    "downloading HC-225, HC-234 or HC-036",
+    "modifying the consumer-credit-risk repository"
+  ],
+  "random_seeds": {
+    "note": "the analysis is fully deterministic; no seeds exist",
+    "random_number_generators_used": false
+  },
+  "reserved_code_convention": {
+    "no_imputation": true,
+    "ordinary_item_missing": [
+      -15,
+      -9,
+      -8,
+      -7
+    ],
+    "parse_failure_code": -99,
+    "source": "the panel's own SAS layout (documented codes per variable)",
+    "structural_inapplicable": [
+      -2,
+      -1
+    ],
+    "undocumented_negative": "kept as a legitimate value (e.g. negative family income) and counted"
+  },
+  "schema_version": 1,
+  "sealed_holdout": {
+    "development_pipeline_refuses": "any source outside the two authorized panels",
+    "source": "HC-257",
+    "status": "sealed; default-deny; never opened, parsed, inspected or summarized"
+  },
+  "statistics": {
+    "associations": {
+      "health_status": [
+        "RTHLTH1",
+        "RTHLTH2",
+        "MNHLTH1",
+        "MNHLTH2",
+        "ACTLIM1",
+        "ADLHLP1",
+        "IADLHP1",
+        "WLKLIM1",
+        "COGLIM1",
+        "SOCLIM1",
+        "WLKDIF1",
+        "MILDIF1",
+        "JTPAIN1_M18",
+        "CHBRON1"
+      ],
+      "insurance": [
+        "INSCOVY1",
+        "UNINSY1",
+        "INSURCY1",
+        "PRVEVY1",
+        "MCREVY1",
+        "MCDEVY1",
+        "TRIEVY1",
+        "INSY1X"
+      ],
+      "no_hypothesis_tests": true,
+      "topics": {
+        "emergency_department": [
+          "ERTOTY1",
+          "ERTEXPY1"
+        ],
+        "hospitalization": [
+          "IPDISY1",
+          "IPNGTDY1",
+          "IPTEXPY1"
+        ],
+        "other_components": [
+          "DVTOTY1",
+          "DVTEXPY1",
+          "HHTOTDY1",
+          "HHAEXPY1",
+          "HHNEXPY1",
+          "VISEXPY1",
+          "OTHEXPY1"
+        ],
+        "outpatient_and_office": [
+          "OBTOTVY1",
+          "OBDRVY1",
+          "OPTOTVY1",
+          "OPDRVY1",
+          "OBVEXPY1",
+          "OPTEXPY1"
+        ],
+        "prescription_drugs": [
+          "RXTOTY1",
+          "RXEXPY1"
+        ],
+        "sources_of_payment": [
+          "TOTEXPY1",
+          "TOTSLFY1",
+          "TOTMCRY1",
+          "TOTMCDY1",
+          "TOTPRVY1",
+          "TOTVAY1",
+          "TOTTRIY1",
+          "TOTWCPY1",
+          "TOTOTHY1"
+        ]
+      }
+    },
+    "baseline_groups": "zero, deciles of positive year-1 expenditure, top 5% and 1% overall",
+    "development_percentile": "95th, lower empirical, labelled exploratory (not the frozen threshold)",
+    "feature_diagnostics": {
+      "accounting_identity_tolerance_dollars": 4.0,
+      "correlation_flag": 0.9,
+      "near_constant_top_share": 0.99,
+      "nominal_categoricals_excluded_from_vif": [
+        "REGIONY1",
+        "INSCOVY1",
+        "INSURCY1",
+        "MARRYY1X"
+      ],
+      "registered_sources": [
+        "TOTSLFY1",
+        "TOTMCRY1",
+        "TOTMCDY1",
+        "TOTPRVY1",
+        "TOTVAY1",
+        "TOTTRIY1",
+        "TOTWCPY1",
+        "TOTOTHY1"
+      ],
+      "service_components": [
+        "RXEXPY1",
+        "OBVEXPY1",
+        "OPTEXPY1",
+        "ERTEXPY1",
+        "IPTEXPY1",
+        "DVTEXPY1",
+        "HHAEXPY1",
+        "HHNEXPY1",
+        "VISEXPY1",
+        "OTHEXPY1"
+      ]
+    },
+    "fixed_high_cost_thresholds_constant_2024": [
+      25000,
+      50000,
+      100000
+    ],
+    "moments": "sd ddof=1; skewness and excess kurtosis biased moment estimators, n >= 100",
+    "quantile_levels": [
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9,
+      0.95,
+      0.99
+    ],
+    "quantile_method": "linear interpolation (NumPy type 7); thresholds use the lower empirical quantile",
+    "ranking_fractions": [
+      0.01,
+      0.05,
+      0.1
+    ],
+    "ranking_tie_rule": "ascending original index",
+    "risk_levels": [
+      0.9,
+      0.95,
+      0.99
+    ],
+    "top_fractions": [
+      0.01,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "transitions": "2x2 per fixed threshold plus within-year development 95th percentile",
+    "weighted_concentration": "not implemented"
+  },
+  "status": "LOCKED_BEFORE_EMPIRICAL_ANALYSIS",
+  "survey_weighting": {
+    "composite_total_note": "not a single-calendar-year national estimate",
+    "design_labels": "(VARSTR, VARPSU) shared across panels",
+    "estimators": [
+      "equal-panel weighted mean (B)",
+      "composite total (A)",
+      "composite-ratio mean (descriptive)"
+    ],
+    "primary_cohort": "primary B/C",
+    "variance_or_inference": "none (descriptive only)",
+    "weights": "LONGWT"
+  }
+}

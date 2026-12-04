@@ -1,0 +1,12 @@
+{
+  "amendment_digest_sha256": "c5edc7fb6bcf71009a84f496eee7c27691b1cb66894399a188a3753f90365f2a",
+  "document": "amendment_tag_record",
+  "note": "the tag target is the commit that introduces the approved record; this record is added in the following commit",
+  "parent_specification_digest_sha256": "114f2a421ac0683a26de3322962b7c5978ca82485ec3d811aaa673cccc380846",
+  "proposal_file_sha256": "d6682b8d831f1aa6e9242fdd80fb3a85f6f27b07a78692ddfda8d9226c2b2855",
+  "remote": null,
+  "signed": false,
+  "tag": "research-spec-v1-amendment-002",
+  "tag_object_type": "annotated (unsigned)",
+  "tag_target_commit": "4568279ff0a05d385d54377255608c3e9ebb7bcf"
+}

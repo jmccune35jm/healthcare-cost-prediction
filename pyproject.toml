@@ -75,10 +75,11 @@ select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "C4", "PT", "RUF"]
 "src/healthcare_cost/data/amendment_*.py" = ["E501"]
 "src/healthcare_cost/data/*_amendment.py" = ["E501"]
 "src/healthcare_cost/data/psu_folds.py" = ["E501"]
+"src/healthcare_cost/governance/amendment_*.py" = ["E501"]
 # Phase 3 analysis modules carry long explanatory strings in report definitions.
 "src/healthcare_cost/analysis/*.py" = ["E501"]
 # Phase 4A modeling modules carry long protocol strings (formatted by ruff otherwise).
 "src/healthcare_cost/modeling/*.py" = ["E501", "PT018"]
-"tests/test_phase4a_*.py" = ["PT011", "PT018", "E501", "C408", "SIM300"]
+"tests/test_phase4*.py" = ["PT011", "PT018", "E501", "C408", "SIM300"]
 "tests/test_phase3_*.py" = ["PT011", "PT018"]
 "src/healthcare_cost/governance/amendment_approval.py" = ["E501"]

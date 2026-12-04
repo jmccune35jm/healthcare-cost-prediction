@@ -1,0 +1,301 @@
+{
+  "accounting_identity": {
+    "HC-244": {
+      "Y1": {
+        "TOTOTH_minus_OFD_STL_OSR": {
+          "n": 6579,
+          "share_abs_ge_4": 0.0,
+          "share_abs_gt_1": 0.0,
+          "share_abs_le_1": 1.0,
+          "share_exact": 1.0,
+          "signed_band_counts": {
+            "-1": 0,
+            "-2": 0,
+            "-3": 0,
+            "-4": 0,
+            "0": 6579,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "<=-5": 0,
+            ">=5": 0
+          }
+        },
+        "eight_sources_with_grouped_TOTOTH": {
+          "n": 6579,
+          "share_abs_ge_4": 0.0001519987840097279,
+          "share_abs_gt_1": 0.016263869889040886,
+          "share_abs_le_1": 0.9837361301109591,
+          "share_exact": 0.7992096063231494,
+          "signed_band_counts": {
+            "-1": 666,
+            "-2": 57,
+            "-3": null,
+            "-4": 0,
+            "0": 5258,
+            "1": 548,
+            "2": 41,
+            "3": null,
+            "4": null,
+            "<=-5": 0,
+            ">=5": 0
+          }
+        },
+        "identical_for_every_person": true,
+        "n_complete": 6579,
+        "persons_where_ten_and_eight_residuals_differ": 0,
+        "ten_individual_sources": {
+          "n": 6579,
+          "share_abs_ge_4": 0.0001519987840097279,
+          "share_abs_gt_1": 0.016263869889040886,
+          "share_abs_le_1": 0.9837361301109591,
+          "share_exact": 0.7992096063231494,
+          "signed_band_counts": {
+            "-1": 666,
+            "-2": 57,
+            "-3": null,
+            "-4": 0,
+            "0": 5258,
+            "1": 548,
+            "2": 41,
+            "3": null,
+            "4": null,
+            "<=-5": 0,
+            ">=5": 0
+          }
+        }
+      },
+      "Y2": {
+        "TOTOTH_minus_OFD_STL_OSR": {
+          "n": 6579,
+          "share_abs_ge_4": 0.0,
+          "share_abs_gt_1": 0.0,
+          "share_abs_le_1": 1.0,
+          "share_exact": 1.0,
+          "signed_band_counts": {
+            "-1": 0,
+            "-2": 0,
+            "-3": 0,
+            "-4": 0,
+            "0": 6579,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "<=-5": 0,
+            ">=5": 0
+          }
+        },
+        "eight_sources_with_grouped_TOTOTH": {
+          "n": 6579,
+          "share_abs_ge_4": 0.0001519987840097279,
+          "share_abs_gt_1": 0.021127830977352182,
+          "share_abs_le_1": 0.9788721690226478,
+          "share_exact": 0.786593707250342,
+          "signed_band_counts": {
+            "-1": 682,
+            "-2": 73,
+            "-3": null,
+            "-4": 0,
+            "0": 5175,
+            "1": 583,
+            "2": 58,
+            "3": null,
+            "4": null,
+            "<=-5": 0,
+            ">=5": 0
+          }
+        },
+        "identical_for_every_person": true,
+        "n_complete": 6579,
+        "persons_where_ten_and_eight_residuals_differ": 0,
+        "ten_individual_sources": {
+          "n": 6579,
+          "share_abs_ge_4": 0.0001519987840097279,
+          "share_abs_gt_1": 0.021127830977352182,
+          "share_abs_le_1": 0.9788721690226478,
+          "share_exact": 0.786593707250342,
+          "signed_band_counts": {
+            "-1": 682,
+            "-2": 73,
+            "-3": null,
+            "-4": 0,
+            "0": 5175,
+            "1": 583,
+            "2": 58,
+            "3": null,
+            "4": null,
+            "<=-5": 0,
+            ">=5": 0
+          }
+        }
+      }
+    },
+    "HC-252": {
+      "Y1": {
+        "TOTOTH_minus_OFD_STL_OSR": {
+          "n": 8109,
+          "share_abs_ge_4": 0.0,
+          "share_abs_gt_1": 0.0,
+          "share_abs_le_1": 1.0,
+          "share_exact": 1.0,
+          "signed_band_counts": {
+            "-1": 0,
+            "-2": 0,
+            "-3": 0,
+            "-4": 0,
+            "0": 8109,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "<=-5": 0,
+            ">=5": 0
+          }
+        },
+        "eight_sources_with_grouped_TOTOTH": {
+          "n": 8109,
+          "share_abs_ge_4": 0.00012331976815883587,
+          "share_abs_gt_1": 0.020224441978049082,
+          "share_abs_le_1": 0.9797755580219509,
+          "share_exact": 0.8010852139597977,
+          "signed_band_counts": {
+            "-1": 797,
+            "-2": 83,
+            "-3": null,
+            "-4": 0,
+            "0": 6496,
+            "1": 652,
+            "2": 70,
+            "3": null,
+            "4": null,
+            "<=-5": 0,
+            ">=5": 0
+          }
+        },
+        "identical_for_every_person": true,
+        "n_complete": 8109,
+        "persons_where_ten_and_eight_residuals_differ": 0,
+        "ten_individual_sources": {
+          "n": 8109,
+          "share_abs_ge_4": 0.00012331976815883587,
+          "share_abs_gt_1": 0.020224441978049082,
+          "share_abs_le_1": 0.9797755580219509,
+          "share_exact": 0.8010852139597977,
+          "signed_band_counts": {
+            "-1": 797,
+            "-2": 83,
+            "-3": null,
+            "-4": 0,
+            "0": 6496,
+            "1": 652,
+            "2": 70,
+            "3": null,
+            "4": null,
+            "<=-5": 0,
+            ">=5": 0
+          }
+        }
+      },
+      "Y2": {
+        "TOTOTH_minus_OFD_STL_OSR": {
+          "n": 8109,
+          "share_abs_ge_4": 0.0,
+          "share_abs_gt_1": 0.0,
+          "share_abs_le_1": 1.0,
+          "share_exact": 1.0,
+          "signed_band_counts": {
+            "-1": 0,
+            "-2": 0,
+            "-3": 0,
+            "-4": 0,
+            "0": 8109,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "<=-5": 0,
+            ">=5": 0
+          }
+        },
+        "eight_sources_with_grouped_TOTOTH": {
+          "n": 8109,
+          "share_abs_ge_4": 0.0,
+          "share_abs_gt_1": 0.021334319891478604,
+          "share_abs_le_1": 0.9786656801085214,
+          "share_exact": 0.8077444814403749,
+          "signed_band_counts": {
+            "-1": 734,
+            "-2": 85,
+            "-3": null,
+            "-4": 0,
+            "0": 6550,
+            "1": 652,
+            "2": 77,
+            "3": null,
+            "4": 0,
+            "<=-5": 0,
+            ">=5": 0
+          }
+        },
+        "identical_for_every_person": true,
+        "n_complete": 8109,
+        "persons_where_ten_and_eight_residuals_differ": 0,
+        "ten_individual_sources": {
+          "n": 8109,
+          "share_abs_ge_4": 0.0,
+          "share_abs_gt_1": 0.021334319891478604,
+          "share_abs_le_1": 0.9786656801085214,
+          "share_exact": 0.8077444814403749,
+          "signed_band_counts": {
+            "-1": 734,
+            "-2": 85,
+            "-3": null,
+            "-4": 0,
+            "0": 6550,
+            "1": 652,
+            "2": 77,
+            "3": null,
+            "4": 0,
+            "<=-5": 0,
+            ">=5": 0
+          }
+        }
+      }
+    }
+  },
+  "document": "phase4a_reconciliation",
+  "price_index_reference_year": 2024,
+  "scope": "aggregate clarification only; frozen EDA outputs are not modified",
+  "weighting_decomposition": {
+    "composition_and_weighting_by_panel": {
+      "HC-244": {
+        "composition_effect_A_to_BC": -105.86110572870894,
+        "mean_A_unweighted": 8770.900731762149,
+        "mean_BC_unweighted": 8665.03962603344,
+        "mean_BC_weighted": 7287.067445395997,
+        "weighting_effect_BC": -1377.9721806374428
+      },
+      "HC-252": {
+        "composition_effect_A_to_BC": -153.96752523667237,
+        "mean_A_unweighted": 8673.315699970275,
+        "mean_BC_unweighted": 8519.348174733603,
+        "mean_BC_weighted": 7312.165606522674,
+        "weighting_effect_BC": -1207.1825682109284
+      }
+    },
+    "interpretation": "the Phase 3 comparison of L2 with L0 mixed a panel-aggregation effect with the weighting effect; separated here on matched cohorts",
+    "year2_primary_BC": {
+      "L0_person_pooled_unweighted": 8584.360415885689,
+      "L1_equal_panel_unweighted": 8592.193900383521,
+      "L2_equal_panel_weighted_estimator_B": 7299.616525959336,
+      "composition_effect_equal_panel_unweighted_A_to_BC": -129.91431548269065,
+      "equal_panel_unweighted_mean_cohort_A": 8722.108215866212,
+      "panel_aggregation_effect_L1_minus_L0": 7.833484497832615,
+      "share_of_total_from_weighting": 1.0060973121252064,
+      "survey_weighting_effect_L2_minus_L1": -1292.577374424185,
+      "total_L2_minus_L0": -1284.7438899263525
+    }
+  }
+}

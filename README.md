@@ -9,7 +9,7 @@ financial forecasting from publicly available longitudinal survey data.
 no causal, regulatory-compliance or production-readiness claims, and uses no
 employer data, proprietary data or protected health information.
 
-## Status: Phase 3 (exploratory analysis of the development panels; no models)
+## Status: Phase 4A (model-development protocol and pipeline; synthetic validation only)
 
 Phase 1 delivered pure mathematical utilities tested on synthetic inputs. Phases 2A-2D
 verified data provenance, performed structural checks, froze the research design
@@ -22,6 +22,18 @@ Phase 3 confirms a hypothesis or freezes a decision; EDA-informed proposals for 
 are listed for human review in [`docs/phase3_proposed_decisions.md`](docs/phase3_proposed_decisions.md).
 Hypotheses are fixed in the frozen specification; see
 [`docs/research_protocol.md`](docs/research_protocol.md).
+
+Phase 4A prepared, but did **not** run, the model-development pipeline
+(`healthcare_cost.modeling`): preprocessing, nested household-grouped CV, model
+adapters, metrics, checkpointing and a guarded real-data loader, all validated on
+**synthetic** data only. The protocol
+([`docs/model_development_protocol.md`](docs/model_development_protocol.md),
+`configs/model_development_protocol_v1.json`) is **PROPOSED**, not frozen: four
+choices need your decision first
+([`docs/research_spec_amendment_002_proposal.md`](docs/research_spec_amendment_002_proposal.md)).
+No model has been fitted on MEPS records and HC-257 remains sealed. Synthetic
+validation shows that the pipeline's mechanics behave as specified; it does not show
+validity for the MEPS population.
 
 Data: AHRQ Medical Expenditure Panel Survey (MEPS) longitudinal files (data are not committed) - see [`docs/data_provenance.md`](docs/data_provenance.md).
 
@@ -36,6 +48,7 @@ Data: AHRQ Medical Expenditure Panel Survey (MEPS) longitudinal files (data are 
 | `healthcare_cost.governance` | bounded-thread/worker defaults |
 | `healthcare_cost.data` | MEPS ingestion, cohorts, registry and the development-only frame builder |
 | `healthcare_cost.analysis` | Phase 3 aggregate-only exploratory analysis, disclosure rules, figures, protocol |
+| `healthcare_cost.modeling` | Phase 4A model-development pipeline (synthetic-validated; real-data use blocked by a guard until the protocol is frozen and authorized) |
 | `healthcare_cost.features` | intentionally empty until Phase 4 |
 
 Definitions, conventions and derivations:
@@ -49,7 +62,7 @@ Requires CPython 3.12 (developed on python.org 3.12.6).
 
 ```bash
 python3.12 -m venv .venv
-.venv/bin/python -m pip install --require-hashes -r requirements-phase3.lock
+.venv/bin/python -m pip install --require-hashes -r requirements-phase4.lock
 .venv/bin/python -m pip install --no-deps --no-build-isolation -e .
 ```
 

@@ -1,0 +1,138 @@
+{
+  "disclaimer": "timings are from seeded synthetic data of the size of cohort A, one outer fold per family, 2 threads; real convergence and tree depth may differ, so a 1.5x safety factor is applied",
+  "document": "model_pipeline_benchmark",
+  "estimate": {
+    "budget_hours": 2.0,
+    "safety_factor": 1.5,
+    "scenarios": [
+      {
+        "cumulative_hours": 0.4624891347222729,
+        "hours": 0.4624891347222729,
+        "required": true,
+        "scenario": "primary"
+      },
+      {
+        "cumulative_hours": 0.4753952633676818,
+        "hours": 0.0129061286454089,
+        "required": true,
+        "scenario": "h1_no_prior_year"
+      },
+      {
+        "cumulative_hours": 0.4753952633676818,
+        "hours": 0.0,
+        "scenario": "weighted_evaluation"
+      },
+      {
+        "cumulative_hours": 0.5737616662314394,
+        "hours": 0.09836640286375768,
+        "required": true,
+        "scenario": "demographic_ablation"
+      },
+      {
+        "cumulative_hours": 0.6721280690951972,
+        "hours": 0.09836640286375768,
+        "required": true,
+        "scenario": "psu_grouped"
+      },
+      {
+        "cumulative_hours": 0.6819647093815729,
+        "hours": 0.00983664028637577,
+        "required": true,
+        "scenario": "panel26_to_panel27"
+      },
+      {
+        "cumulative_hours": 0.7803311122453306,
+        "hours": 0.09836640286375768,
+        "required": true,
+        "scenario": "demographic_sensitivity"
+      },
+      {
+        "cumulative_hours": 0.8786975151090882,
+        "hours": 0.09836640286375768,
+        "required": true,
+        "scenario": "condition_flag_sensitivity"
+      },
+      {
+        "cumulative_hours": 0.977063917972846,
+        "hours": 0.09836640286375768,
+        "required": false,
+        "scenario": "nominal_dollars"
+      }
+    ],
+    "total_hours": 0.977063917972846,
+    "within_budget": true
+  },
+  "n_outer_training_rows": 11587,
+  "n_rows": 14688,
+  "primary_policy": {
+    "families": {
+      "hgb": {
+        "estimator_fits": 37,
+        "failed": false,
+        "inner_failures": 0,
+        "seconds": 41.02093162480742
+      },
+      "ols": {
+        "estimator_fits": 4,
+        "failed": false,
+        "inner_failures": 0,
+        "seconds": 2.0498179169371724
+      },
+      "rf": {
+        "estimator_fits": 37,
+        "failed": false,
+        "inner_failures": 0,
+        "seconds": 174.59906708309427
+      },
+      "ridge": {
+        "estimator_fits": 16,
+        "failed": false,
+        "inner_failures": 0,
+        "seconds": 0.17984420899301767
+      },
+      "tweedie": {
+        "estimator_fits": 37,
+        "failed": false,
+        "inner_failures": 0,
+        "seconds": 1.6949577908962965
+      },
+      "two_part": {
+        "estimator_fits": 23,
+        "failed": false,
+        "inner_failures": 0,
+        "seconds": 2.4501660419628024
+      }
+    },
+    "n_outer_training_rows": 11587,
+    "n_rows": 14688,
+    "synthetic": true,
+    "total_seconds": 222.00528095802292
+  },
+  "reduced_policy": {
+    "families": {
+      "ols": {
+        "estimator_fits": 4,
+        "failed": false,
+        "inner_failures": 0,
+        "seconds": 1.5469714170321822
+      },
+      "tweedie": {
+        "estimator_fits": 37,
+        "failed": false,
+        "inner_failures": 0,
+        "seconds": 2.2717724996618927
+      },
+      "two_part": {
+        "estimator_fits": 23,
+        "failed": false,
+        "inner_failures": 0,
+        "seconds": 0.3818917078897357
+      }
+    },
+    "n_outer_training_rows": 11587,
+    "n_rows": 14688,
+    "synthetic": true,
+    "total_seconds": 4.209912708029151
+  },
+  "synthetic": true
+}

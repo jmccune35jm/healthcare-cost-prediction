@@ -18,15 +18,20 @@ classifiers = [
     "Topic :: Scientific/Engineering",
 ]
 # Runtime dependencies stay minimal. Phase 3 (exploratory analysis) approved
-# pandas, SciPy and matplotlib; statsmodels and scikit-learn are NOT added (the
-# analysis needs neither). The frozen v1 lock (requirements.lock) is preserved
-# byte-for-byte because the specification pins its hash; installs use
-# requirements-phase3.lock (see docs/reproducibility.md).
+# pandas, SciPy and matplotlib. Phase 4A approves scikit-learn (principal model
+# implementations) and statsmodels (diagnostics and independent cross-checks);
+# their supporting packages (joblib, threadpoolctl, patsy, packaging) arrive
+# transitively. No gradient-boosting or deep-learning library is approved. The
+# frozen v1 lock (requirements.lock) and the Phase 3 lock are preserved
+# byte-for-byte because they are pinned by hash; installs now use
+# requirements-phase4.lock (see docs/reproducibility.md).
 dependencies = [
     "numpy>=2.5,<3",
     "pandas>=3,<4",
     "scipy>=1.18,<2",
     "matplotlib>=3.11,<4",
+    "scikit-learn>=1.9,<2",
+    "statsmodels>=0.15,<0.16",
 ]
 
 [project.optional-dependencies]
@@ -72,5 +77,8 @@ select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "C4", "PT", "RUF"]
 "src/healthcare_cost/data/psu_folds.py" = ["E501"]
 # Phase 3 analysis modules carry long explanatory strings in report definitions.
 "src/healthcare_cost/analysis/*.py" = ["E501"]
+# Phase 4A modeling modules carry long protocol strings (formatted by ruff otherwise).
+"src/healthcare_cost/modeling/*.py" = ["E501", "PT018"]
+"tests/test_phase4a_*.py" = ["PT011", "PT018", "E501", "C408", "SIM300"]
 "tests/test_phase3_*.py" = ["PT011", "PT018"]
 "src/healthcare_cost/governance/amendment_approval.py" = ["E501"]

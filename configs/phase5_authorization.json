@@ -1,0 +1,29 @@
+{
+  "authorized_by": "Phase 5 prompt of the project owner (human-review decision); identity not cryptographically verified",
+  "authorized_on": "2026-12-05",
+  "authorized_scenarios": [
+    "primary",
+    "psu_grouped",
+    "panel26_to_panel27",
+    "full_development"
+  ],
+  "authorized_scope": "development_fitting_predictive_uncertainty",
+  "authorized_sources": [
+    "HC-244",
+    "HC-252"
+  ],
+  "document": "phase5_authorization",
+  "integrity": {
+    "authorization_digest_sha256": "d3d47698dcb8cdd409108a87da24ebc5fb416ba16f3665a0c3b9047fcc5c20ec",
+    "digest_convention": "sha256 of canonical JSON of every top-level field except 'integrity'"
+  },
+  "opens_holdout": false,
+  "prohibited_sources": [
+    "HC-257"
+  ],
+  "protocol_commit": "94d1d174f26e226b9543d6ed071b7b48747a5bd7",
+  "protocol_digest_sha256": "30f86187d6189d785392cb93e3de6f91162095e0a124f3b1793fb275ae15686e",
+  "protocol_tag": "predictive-uncertainty-protocol-v1",
+  "schema_version": 1,
+  "statement": "authorizes development-only calibration and predictive-distribution fitting under the frozen predictive-uncertainty protocol on HC-244 and HC-252; it grants no permission to modify the protocol, open HC-257, evaluate on the holdout, simulate aggregate portfolios or price stop-loss coverage"
+}

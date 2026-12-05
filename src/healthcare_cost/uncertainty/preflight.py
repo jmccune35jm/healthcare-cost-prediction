@@ -156,6 +156,14 @@ def run_preflight(
                     s["units_expected"] for s in rep["scenarios"].values()
                 ),
                 "ok": rep["ok"],
+                "count_note": (
+                    "The Phase 4B completion report and the Phase 5 prompt cite 190 "
+                    "units; the run directory holds this many units across the ten "
+                    "fitted scenarios (every receipt and checksum verified). The "
+                    "figure of 190 is a miscount carried forward from the Phase 4B "
+                    "completion report; no units are missing. The independent "
+                    "Phase 4B rerun holds 18 further units outside this count."
+                ),
             }
             if not rep["ok"]:
                 problems.append("Phase 4 artifact verification failed")

@@ -1,0 +1,48 @@
+{
+  "amendment_002_digest_sha256": "c5edc7fb6bcf71009a84f496eee7c27691b1cb66894399a188a3753f90365f2a",
+  "authorized_by": "project owner (human-review decision opening Phase 4B); identity not cryptographically verified",
+  "authorized_feature_policies": [
+    "primary",
+    "no_prior_year_expenditure",
+    "demographic_ablation",
+    "demographic_sensitivity",
+    "condition_flag_sensitivity"
+  ],
+  "authorized_on": "2026-12-04",
+  "authorized_scenarios": [
+    "primary",
+    "h1_no_prior_year",
+    "weighted_evaluation",
+    "demographic_ablation",
+    "psu_grouped",
+    "panel26_to_panel27",
+    "demographic_sensitivity",
+    "condition_flag_sensitivity",
+    "nominal_dollars",
+    "full_development_selection",
+    "full_development_h1_reduced"
+  ],
+  "authorized_scope": "development_fitting",
+  "authorized_sources": [
+    "HC-244",
+    "HC-252"
+  ],
+  "document": "phase4b_authorization",
+  "expected_cohort_A": {
+    "HC-244": 6579,
+    "HC-252": 8109
+  },
+  "integrity": {
+    "authorization_digest_sha256": "3838a1731c50c4d27a431b05d958776a27eb6ae909ef529cc2cca92b5bab9e51",
+    "digest_convention": "sha256 of canonical JSON of every top-level field except 'integrity'"
+  },
+  "opens_holdout": false,
+  "prohibited_sources": [
+    "HC-257"
+  ],
+  "protocol_commit": "57c47c379ce61c24c71350928ba4786a2c4d6ef1",
+  "protocol_digest_sha256": "fe5f63cdd1f806501cd3edbffc92066608a0eed0bbc015f003cef6028db30f2e",
+  "protocol_tag": "model-development-protocol-v1",
+  "schema_version": 1,
+  "statement": "authorizes development-only fitting of the frozen model-development protocol on HC-244 and HC-252; it grants no permission to modify the protocol, open HC-257, evaluate on the holdout, fit predictive distributions, develop calibrators or simulate portfolios"
+}

@@ -9,7 +9,9 @@ Safe in Phase 4A (synthetic data or aggregates only)::
 
 Real-data execution (Phase 4B only)::
 
-    python -m healthcare_cost.modeling.run execute --scenario primary ...
+    python -m healthcare_cost.modeling.run authorize --protocol-commit <sha>
+    python -m healthcare_cost.modeling.run verify-data
+    python -m healthcare_cost.modeling.run execute --scenario primary [--run-id ID]
 
 ``execute`` refuses unless the protocol is FROZEN and a Phase 4B authorization naming
 its digest exists (see ``guard``); it can never reach the sealed holdout.
@@ -106,14 +108,73 @@ def cmd_reconcile(root: Path, write: bool) -> int:
     return 0
 
 
-def cmd_execute(root: Path, scenario: str) -> int:
+def cmd_authorize(root: Path, protocol_commit: str) -> int:
+    """Write the Phase 4B authorization once (refuses to overwrite)."""
+    path = root / guard.AUTHORIZATION_PATH
+    if path.exists():
+        print("refused: authorization already exists; it is never overwritten")
+        return 3
     try:
-        guard.require_authorization(root)
+        doc = guard.build_authorization(root, protocol_commit=protocol_commit)
     except guard.RealDataNotAuthorizedError as e:
         print(f"refused: {e}")
         return 3
-    print("authorization verified; the Phase 4B executor is not part of Phase 4A")
-    return 4
+    _write(path, doc)
+    print(f"wrote {guard.AUTHORIZATION_PATH}")
+    print("authorization digest", doc["integrity"]["authorization_digest_sha256"])
+    return 0
+
+
+def cmd_verify_data(root: Path) -> int:
+    """Load the development table (authorized, development sources only) and verify it."""
+    from healthcare_cost.modeling import loader
+
+    try:
+        _, report = loader.load_verified(root)
+    except guard.RealDataNotAuthorizedError as e:
+        print(f"refused: {e}")
+        return 3
+    except (loader.ModelDataError, loader.DevelopmentSourceError) as e:
+        print(f"data verification failed: {e}")
+        return 5
+    print(json.dumps(report, indent=2, sort_keys=True, default=float))
+    return 0
+
+
+def cmd_execute(
+    root: Path, scenario: str, run_id: str, budget_hours: float, n_jobs: int
+) -> int:
+    from healthcare_cost.modeling import execute
+    from healthcare_cost.modeling.artifacts import StaleArtifactError
+
+    names = [s for s in scenario.split(",") if s]
+    try:
+        summary = execute.execute(
+            root,
+            scenarios=names,
+            run_id=run_id,
+            budget_hours=budget_hours,
+            n_jobs=n_jobs,
+            log=lambda m: print(m, flush=True),
+        )
+    except (guard.RealDataNotAuthorizedError, guard.UnauthorizedScopeError) as e:
+        print(f"refused: {e}")
+        return 3
+    except execute.ExecutionRefusedError as e:
+        print(f"refused: {e}")
+        return 3
+    except StaleArtifactError as e:
+        print(f"stale or corrupt artifact: {e}")
+        return 6
+    print(
+        json.dumps(
+            {k: v for k, v in summary.items() if k != "data_verification"},
+            indent=2,
+            sort_keys=True,
+            default=float,
+        )
+    )
+    return 2 if summary["timed_out"] else 0
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -124,7 +185,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     for name in ("synthetic-validate", "benchmark", "reconcile"):
         sub.add_parser(name).add_argument("--write", action="store_true")
     e = sub.add_parser("execute")
-    e.add_argument("--scenario", default="primary")
+    e.add_argument("--scenario", default="primary", help="name, comma list, or all")
+    e.add_argument("--run-id", default="phase4b_run1")
+    e.add_argument("--budget-hours", type=float, default=spec.PLANNING_BUDGET_HOURS)
+    e.add_argument("--n-jobs", type=int, default=spec.MAX_WORKERS)
+    sub.add_parser("verify-data")
+    sub.add_parser("authorize").add_argument("--protocol-commit", required=True)
     args = parser.parse_args(argv)
     root: Path = args.root
     if args.command == "plan":
@@ -135,7 +201,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         return cmd_benchmark(root, args.write)
     if args.command == "reconcile":
         return cmd_reconcile(root, args.write)
-    return cmd_execute(root, args.scenario)
+    if args.command == "authorize":
+        return cmd_authorize(root, args.protocol_commit)
+    if args.command == "verify-data":
+        return cmd_verify_data(root)
+    return cmd_execute(root, args.scenario, args.run_id, args.budget_hours, args.n_jobs)
 
 
 if __name__ == "__main__":

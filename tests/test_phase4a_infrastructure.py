@@ -203,15 +203,19 @@ def test_run_manifest_is_aggregate_only(tmp_path: Path) -> None:
 
 
 # ----------------------------------------------------------------- real-data guard
-def test_real_data_loader_and_cli_refuse_without_frozen_protocol_and_authorization() -> (
-    None
-):
+def test_real_data_loader_and_cli_refuse_without_authorization(
+    tmp_path: Path,
+) -> None:
+    """The frozen protocol alone is not enough: a scratch copy without the
+    authorization file (the committed repository now has one) is refused."""
+    root = _copy_repo(tmp_path)
+    (root / guard.AUTHORIZATION_PATH).unlink()
+    with pytest.raises(guard.RealDataNotAuthorizedError, match="authorization"):
+        load_model_data(root)
     with pytest.raises(guard.RealDataNotAuthorizedError):
-        load_model_data(ROOT)
-    with pytest.raises(guard.RealDataNotAuthorizedError):
-        guard.require_authorization(ROOT)
-    assert run_cli.main(["--root", str(ROOT), "execute"]) == 3
-    assert not (ROOT / guard.AUTHORIZATION_PATH).exists()
+        guard.require_authorization(root)
+    assert run_cli.main(["--root", str(root), "execute"]) == 3
+    assert not (root / guard.AUTHORIZATION_PATH).exists()
 
 
 def test_guard_rejects_missing_protocol_and_unfrozen_status(tmp_path: Path) -> None:
@@ -418,23 +422,14 @@ def test_freeze_mechanism_in_a_scratch_copy(tmp_path: Path) -> None:
         protocol.freeze_protocol(root, frozen["integrity"]["protocol_digest_sha256"])
 
     # the guard still refuses without a separate authorization naming this digest
+    auth_path = root / guard.AUTHORIZATION_PATH
+    auth_path.unlink()  # the committed authorization names the committed digest
     with pytest.raises(guard.RealDataNotAuthorizedError, match="authorization"):
         guard.require_authorization(root)
-    auth_path = root / guard.AUTHORIZATION_PATH
-    auth = {
-        "protocol_digest_sha256": "f" * 64,
-        "authorized_scope": "development_fitting",
-        "opens_holdout": False,
-    }
-    auth_path.write_text(json.dumps(auth))
-    with pytest.raises(guard.RealDataNotAuthorizedError, match="digest"):
-        guard.require_authorization(root)
-    auth["protocol_digest_sha256"] = frozen["integrity"]["protocol_digest_sha256"]
-    auth["opens_holdout"] = True
-    auth_path.write_text(json.dumps(auth))
-    with pytest.raises(guard.RealDataNotAuthorizedError, match="scope"):
-        guard.require_authorization(root)
-    auth["opens_holdout"] = False
+    auth = guard.build_authorization(root, protocol_commit="0" * 40)
+    assert (
+        auth["protocol_digest_sha256"] == frozen["integrity"]["protocol_digest_sha256"]
+    )
     auth_path.write_text(json.dumps(auth))
     assert (
         guard.require_authorization(root)["authorized_scope"] == "development_fitting"

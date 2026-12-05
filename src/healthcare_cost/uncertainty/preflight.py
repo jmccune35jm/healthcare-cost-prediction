@@ -44,7 +44,10 @@ def _git(root: Path, *args: str) -> tuple[int, str]:
 
 def git_checks(root: Path) -> dict[str, Any]:
     code, _ = _git(root, "merge-base", "--is-ancestor", PHASE4B_CHECKPOINT, "HEAD")
-    _, status = _git(root, "status", "--porcelain")
+    # the preflight record is this check's own output, so it is not counted
+    _, status = _git(
+        root, "status", "--porcelain", "--", ".", ":!reports/phase5_preflight.json"
+    )
     _, remotes = _git(root, "remote", "-v")
     tags: dict[str, Any] = {}
     for t in REQUIRED_TAGS:

@@ -40,7 +40,7 @@
   },
   "document": "phase5_preflight",
   "git": {
-    "head": "50f0495",
+    "head": "ae95734",
     "no_remote": true,
     "phase4b_checkpoint_is_ancestor": true,
     "tags": {
@@ -61,15 +61,15 @@
         "commit": "4568279"
       }
     },
-    "uncommitted_entries": 1,
-    "working_tree_clean": false
+    "uncommitted_entries": 0,
+    "working_tree_clean": true
   },
   "historical_lock_hashes_match": {
     "requirements-phase3.lock": true,
     "requirements-phase4.lock": true,
     "requirements.lock": true
   },
-  "ok": false,
+  "ok": true,
   "phase4_artifacts": {
     "count_note": "The Phase 4B completion report and the Phase 5 prompt cite 190 units; the run directory holds this many units across the ten fitted scenarios (every receipt and checksum verified). The figure of 190 is a miscount carried forward from the Phase 4B completion report; no units are missing. The independent Phase 4B rerun holds 18 further units outside this count.",
     "ok": true,
@@ -77,9 +77,7 @@
     "units_expected": 160,
     "units_verified": 160
   },
-  "problems": [
-    "working tree is not clean"
-  ],
+  "problems": [],
   "pytest_full_suite": "995 passed in 358.75s (0:05:58)",
   "verifiers": {
     "amendment_001": true,

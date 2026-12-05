@@ -1,0 +1,278 @@
+{
+  "checks": [
+    {
+      "detail": {
+        "units": 20
+      },
+      "name": "every calibration and distribution unit completes on every fold",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "a second run resumes every unit and recomputes none",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "a tampered unit fails verification",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "the restored unit verifies again",
+      "passed": true
+    },
+    {
+      "detail": {
+        "cal_hgb": true,
+        "cal_ols": true,
+        "dist_D1_two_part_gamma": true,
+        "dist_D2_two_part_lognormal": true,
+        "dist_D3_tweedie_cpg": true,
+        "dist_D4_hgb_quantile": true
+      },
+      "name": "replacing the evaluation outcomes of a fold leaves its calibration and distribution fits unchanged",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "D1_two_part_gamma: zero probability lies in [0, 1] and positive part is normalised",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "D1_two_part_gamma: quantile function is nonnegative and nondecreasing",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "D1_two_part_gamma: F(Q(u)) >= u (lower-quantile convention)",
+      "passed": true
+    },
+    {
+      "detail": {
+        "relative_error": 0.0017
+      },
+      "name": "D1_two_part_gamma: analytic mean agrees with Monte Carlo (200 rows x 2000 draws)",
+      "passed": true
+    },
+    {
+      "detail": {
+        "ratio": 1.0041
+      },
+      "name": "D1_two_part_gamma: analytic variance agrees with Monte Carlo",
+      "passed": true
+    },
+    {
+      "detail": {
+        "relative_error": 0.0047
+      },
+      "name": "D1_two_part_gamma: analytic expected excess agrees with Monte Carlo",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "D1_two_part_gamma: analytic exceedance probability agrees with Monte Carlo",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "D1_two_part_gamma: Phase 6 interface returns arrays of the documented shapes",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "D2_two_part_lognormal: zero probability lies in [0, 1] and positive part is normalised",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "D2_two_part_lognormal: quantile function is nonnegative and nondecreasing",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "D2_two_part_lognormal: F(Q(u)) >= u (lower-quantile convention)",
+      "passed": true
+    },
+    {
+      "detail": {
+        "relative_error": 0.0007
+      },
+      "name": "D2_two_part_lognormal: analytic mean agrees with Monte Carlo (200 rows x 2000 draws)",
+      "passed": true
+    },
+    {
+      "detail": {
+        "ratio": 0.8913
+      },
+      "name": "D2_two_part_lognormal: analytic variance agrees with Monte Carlo",
+      "passed": true
+    },
+    {
+      "detail": {
+        "relative_error": 0.0017
+      },
+      "name": "D2_two_part_lognormal: analytic expected excess agrees with Monte Carlo",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "D2_two_part_lognormal: analytic exceedance probability agrees with Monte Carlo",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "D2_two_part_lognormal: Phase 6 interface returns arrays of the documented shapes",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "D3_tweedie_cpg: zero probability lies in [0, 1] and positive part is normalised",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "D3_tweedie_cpg: quantile function is nonnegative and nondecreasing",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "D3_tweedie_cpg: F(Q(u)) >= u (lower-quantile convention)",
+      "passed": true
+    },
+    {
+      "detail": {
+        "relative_error": 0.0048
+      },
+      "name": "D3_tweedie_cpg: analytic mean agrees with Monte Carlo (200 rows x 2000 draws)",
+      "passed": true
+    },
+    {
+      "detail": {
+        "ratio": 0.9998
+      },
+      "name": "D3_tweedie_cpg: analytic variance agrees with Monte Carlo",
+      "passed": true
+    },
+    {
+      "detail": {
+        "relative_error": 0.0065
+      },
+      "name": "D3_tweedie_cpg: analytic expected excess agrees with Monte Carlo",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "D3_tweedie_cpg: analytic exceedance probability agrees with Monte Carlo",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "D3_tweedie_cpg: Phase 6 interface returns arrays of the documented shapes",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "evaluation is deterministic",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "evaluation output is aggregate-only (no person-length arrays)",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "calibrated mean predictions are nonnegative",
+      "passed": true
+    },
+    {
+      "detail": {
+        "hgb": [
+          "identity"
+        ],
+        "ols": [
+          "affine",
+          "isotonic"
+        ],
+        "rf": [
+          "identity"
+        ],
+        "ridge": [
+          "affine",
+          "identity"
+        ],
+        "tweedie": [
+          "affine"
+        ],
+        "two_part": [
+          "affine",
+          "identity"
+        ]
+      },
+      "name": "every selected calibrator belongs to the frozen candidate list",
+      "passed": true
+    },
+    {
+      "detail": {
+        "baseline": 722.6,
+        "best": 580.2
+      },
+      "name": "the best parametric candidate beats the unconditional baseline on CRPS",
+      "passed": true
+    },
+    {
+      "detail": {
+        "D1_two_part_gamma": 0.8491,
+        "D2_two_part_lognormal": 0.8717,
+        "D3_tweedie_cpg": 0.8
+      },
+      "name": "at least one candidate's 90% interval covers between 0.80 and 0.99 on a well-specified DGP",
+      "passed": true
+    },
+    {
+      "detail": {
+        "D1_two_part_gamma": 1.0131,
+        "D2_two_part_lognormal": 1.0131,
+        "D3_tweedie_cpg": 0.879
+      },
+      "name": "the two-part candidates' positive-expenditure probability is calibrated in aggregate (O/E within 10%); the Tweedie zero probability exp(-lambda) is tied to its mean by construction and is reported, not gated",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "quantile-regression predictions are nonnegative, ordered and complete",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "quantile regression is reported as incomplete (no CRPS, log score or tail beyond its levels)",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "baselines are complete and probability-valued",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "name": "holdout access is denied (HC-257)",
+      "passed": true
+    }
+  ],
+  "document": "predictive_uncertainty_synthetic_validation",
+  "grids": "Phase 4 grids truncated to the first three configurations and 8 forest trees, for speed only; the protocol grids are untouched",
+  "outer_folds_run": [
+    0,
+    1
+  ],
+  "passed": true,
+  "schema_version": 1,
+  "seed": 20261205,
+  "statement": "validates mechanics, nesting and coherence on synthetic data; says nothing about the MEPS population",
+  "synthetic_rows_per_panel": [
+    300,
+    340
+  ]
+}

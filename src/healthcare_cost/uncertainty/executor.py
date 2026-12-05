@@ -272,3 +272,30 @@ def execute(
         },
     )
     return summary
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    import argparse
+    import sys
+
+    parser = argparse.ArgumentParser(
+        description="Run (or resume) Phase 5 development units"
+    )
+    parser.add_argument("--root", type=Path, default=Path.cwd())
+    parser.add_argument("--scenarios", nargs="*", default=None)
+    parser.add_argument("--run-id", default=spec.DEFAULT_RUN_ID)
+    parser.add_argument("--budget-minutes", type=float, default=120.0)
+    args = parser.parse_args(argv)
+    summary = execute(
+        args.root,
+        scenarios=args.scenarios,
+        run_id=args.run_id,
+        budget_minutes=args.budget_minutes,
+        log=lambda m: print(m, file=sys.stderr, flush=True),
+    )
+    print(json.dumps(summary, indent=1, sort_keys=True, default=str))
+    return 0 if not summary["timed_out"] else 3
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

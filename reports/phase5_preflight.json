@@ -1,0 +1,91 @@
+{
+  "consumer_credit_risk": {
+    "head": "8927b85",
+    "present": true,
+    "unchanged_at_expected_commit": true
+  },
+  "data_preflight": {
+    "artifacts_checked": 15,
+    "extracted_development_files": {
+      "HC-244": {
+        "crc32_matches": true,
+        "size_matches": true
+      },
+      "HC-252": {
+        "crc32_matches": true,
+        "size_matches": true
+      }
+    },
+    "holdout": {
+      "access_probes": {
+        "authorize_holdout": "denied: SealedHoldoutError",
+        "grant_extract": "denied: SealedHoldoutError",
+        "grant_parse": "denied: SealedHoldoutError"
+      },
+      "archive_sha256_matches_pin": true,
+      "extracted_data_like_files": [],
+      "extracted_directories": []
+    },
+    "ok": true,
+    "pin_mismatches": []
+  },
+  "development_dataset": {
+    "cohort_A_by_panel": {
+      "HC-244": 6579,
+      "HC-252": 8109
+    },
+    "cohort_A_total": 14688,
+    "digest_sha256": "3bfe243858028f1bf4939e3512aa63d630447d6f260e11b3eecc1bb65356fa9e",
+    "verified": true
+  },
+  "document": "phase5_preflight",
+  "git": {
+    "head": "50f0495",
+    "no_remote": true,
+    "phase4b_checkpoint_is_ancestor": true,
+    "tags": {
+      "model-development-protocol-v1": {
+        "annotated": true,
+        "commit": "57c47c3"
+      },
+      "research-spec-v1": {
+        "annotated": true,
+        "commit": "7c0f3eb"
+      },
+      "research-spec-v1-amendment-001": {
+        "annotated": true,
+        "commit": "35b7cad"
+      },
+      "research-spec-v1-amendment-002": {
+        "annotated": true,
+        "commit": "4568279"
+      }
+    },
+    "uncommitted_entries": 1,
+    "working_tree_clean": false
+  },
+  "historical_lock_hashes_match": {
+    "requirements-phase3.lock": true,
+    "requirements-phase4.lock": true,
+    "requirements.lock": true
+  },
+  "ok": false,
+  "phase4_artifacts": {
+    "count_note": "The Phase 4B completion report and the Phase 5 prompt cite 190 units; the run directory holds this many units across the ten fitted scenarios (every receipt and checksum verified). The figure of 190 is a miscount carried forward from the Phase 4B completion report; no units are missing. The independent Phase 4B rerun holds 18 further units outside this count.",
+    "ok": true,
+    "run_id": "phase4b_run1",
+    "units_expected": 160,
+    "units_verified": 160
+  },
+  "problems": [
+    "working tree is not clean"
+  ],
+  "pytest_full_suite": "995 passed in 358.75s (0:05:58)",
+  "verifiers": {
+    "amendment_001": true,
+    "amendment_002": true,
+    "model_development_protocol": true,
+    "phase3_protocol_and_addendum": true,
+    "research_specification": true
+  }
+}

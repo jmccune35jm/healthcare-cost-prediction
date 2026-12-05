@@ -348,7 +348,7 @@ def verify_model_data(
         "n_households": len(households),
         "households_with_multiple_persons": int((sizes > 1).sum()),
         "n_feature_columns_loaded": int(data.features.shape[1]),
-        "n_audit_columns": 0 if data.audit is None else int(data.audit.shape[1]),
+        "audit_columns_loaded": 0 if data.audit is None else int(data.audit.shape[1]),
         "audit_variables_in_feature_matrix": 0,
         "monetary_conversion": conversion,
         "valid_cells_have_values_and_reserved_cells_are_missing": True,

@@ -594,3 +594,96 @@ def test_changed_grids_make_the_guard_refuse(monkeypatch: pytest.MonkeyPatch) ->
     shrink_grids(monkeypatch, keep=2, trees=5)
     with pytest.raises(guard.RealDataNotAuthorizedError, match="differs"):
         guard.require_authorization(ROOT)
+
+
+def test_synthetic_evaluation_produces_clean_aggregate_results(  # type: ignore[no-untyped-def]
+    mid, run_id, monkeypatch, tmp_path
+) -> None:
+    from healthcare_cost.modeling import develop
+
+    shrunk(monkeypatch)
+    names = [
+        "primary",
+        "h1_no_prior_year",
+        "demographic_ablation",
+        "panel26_to_panel27",
+        "full_development_h1_reduced",
+    ]
+    execute.execute(
+        ROOT,
+        scenarios=names,
+        run_id=run_id,
+        data=mid,
+        skip_preflight=True,
+        n_jobs=1,
+        log=lambda m: None,
+    )
+    res = develop.evaluate_run(ROOT, run_id, data=mid, log=lambda m: None)
+    assert res["status"] == "complete"
+    keys = sorted(
+        {p.split(": ")[0].rsplit("/", 1)[-1] for p in res["disclosure_problems"]}
+    )
+    assert res["disclosure_problems"] == [], keys
+    prim = res["primary"]
+    for name in (
+        "mean",
+        "persistence",
+        "ols",
+        "ridge",
+        "two_part",
+        "tweedie",
+        "rf",
+        "hgb",
+    ):
+        assert prim["sets"][name]["complete"]
+    for proc in ("traditional", "actuarial", "nonlinear", "overall"):
+        assert prim["sets"][f"procedure:{proc}"]["complete"]
+    pooled = prim["sets"]["ols"]["metrics"]["pooled"]
+    assert pooled["rmse"] == pytest.approx(np.sqrt(pooled["mse"]))
+    # H1 verification: expenditure-derived predictors absent, utilization counts kept
+    ver = prim["hypotheses"]["H1"]["policy_verification"]
+    assert ver["expenditure_derived_predictors_absent_from_reduced"]
+    assert ver["utilization_counts_retained"]
+    assert prim["hypotheses"]["confirmatory"] is False
+    # the restricted roster is labelled and never contains RF
+    rr = res["restricted_roster_primary"]
+    assert rr["excluding"] == ["rf"]
+    sens = res["sensitivities"]
+    assert "restricted" in sens["demographic_ablation"]["roster"]
+    assert "full primary roster" in sens["panel26_to_panel27"]["roster"]
+    assert sens["psu_grouped"]["status"] == "not run (deferred)"
+    full = res["full_development"]["full_development_h1_reduced"]
+    assert "never reported as out-of-sample" in full["status"]
+    # aggregate only: no household keys, no person-level arrays
+    text = json.dumps(res, default=float)
+    assert "P26:" not in text and "P27:" not in text
+    assert prim["calibration"]["procedure:overall"]["by_predicted_group"]["deciles"]
+    assert prim["two_part"]["identity_E_equals_p_times_severity"][
+        "holds_to_relative_1e-9"
+    ]
+    hc = prim["high_cost"]["sets"]["procedure:overall"]["fold_specific_p95"]
+    assert hc["n_events"] is None or hc["n_events"] >= 11
+    # report generation is deterministic, aggregate-only and independent of refitting
+    from healthcare_cost.modeling import reportgen
+
+    doc = reportgen.build_report(res, provenance={"run_id": "synthetic"})
+    out = tmp_path / "root"
+    reportgen.write_json(out / reportgen.REPORT_JSON, doc)
+    first = reportgen.render(out)
+    assert len(first["figures"]) == 12
+    snapshot = {
+        f: (out / f).read_bytes()
+        for f in [reportgen.REPORT_MD, reportgen.NOTEBOOK]
+        + [f"{reportgen.FIGURE_DIR}/{n}" for n in first["figures"]]
+    }
+    reportgen.render(out)
+    for f, payload in snapshot.items():
+        assert (out / f).read_bytes() == payload, f"{f} is not deterministic"
+    md = (out / reportgen.REPORT_MD).read_text()
+    assert "not** confirmed" in md and "was not accessed" in md
+    assert "P26:" not in md and "P27:" not in md
+    nb = json.loads((out / reportgen.NOTEBOOK).read_text())
+    assert all(c.get("outputs", []) == [] for c in nb["cells"])
+    from healthcare_cost.analysis import disclosure
+
+    assert disclosure.audit_report(doc) == []

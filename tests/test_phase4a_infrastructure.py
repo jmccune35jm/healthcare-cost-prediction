@@ -259,9 +259,13 @@ def test_no_holdout_extraction_and_no_modeling_code_reads_it() -> None:
             "spec.py",
             "synthetic.py",
             "run.py",
+            "reportgen.py",  # states in prose that the holdout was not accessed
         ):
             continue
         assert "HC-257" not in text, path.name
+    # the report writer reads only aggregate JSON: it never touches data loaders
+    report_text = (ROOT / "src/healthcare_cost/modeling/reportgen.py").read_text()
+    assert "loader" not in report_text and "read_csv" not in report_text
 
 
 # ----------------------------------------------------------------- dependencies and locks

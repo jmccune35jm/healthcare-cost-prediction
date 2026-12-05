@@ -177,6 +177,91 @@ def cmd_execute(
     return 2 if summary["timed_out"] else 0
 
 
+def cmd_evaluate(root: Path, run_id: str) -> int:
+    """Aggregate evaluation of the stored checkpoints (no refitting)."""
+    from healthcare_cost.modeling import develop, execute
+    from healthcare_cost.modeling.artifacts import StaleArtifactError
+
+    try:
+        results = develop.evaluate_run(root, run_id, log=lambda m: print(m, flush=True))
+    except guard.RealDataNotAuthorizedError as e:
+        print(f"refused: {e}")
+        return 3
+    except StaleArtifactError as e:
+        print(f"stale or corrupt artifact: {e}")
+        return 6
+    out = execute.run_directory(root, run_id) / "results.json"
+    _write(out, results)
+    print(f"wrote aggregate results ({results['status']})")
+    problems = results.get("disclosure_problems", [])
+    print(f"disclosure audit problems: {len(problems)}")
+    for p in problems[:20]:
+        print("  ", p)
+    return 0 if not problems else 7
+
+
+def cmd_verify_artifacts(root: Path, run_id: str, compare_with: str | None) -> int:
+    from healthcare_cost.modeling import develop
+    from healthcare_cost.modeling.artifacts import StaleArtifactError
+
+    try:
+        rep = develop.verify_run(root, run_id, compare_with=compare_with)
+    except guard.RealDataNotAuthorizedError as e:
+        print(f"refused: {e}")
+        return 3
+    except StaleArtifactError as e:
+        print(f"stale or corrupt artifact: {e}")
+        return 6
+    print(json.dumps(rep, indent=1, sort_keys=True, default=float))
+    return 0 if rep["ok"] else 8
+
+
+def cmd_report(root: Path, run_id: str, executor_commit: str) -> int:
+    """Write the aggregate JSON report from the evaluated results (no refitting)."""
+    import platform
+
+    from healthcare_cost.governance import amendment_002 as a2
+    from healthcare_cost.governance import amendment_approval as aa
+    from healthcare_cost.modeling import execute, reportgen
+
+    results_path = execute.run_directory(root, run_id) / "results.json"
+    results = json.loads(results_path.read_text("utf-8"))
+    auth = guard.require_authorization(root)
+    amend1 = json.loads((root / aa.APPROVED_PATH).read_text("utf-8"))
+    amend2 = json.loads((root / a2.APPROVED_PATH).read_text("utf-8"))
+    proto = json.loads((root / protocol.PROTOCOL_PATH).read_text("utf-8"))
+    provenance = {
+        "protocol_digest_sha256": auth["protocol_digest_sha256"],
+        "protocol_tag": proto["freeze"]["tag"],
+        "protocol_commit": auth["protocol_commit"],
+        "amendment_001_digest_sha256": amend1["integrity"]["amendment_digest_sha256"],
+        "amendment_002_digest_sha256": amend2["integrity"]["amendment_digest_sha256"],
+        "authorization_digest_sha256": auth["integrity"]["authorization_digest_sha256"],
+        "executor_commit": executor_commit,
+        "evaluation_and_reporting_code": (
+            "committed together with this report in the Phase 4B commit; fitting used "
+            "only the executor commit"
+        ),
+        "run_id": run_id,
+        "code_digest_frozen_modules": results["context"]["code_digest"],
+        "python": platform.python_version(),
+        "sources_used": "HC-244, HC-252 (development panels only)",
+        "holdout_HC_257_accessed": "no",
+    }
+    doc = reportgen.build_report(results, provenance=provenance)
+    reportgen.write_json(root / reportgen.REPORT_JSON, doc)
+    print(f"wrote {reportgen.REPORT_JSON}")
+    return 0
+
+
+def cmd_render(root: Path) -> int:
+    """Regenerate markdown, figures and notebook from the committed JSON report."""
+    from healthcare_cost.modeling import reportgen
+
+    print(json.dumps(reportgen.render(root), indent=1))
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--root", type=Path, default=Path.cwd())
@@ -190,6 +275,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     e.add_argument("--budget-hours", type=float, default=spec.PLANNING_BUDGET_HOURS)
     e.add_argument("--n-jobs", type=int, default=spec.MAX_WORKERS)
     sub.add_parser("verify-data")
+    r = sub.add_parser("report")
+    r.add_argument("--run-id", default="phase4b_run1")
+    r.add_argument("--executor-commit", required=True)
+    sub.add_parser("render")
+    v = sub.add_parser("verify-artifacts")
+    v.add_argument("--run-id", default="phase4b_run1")
+    v.add_argument("--compare-with", default=None)
+    sub.add_parser("evaluate").add_argument("--run-id", default="phase4b_run1")
     sub.add_parser("authorize").add_argument("--protocol-commit", required=True)
     args = parser.parse_args(argv)
     root: Path = args.root
@@ -203,6 +296,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         return cmd_reconcile(root, args.write)
     if args.command == "authorize":
         return cmd_authorize(root, args.protocol_commit)
+    if args.command == "report":
+        return cmd_report(root, args.run_id, args.executor_commit)
+    if args.command == "verify-artifacts":
+        return cmd_verify_artifacts(root, args.run_id, args.compare_with)
+    if args.command == "render":
+        return cmd_render(root)
+    if args.command == "evaluate":
+        return cmd_evaluate(root, args.run_id)
     if args.command == "verify-data":
         return cmd_verify_data(root)
     return cmd_execute(root, args.scenario, args.run_id, args.budget_hours, args.n_jobs)

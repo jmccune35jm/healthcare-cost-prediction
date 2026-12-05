@@ -1,0 +1,180 @@
+{
+  "decision_rules": [
+    "defect (stop for human review): the refit frozen OLS does not reproduce the stored Phase 4 predictions within the reproduction tolerance, OR a column that the documentation says is removed as exactly redundant (residual variance share against earlier columns in the pruner's priority order <= 1e-10) is still in the final design, OR independent solvers disagree with the frozen solver by more than 1% of the frozen out-of-fold RMSE while all agree among themselves",
+    "otherwise, when the design condition number exceeds the ill-conditioning threshold, the implementation is retained and the stability limitation is documented; a revised linear representation stays an exploratory candidate"
+  ],
+  "direction_bounds_relative_to_largest_singular_value": [
+    0.01,
+    0.001,
+    0.0001,
+    1e-05
+  ],
+  "document": "ols_stability_diagnostic_protocol",
+  "dollar_variables": {
+    "service_components": [
+      "OBVEXPY1",
+      "OPTEXPY1",
+      "ERTEXPY1",
+      "IPTEXPY1",
+      "HHAEXPY1",
+      "HHNEXPY1",
+      "DVTEXPY1",
+      "RXEXPY1",
+      "OTHEXPY1",
+      "VISEXPY1"
+    ],
+    "source_components": [
+      "TOTSLFY1",
+      "TOTMCRY1",
+      "TOTMCDY1",
+      "TOTPRVY1",
+      "TOTVAY1",
+      "TOTTRIY1",
+      "TOTOTHY1",
+      "TOTWCPY1"
+    ],
+    "total": "TOTEXPY1"
+  },
+  "equivalent_representations_and_solvers": [
+    "numpy lstsq (gelsd) with the frozen rcond (the original implementation)",
+    "scipy lstsq gelsy",
+    "scipy lstsq gelss",
+    "QR factorization",
+    "normal equations (deliberately worse conditioned)",
+    "column order reversed",
+    "columns rescaled by fixed powers of two",
+    "design rounded to float32 and back (numerical precision perturbation)"
+  ],
+  "fold_scheme": "household",
+  "honesty": "variants are fixed deterministic representations (no tuning), so their out-of-fold RMSE is an honest nested evaluation of that fixed representation; they were nevertheless motivated by an observed instability, so any ranking of variants is an exploratory description, not a model selection",
+  "integrity": {
+    "digest_convention": "sha256 of canonical JSON of every top-level field except 'integrity'",
+    "protocol_digest_sha256": "ddb84e67a35aa8f2110ada43326904939be721914554d5dd8f93d85d6e9a0947"
+  },
+  "module": "src/healthcare_cost/uncertainty/ols_stability.py",
+  "module_sha256": "4daba72f99e616db5e20089ef836601e497b0bc416ad591f9bad6b91d090960c",
+  "no_cryptographic_signature": true,
+  "parent_model_development_protocol_digest_sha256": "fe5f63cdd1f806501cd3edbffc92066608a0eed0bbc015f003cef6028db30f2e",
+  "perturbations": [
+    {
+      "description": "add independent U(-0.5, 0.5) dollars to every dollar input (rounding-scale noise that breaks accounting identities)",
+      "id": "P1_rounding_scale_absolute",
+      "kind": "independent_absolute_uniform",
+      "magnitude_dollars": 0.5,
+      "seed": 2026120501
+    },
+    {
+      "description": "multiply every dollar input independently by 1 + 0.001 z, z ~ N(0, 1)",
+      "id": "P2_independent_relative_0.1pct",
+      "kind": "independent_relative_normal",
+      "magnitude": 0.001,
+      "seed": 2026120502
+    },
+    {
+      "description": "multiply every dollar input independently by 1 + 0.01 z, z ~ N(0, 1)",
+      "id": "P3_independent_relative_1pct",
+      "kind": "independent_relative_normal",
+      "magnitude": 0.01,
+      "seed": 2026120503
+    },
+    {
+      "description": "multiply all dollar inputs of a person by one common factor 1 + 0.01 z (accounting identities preserved)",
+      "id": "P4_identity_preserving_1pct",
+      "kind": "common_relative_normal",
+      "magnitude": 0.01,
+      "seed": 2026120504
+    }
+  ],
+  "phase": "5A",
+  "policy": "primary",
+  "protocol_id": "ols-stability-diagnostic-protocol-v1",
+  "purpose": "diagnose the reported OLS condition number and offsetting coefficients before any Phase 5 uncertainty model is fitted",
+  "rcond_grid": [
+    "frozen 1e-10",
+    "numpy default",
+    1e-08,
+    1e-06,
+    0.0001,
+    0.001
+  ],
+  "reported_quantiles_maximum": 0.99,
+  "schema_version": 1,
+  "scope": "development panels HC-244 and HC-252 only; household-grouped Phase 4 outer folds; primary feature policy; HC-257 is not reachable; Phase 4 predictions and artifacts are read, never overwritten; no person-level output",
+  "status": "FROZEN_BEFORE_FITTING",
+  "tolerances": {
+    "equivalent_representation_rms_difference_over_sd_y": 0.0001,
+    "exact_residual_share_at_most": 1e-10,
+    "ill_conditioned_condition_number_above": 10000.0,
+    "near_exact_residual_share_below": 1e-06,
+    "reproduction_atol": 1e-06,
+    "reproduction_rtol": 1e-09
+  },
+  "variants": {
+    "A_services_only": {
+      "description": "keep the ten service-type components; drop the total and the eight source totals",
+      "drop_variables": [
+        "TOTEXPY1",
+        "TOTSLFY1",
+        "TOTMCRY1",
+        "TOTMCDY1",
+        "TOTPRVY1",
+        "TOTVAY1",
+        "TOTTRIY1",
+        "TOTOTHY1",
+        "TOTWCPY1"
+      ],
+      "stage": "policy"
+    },
+    "B_sources_only": {
+      "description": "keep the eight source totals; drop the total and the ten service-type components",
+      "drop_variables": [
+        "TOTEXPY1",
+        "OBVEXPY1",
+        "OPTEXPY1",
+        "ERTEXPY1",
+        "IPTEXPY1",
+        "HHAEXPY1",
+        "HHNEXPY1",
+        "DVTEXPY1",
+        "RXEXPY1",
+        "OTHEXPY1",
+        "VISEXPY1"
+      ],
+      "stage": "policy"
+    },
+    "C_total_only": {
+      "description": "keep only the prior-year total; drop all service and source components",
+      "drop_variables": [
+        "OBVEXPY1",
+        "OPTEXPY1",
+        "ERTEXPY1",
+        "IPTEXPY1",
+        "HHAEXPY1",
+        "HHNEXPY1",
+        "DVTEXPY1",
+        "RXEXPY1",
+        "OTHEXPY1",
+        "VISEXPY1",
+        "TOTSLFY1",
+        "TOTMCRY1",
+        "TOTMCDY1",
+        "TOTPRVY1",
+        "TOTVAY1",
+        "TOTTRIY1",
+        "TOTOTHY1",
+        "TOTWCPY1"
+      ],
+      "stage": "policy"
+    },
+    "E_no_log1p_copies": {
+      "description": "raw dollar scale only (removes the nonlinear duplicate of every dollar variable)",
+      "rule": "drop every '__log1p' column of the frozen design",
+      "stage": "columns"
+    },
+    "F_log1p_only_dollars": {
+      "description": "log1p scale only for dollar variables",
+      "rule": "drop the raw column of every dollar variable, keep its '__log1p' copy",
+      "stage": "columns"
+    }
+  }
+}

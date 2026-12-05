@@ -1,0 +1,928 @@
+{
+  "document": "phase4b_engineering_reconciliation",
+  "families_in_roster_order": [
+    "ols",
+    "ridge",
+    "two_part",
+    "tweedie",
+    "rf",
+    "hgb"
+  ],
+  "frozen_protocol_digest_sha256": "fe5f63cdd1f806501cd3edbffc92066608a0eed0bbc015f003cef6028db30f2e",
+  "full_development": {
+    "full_development_h1_reduced": {
+      "compute_seconds": 13.0,
+      "estimator_fits": 64,
+      "failed_units": 0,
+      "families": {
+        "ols": {
+          "compute_seconds": 1.7,
+          "estimator_fits": 4,
+          "failed_units": 0,
+          "preprocessor_fits": 4,
+          "units": 1
+        },
+        "tweedie": {
+          "compute_seconds": 9.6,
+          "estimator_fits": 37,
+          "failed_units": 0,
+          "preprocessor_fits": 4,
+          "units": 1
+        },
+        "two_part": {
+          "compute_seconds": 1.7,
+          "estimator_fits": 23,
+          "failed_units": 0,
+          "preprocessor_fits": 0,
+          "units": 1
+        }
+      },
+      "outer_folds": [
+        5
+      ],
+      "preprocessor_fits": 8,
+      "units": 3,
+      "units_with_receipt": 3
+    },
+    "full_development_selection": {
+      "compute_seconds": 201.0,
+      "estimator_fits": 154,
+      "failed_units": 0,
+      "families": {
+        "hgb": {
+          "compute_seconds": 44.7,
+          "estimator_fits": 37,
+          "failed_units": 0,
+          "preprocessor_fits": 0,
+          "units": 1
+        },
+        "ols": {
+          "compute_seconds": 2.1,
+          "estimator_fits": 4,
+          "failed_units": 0,
+          "preprocessor_fits": 4,
+          "units": 1
+        },
+        "rf": {
+          "compute_seconds": 136.3,
+          "estimator_fits": 37,
+          "failed_units": 0,
+          "preprocessor_fits": 4,
+          "units": 1
+        },
+        "ridge": {
+          "compute_seconds": 0.1,
+          "estimator_fits": 16,
+          "failed_units": 0,
+          "preprocessor_fits": 0,
+          "units": 1
+        },
+        "tweedie": {
+          "compute_seconds": 13.3,
+          "estimator_fits": 37,
+          "failed_units": 0,
+          "preprocessor_fits": 0,
+          "units": 1
+        },
+        "two_part": {
+          "compute_seconds": 4.4,
+          "estimator_fits": 23,
+          "failed_units": 0,
+          "preprocessor_fits": 4,
+          "units": 1
+        }
+      },
+      "outer_folds": [
+        5
+      ],
+      "preprocessor_fits": 12,
+      "units": 6,
+      "units_with_receipt": 6
+    }
+  },
+  "invocations": [
+    {
+      "available": true,
+      "budget_hours": 2.0,
+      "log": "primary.log",
+      "scenarios": {
+        "primary": {
+          "completed": 26,
+          "pending": [],
+          "resumed": 4,
+          "seconds": 818.8
+        }
+      },
+      "timed_out": false,
+      "unit_lines": 26,
+      "wall_seconds_after_loading": 818.9
+    },
+    {
+      "available": true,
+      "budget_hours": 1.6,
+      "log": "sens.log",
+      "scenarios": {
+        "condition_flag_sensitivity": {
+          "completed": 20,
+          "pending": [],
+          "resumed": 0,
+          "seconds": 407.4
+        },
+        "demographic_ablation": {
+          "completed": 20,
+          "pending": [],
+          "resumed": 0,
+          "seconds": 261.9
+        },
+        "demographic_sensitivity": {
+          "completed": 20,
+          "pending": [],
+          "resumed": 0,
+          "seconds": 380.9
+        },
+        "full_development_h1_reduced": {
+          "completed": 3,
+          "pending": [],
+          "resumed": 0,
+          "seconds": 13.0
+        },
+        "full_development_selection": {
+          "completed": 6,
+          "pending": [],
+          "resumed": 0,
+          "seconds": 201.0
+        },
+        "h1_no_prior_year": {
+          "completed": 15,
+          "pending": [],
+          "resumed": 0,
+          "seconds": 54.2
+        },
+        "panel26_to_panel27": {
+          "completed": 6,
+          "pending": [],
+          "resumed": 0,
+          "seconds": 92.7
+        },
+        "psu_grouped": {
+          "completed": 20,
+          "pending": [],
+          "resumed": 0,
+          "seconds": 288.2
+        }
+      },
+      "timed_out": false,
+      "unit_lines": 110,
+      "wall_seconds_after_loading": 1699.9
+    },
+    {
+      "available": true,
+      "budget_hours": 0.5,
+      "log": "nominal.log",
+      "scenarios": {
+        "nominal_dollars": {
+          "completed": 20,
+          "pending": [],
+          "resumed": 0,
+          "seconds": 266.8
+        }
+      },
+      "timed_out": false,
+      "unit_lines": 20,
+      "wall_seconds_after_loading": 266.9
+    }
+  ],
+  "panel26_to_panel27_denominator": {
+    "denominator_rmse_primary_cv_restricted_to_later_panel": 19677.576234548753,
+    "interpretation": "The 2.8% compares the Panel 26 -> Panel 27 refit with the primary household-grouped CV predictions of the same Panel 27 persons. The two predictions of a Panel 27 person come from models with different training sets (primary: 80% of both panels; temporal: Panel 26 only), so the difference mixes a smaller, one-panel training set with a possible panel shift; it is not a strictly non-overlapping calendar-period test.",
+    "later_panel": "HC-252",
+    "n_later_panel_persons": 8109,
+    "not_the_denominator": {
+      "degradation_if_all_cohort_A_were_used_incorrectly": 0.06978026728132168,
+      "primary_cv_all_cohort_A_rmse": 18916.927415573093
+    },
+    "numerator_rmse_temporal": 20236.955666773145,
+    "procedure": "overall",
+    "relative_degradation": 0.028427252704134667,
+    "reported_degradation_confirmed": true,
+    "temporal_evaluation_rows_equal_primary_later_panel_rows": true
+  },
+  "phase5_remedy": "append-only, hash-chained, uniquely identified execution manifests (healthcare_cost.uncertainty.manifest); an interrupted invocation leaves a 'started' record without a 'finished' partner",
+  "recoverable": [
+    "estimator and preprocessor fit counts of every unit, including both full-development scenarios",
+    "compute seconds of every unit (time inside run_unit)",
+    "wall seconds, budget and completed/resumed counts of the three logged invocations"
+  ],
+  "reported_phase4b_values_checked": {},
+  "run_id": "phase4b_run1",
+  "scenario_plan": [
+    "primary",
+    "h1_no_prior_year",
+    "weighted_evaluation",
+    "demographic_ablation",
+    "psu_grouped",
+    "panel26_to_panel27",
+    "demographic_sensitivity",
+    "condition_flag_sensitivity",
+    "nominal_dollars",
+    "full_development_selection",
+    "full_development_h1_reduced"
+  ],
+  "scenario_rows": [
+    {
+      "compute_seconds_from_unit_records": 407.4,
+      "estimator_fits_from_unit_records": 512,
+      "invocation_seconds_from_logs": [
+        [
+          "sens.log",
+          407.4
+        ]
+      ],
+      "preprocessor_fits_from_unit_records": 60,
+      "scenario": "condition_flag_sensitivity",
+      "units_completed_in_logged_invocations": 20,
+      "units_on_disk": 20,
+      "units_resumed_in_logged_invocations": 0,
+      "units_without_logged_invocation": 0
+    },
+    {
+      "compute_seconds_from_unit_records": 261.8,
+      "estimator_fits_from_unit_records": 505,
+      "invocation_seconds_from_logs": [
+        [
+          "sens.log",
+          261.9
+        ]
+      ],
+      "preprocessor_fits_from_unit_records": 60,
+      "scenario": "demographic_ablation",
+      "units_completed_in_logged_invocations": 20,
+      "units_on_disk": 20,
+      "units_resumed_in_logged_invocations": 0,
+      "units_without_logged_invocation": 0
+    },
+    {
+      "compute_seconds_from_unit_records": 380.8,
+      "estimator_fits_from_unit_records": 505,
+      "invocation_seconds_from_logs": [
+        [
+          "sens.log",
+          380.9
+        ]
+      ],
+      "preprocessor_fits_from_unit_records": 60,
+      "scenario": "demographic_sensitivity",
+      "units_completed_in_logged_invocations": 20,
+      "units_on_disk": 20,
+      "units_resumed_in_logged_invocations": 0,
+      "units_without_logged_invocation": 0
+    },
+    {
+      "compute_seconds_from_unit_records": 13.0,
+      "estimator_fits_from_unit_records": 64,
+      "invocation_seconds_from_logs": [
+        [
+          "sens.log",
+          13.0
+        ]
+      ],
+      "preprocessor_fits_from_unit_records": 8,
+      "scenario": "full_development_h1_reduced",
+      "units_completed_in_logged_invocations": 3,
+      "units_on_disk": 3,
+      "units_resumed_in_logged_invocations": 0,
+      "units_without_logged_invocation": 0
+    },
+    {
+      "compute_seconds_from_unit_records": 201.0,
+      "estimator_fits_from_unit_records": 154,
+      "invocation_seconds_from_logs": [
+        [
+          "sens.log",
+          201.0
+        ]
+      ],
+      "preprocessor_fits_from_unit_records": 12,
+      "scenario": "full_development_selection",
+      "units_completed_in_logged_invocations": 6,
+      "units_on_disk": 6,
+      "units_resumed_in_logged_invocations": 0,
+      "units_without_logged_invocation": 0
+    },
+    {
+      "compute_seconds_from_unit_records": 54.1,
+      "estimator_fits_from_unit_records": 320,
+      "invocation_seconds_from_logs": [
+        [
+          "sens.log",
+          54.2
+        ]
+      ],
+      "preprocessor_fits_from_unit_records": 40,
+      "scenario": "h1_no_prior_year",
+      "units_completed_in_logged_invocations": 15,
+      "units_on_disk": 15,
+      "units_resumed_in_logged_invocations": 0,
+      "units_without_logged_invocation": 0
+    },
+    {
+      "compute_seconds_from_unit_records": 266.7,
+      "estimator_fits_from_unit_records": 505,
+      "invocation_seconds_from_logs": [
+        [
+          "nominal.log",
+          266.8
+        ]
+      ],
+      "preprocessor_fits_from_unit_records": 60,
+      "scenario": "nominal_dollars",
+      "units_completed_in_logged_invocations": 20,
+      "units_on_disk": 20,
+      "units_resumed_in_logged_invocations": 0,
+      "units_without_logged_invocation": 0
+    },
+    {
+      "compute_seconds_from_unit_records": 92.7,
+      "estimator_fits_from_unit_records": 154,
+      "invocation_seconds_from_logs": [
+        [
+          "sens.log",
+          92.7
+        ]
+      ],
+      "preprocessor_fits_from_unit_records": 12,
+      "scenario": "panel26_to_panel27",
+      "units_completed_in_logged_invocations": 6,
+      "units_on_disk": 6,
+      "units_resumed_in_logged_invocations": 0,
+      "units_without_logged_invocation": 0
+    },
+    {
+      "compute_seconds_from_unit_records": 832.8,
+      "estimator_fits_from_unit_records": 770,
+      "invocation_seconds_from_logs": [
+        [
+          "primary.log",
+          818.8
+        ]
+      ],
+      "preprocessor_fits_from_unit_records": 60,
+      "scenario": "primary",
+      "units_completed_in_logged_invocations": 26,
+      "units_on_disk": 30,
+      "units_resumed_in_logged_invocations": 4,
+      "units_without_logged_invocation": 4
+    },
+    {
+      "compute_seconds_from_unit_records": 288.2,
+      "estimator_fits_from_unit_records": 505,
+      "invocation_seconds_from_logs": [
+        [
+          "sens.log",
+          288.2
+        ]
+      ],
+      "preprocessor_fits_from_unit_records": 60,
+      "scenario": "psu_grouped",
+      "units_completed_in_logged_invocations": 20,
+      "units_on_disk": 20,
+      "units_resumed_in_logged_invocations": 0,
+      "units_without_logged_invocation": 0
+    }
+  ],
+  "scope": "execution accounting only; no accepted Phase 4B empirical result is altered, recomputed or replaced",
+  "selection_taxonomy": [
+    {
+      "comparison": "each prespecified procedure's pooled out-of-fold RMSE (traditional, actuarial, nonlinear, overall) and each standalone family",
+      "reason": "family and hyperparameters were chosen inside every outer-training partition from inner folds only; the outer fold never selected anything",
+      "status": "honest nested out-of-fold evaluation"
+    },
+    {
+      "comparison": "H1, H2 and H3 contrasts between prespecified procedures",
+      "reason": "both procedures are nested and defined before any result; no p-values; fold agreement is not an independent replication",
+      "status": "honest nested out-of-fold evaluation of each side; the contrast itself is descriptive"
+    },
+    {
+      "comparison": "statements such as 'ridge had the lowest pooled RMSE among single families' or 'OLS was the best procedure'",
+      "reason": "ranking models by outer-fold performance and then reporting the best one's score is a selection from the same outer results; the best score is optimistically biased and is not an honest estimate of the chosen model's future error",
+      "status": "affected by model selection"
+    },
+    {
+      "comparison": "the decision to approve ridge as an additional candidate and to retain the actuarial and nonlinear procedures for Phase 5",
+      "reason": "any later evaluation of those candidates on the same development folds is no longer an untouched test; only a sealed holdout can provide that, and it is not opened here",
+      "status": "informed by outer-fold results (human review)"
+    },
+    {
+      "comparison": "grid-edge selections, sensitivity-analysis deltas and fairness diagnostics",
+      "reason": "no decision was based on them in Phase 4B; selection effects arise only if they are later used to choose among models",
+      "status": "descriptive diagnostics on stored out-of-fold predictions"
+    },
+    {
+      "comparison": "full-development selection and its refit predictions",
+      "reason": "selection and refit use every development row; RMSE of those predictions measures fit, not prediction",
+      "status": "in-sample (not an out-of-sample performance estimate)"
+    }
+  ],
+  "sources": {
+    "invocation_logs": [
+      "primary.log",
+      "sens.log",
+      "nominal.log"
+    ],
+    "overwritten": "artifacts/model_runs/<run>/run_manifest.json held only the last invocation (fixed file name, atomic replace)",
+    "unit_records": "artifacts/model_runs/<run>/<scenario>/outer*/<family>/unit.json (checksummed receipts)"
+  },
+  "total_compute_seconds_from_unit_records": 2798.5,
+  "total_estimator_fits_from_unit_records": 3994,
+  "unavailable": [
+    {
+      "item": "wall time of the first, interrupted primary invocation",
+      "reason": "the process ended with its shell call before writing any summary; only the units it completed (the 4 resumed by the next invocation) survive, with their compute seconds",
+      "value": null
+    },
+    {
+      "item": "wall time of data loading, preflight and checksum verification",
+      "reason": "wall_seconds was measured after loading",
+      "value": null
+    },
+    {
+      "item": "invocation start/end timestamps and process identifiers",
+      "reason": "never recorded; file modification times are filesystem metadata, not an execution record, and are not used",
+      "value": null
+    },
+    {
+      "item": "the exact command line and environment of each invocation",
+      "reason": "not recorded in any surviving artifact",
+      "value": null
+    }
+  ],
+  "units_by_scenario": {
+    "condition_flag_sensitivity": {
+      "compute_seconds": 407.4,
+      "estimator_fits": 512,
+      "failed_units": 0,
+      "families": {
+        "hgb": {
+          "compute_seconds": 266.8,
+          "estimator_fits": 185,
+          "failed_units": 0,
+          "preprocessor_fits": 20,
+          "units": 5
+        },
+        "ols": {
+          "compute_seconds": 12.2,
+          "estimator_fits": 20,
+          "failed_units": 0,
+          "preprocessor_fits": 20,
+          "units": 5
+        },
+        "tweedie": {
+          "compute_seconds": 104.0,
+          "estimator_fits": 192,
+          "failed_units": 0,
+          "preprocessor_fits": 0,
+          "units": 5
+        },
+        "two_part": {
+          "compute_seconds": 24.3,
+          "estimator_fits": 115,
+          "failed_units": 0,
+          "preprocessor_fits": 20,
+          "units": 5
+        }
+      },
+      "outer_folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "preprocessor_fits": 60,
+      "units": 20,
+      "units_with_receipt": 20
+    },
+    "demographic_ablation": {
+      "compute_seconds": 261.8,
+      "estimator_fits": 505,
+      "failed_units": 0,
+      "families": {
+        "hgb": {
+          "compute_seconds": 188.6,
+          "estimator_fits": 185,
+          "failed_units": 0,
+          "preprocessor_fits": 20,
+          "units": 5
+        },
+        "ols": {
+          "compute_seconds": 7.2,
+          "estimator_fits": 20,
+          "failed_units": 0,
+          "preprocessor_fits": 20,
+          "units": 5
+        },
+        "tweedie": {
+          "compute_seconds": 49.9,
+          "estimator_fits": 185,
+          "failed_units": 0,
+          "preprocessor_fits": 0,
+          "units": 5
+        },
+        "two_part": {
+          "compute_seconds": 16.1,
+          "estimator_fits": 115,
+          "failed_units": 0,
+          "preprocessor_fits": 20,
+          "units": 5
+        }
+      },
+      "outer_folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "preprocessor_fits": 60,
+      "units": 20,
+      "units_with_receipt": 20
+    },
+    "demographic_sensitivity": {
+      "compute_seconds": 380.8,
+      "estimator_fits": 505,
+      "failed_units": 0,
+      "families": {
+        "hgb": {
+          "compute_seconds": 255.7,
+          "estimator_fits": 185,
+          "failed_units": 0,
+          "preprocessor_fits": 20,
+          "units": 5
+        },
+        "ols": {
+          "compute_seconds": 10.8,
+          "estimator_fits": 20,
+          "failed_units": 0,
+          "preprocessor_fits": 20,
+          "units": 5
+        },
+        "tweedie": {
+          "compute_seconds": 89.0,
+          "estimator_fits": 185,
+          "failed_units": 0,
+          "preprocessor_fits": 0,
+          "units": 5
+        },
+        "two_part": {
+          "compute_seconds": 25.4,
+          "estimator_fits": 115,
+          "failed_units": 0,
+          "preprocessor_fits": 20,
+          "units": 5
+        }
+      },
+      "outer_folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "preprocessor_fits": 60,
+      "units": 20,
+      "units_with_receipt": 20
+    },
+    "full_development_h1_reduced": {
+      "compute_seconds": 13.0,
+      "estimator_fits": 64,
+      "failed_units": 0,
+      "families": {
+        "ols": {
+          "compute_seconds": 1.7,
+          "estimator_fits": 4,
+          "failed_units": 0,
+          "preprocessor_fits": 4,
+          "units": 1
+        },
+        "tweedie": {
+          "compute_seconds": 9.6,
+          "estimator_fits": 37,
+          "failed_units": 0,
+          "preprocessor_fits": 4,
+          "units": 1
+        },
+        "two_part": {
+          "compute_seconds": 1.7,
+          "estimator_fits": 23,
+          "failed_units": 0,
+          "preprocessor_fits": 0,
+          "units": 1
+        }
+      },
+      "outer_folds": [
+        5
+      ],
+      "preprocessor_fits": 8,
+      "units": 3,
+      "units_with_receipt": 3
+    },
+    "full_development_selection": {
+      "compute_seconds": 201.0,
+      "estimator_fits": 154,
+      "failed_units": 0,
+      "families": {
+        "hgb": {
+          "compute_seconds": 44.7,
+          "estimator_fits": 37,
+          "failed_units": 0,
+          "preprocessor_fits": 0,
+          "units": 1
+        },
+        "ols": {
+          "compute_seconds": 2.1,
+          "estimator_fits": 4,
+          "failed_units": 0,
+          "preprocessor_fits": 4,
+          "units": 1
+        },
+        "rf": {
+          "compute_seconds": 136.3,
+          "estimator_fits": 37,
+          "failed_units": 0,
+          "preprocessor_fits": 4,
+          "units": 1
+        },
+        "ridge": {
+          "compute_seconds": 0.1,
+          "estimator_fits": 16,
+          "failed_units": 0,
+          "preprocessor_fits": 0,
+          "units": 1
+        },
+        "tweedie": {
+          "compute_seconds": 13.3,
+          "estimator_fits": 37,
+          "failed_units": 0,
+          "preprocessor_fits": 0,
+          "units": 1
+        },
+        "two_part": {
+          "compute_seconds": 4.4,
+          "estimator_fits": 23,
+          "failed_units": 0,
+          "preprocessor_fits": 4,
+          "units": 1
+        }
+      },
+      "outer_folds": [
+        5
+      ],
+      "preprocessor_fits": 12,
+      "units": 6,
+      "units_with_receipt": 6
+    },
+    "h1_no_prior_year": {
+      "compute_seconds": 54.1,
+      "estimator_fits": 320,
+      "failed_units": 0,
+      "families": {
+        "ols": {
+          "compute_seconds": 6.6,
+          "estimator_fits": 20,
+          "failed_units": 0,
+          "preprocessor_fits": 20,
+          "units": 5
+        },
+        "tweedie": {
+          "compute_seconds": 39.7,
+          "estimator_fits": 185,
+          "failed_units": 0,
+          "preprocessor_fits": 20,
+          "units": 5
+        },
+        "two_part": {
+          "compute_seconds": 7.9,
+          "estimator_fits": 115,
+          "failed_units": 0,
+          "preprocessor_fits": 0,
+          "units": 5
+        }
+      },
+      "outer_folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "preprocessor_fits": 40,
+      "units": 15,
+      "units_with_receipt": 15
+    },
+    "nominal_dollars": {
+      "compute_seconds": 266.7,
+      "estimator_fits": 505,
+      "failed_units": 0,
+      "families": {
+        "hgb": {
+          "compute_seconds": 193.6,
+          "estimator_fits": 185,
+          "failed_units": 0,
+          "preprocessor_fits": 20,
+          "units": 5
+        },
+        "ols": {
+          "compute_seconds": 7.7,
+          "estimator_fits": 20,
+          "failed_units": 0,
+          "preprocessor_fits": 20,
+          "units": 5
+        },
+        "tweedie": {
+          "compute_seconds": 49.1,
+          "estimator_fits": 185,
+          "failed_units": 0,
+          "preprocessor_fits": 0,
+          "units": 5
+        },
+        "two_part": {
+          "compute_seconds": 16.3,
+          "estimator_fits": 115,
+          "failed_units": 0,
+          "preprocessor_fits": 20,
+          "units": 5
+        }
+      },
+      "outer_folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "preprocessor_fits": 60,
+      "units": 20,
+      "units_with_receipt": 20
+    },
+    "panel26_to_panel27": {
+      "compute_seconds": 92.7,
+      "estimator_fits": 154,
+      "failed_units": 0,
+      "families": {
+        "hgb": {
+          "compute_seconds": 28.9,
+          "estimator_fits": 37,
+          "failed_units": 0,
+          "preprocessor_fits": 0,
+          "units": 1
+        },
+        "ols": {
+          "compute_seconds": 1.1,
+          "estimator_fits": 4,
+          "failed_units": 0,
+          "preprocessor_fits": 4,
+          "units": 1
+        },
+        "rf": {
+          "compute_seconds": 53.9,
+          "estimator_fits": 37,
+          "failed_units": 0,
+          "preprocessor_fits": 4,
+          "units": 1
+        },
+        "ridge": {
+          "compute_seconds": 0.1,
+          "estimator_fits": 16,
+          "failed_units": 0,
+          "preprocessor_fits": 0,
+          "units": 1
+        },
+        "tweedie": {
+          "compute_seconds": 6.9,
+          "estimator_fits": 37,
+          "failed_units": 0,
+          "preprocessor_fits": 0,
+          "units": 1
+        },
+        "two_part": {
+          "compute_seconds": 1.8,
+          "estimator_fits": 23,
+          "failed_units": 0,
+          "preprocessor_fits": 4,
+          "units": 1
+        }
+      },
+      "outer_folds": [
+        0
+      ],
+      "preprocessor_fits": 12,
+      "units": 6,
+      "units_with_receipt": 6
+    },
+    "primary": {
+      "compute_seconds": 832.8,
+      "estimator_fits": 770,
+      "failed_units": 0,
+      "families": {
+        "hgb": {
+          "compute_seconds": 223.4,
+          "estimator_fits": 185,
+          "failed_units": 0,
+          "preprocessor_fits": 0,
+          "units": 5
+        },
+        "ols": {
+          "compute_seconds": 7.9,
+          "estimator_fits": 20,
+          "failed_units": 0,
+          "preprocessor_fits": 20,
+          "units": 5
+        },
+        "rf": {
+          "compute_seconds": 523.6,
+          "estimator_fits": 185,
+          "failed_units": 0,
+          "preprocessor_fits": 20,
+          "units": 5
+        },
+        "ridge": {
+          "compute_seconds": 0.6,
+          "estimator_fits": 80,
+          "failed_units": 0,
+          "preprocessor_fits": 0,
+          "units": 5
+        },
+        "tweedie": {
+          "compute_seconds": 58.6,
+          "estimator_fits": 185,
+          "failed_units": 0,
+          "preprocessor_fits": 0,
+          "units": 5
+        },
+        "two_part": {
+          "compute_seconds": 18.6,
+          "estimator_fits": 115,
+          "failed_units": 0,
+          "preprocessor_fits": 20,
+          "units": 5
+        }
+      },
+      "outer_folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "preprocessor_fits": 60,
+      "units": 30,
+      "units_with_receipt": 30
+    },
+    "psu_grouped": {
+      "compute_seconds": 288.2,
+      "estimator_fits": 505,
+      "failed_units": 0,
+      "families": {
+        "hgb": {
+          "compute_seconds": 210.9,
+          "estimator_fits": 185,
+          "failed_units": 0,
+          "preprocessor_fits": 20,
+          "units": 5
+        },
+        "ols": {
+          "compute_seconds": 7.7,
+          "estimator_fits": 20,
+          "failed_units": 0,
+          "preprocessor_fits": 20,
+          "units": 5
+        },
+        "tweedie": {
+          "compute_seconds": 53.1,
+          "estimator_fits": 185,
+          "failed_units": 0,
+          "preprocessor_fits": 0,
+          "units": 5
+        },
+        "two_part": {
+          "compute_seconds": 16.5,
+          "estimator_fits": 115,
+          "failed_units": 0,
+          "preprocessor_fits": 20,
+          "units": 5
+        }
+      },
+      "outer_folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "preprocessor_fits": 60,
+      "units": 20,
+      "units_with_receipt": 20
+    }
+  },
+  "wall_seconds_logged_invocations_total": 2785.7
+}

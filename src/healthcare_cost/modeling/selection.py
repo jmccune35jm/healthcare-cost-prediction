@@ -1,16 +1,21 @@
 """Deterministic selection rules (hyperparameters and families).
 
-Score: the pooled inner-validation **equal-panel MSE**, i.e. the mean over panels of
-the panel MSE computed on *all* inner-validation observations pooled over the inner
-folds (never a mean of fold RMSEs).  Selection on MSE is identical to selection on
-RMSE (monotone) and avoids a square root inside the tie tolerance.
+Score (amendment 002, R1): the **person-pooled inner-validation MSE**, i.e. the sum of
+all squared inner-validation errors divided by the total number of inner-validation
+observations, pooled over the three inner folds and both panels (never a mean of fold
+or panel RMSEs).  This aligns selection with estimand A and the primary pooled RMSE,
+which is the square root of the same quantity.  Selection on MSE equals selection on
+RMSE (monotone) and avoids a square root inside the tie tolerance.  The panel MSEs
+(whose mean is the equal-panel MSE) are returned as secondary diagnostics and never
+used for selection.
 
-Tie rule: every candidate whose score is within ``TIE_RELATIVE_TOLERANCE`` (relative to
-the best score) of the best is tied; the tied candidate that comes first in the
-simplicity order wins (for configurations, the order of the grid, simplest first; for
-families, ``spec.FAMILY_SIMPLICITY_ORDER``).  Hyperparameter selection (within one
-family) and family selection (across families) are separate calls and never share
-scores across different outer folds.
+Tie rule: with best score ``s*``, a candidate is tied when ``score <= s* (1 + tol)``
+(``tol`` = ``TIE_RELATIVE_TOLERANCE`` = 1e-6; a best score of exactly zero admits only
+exact ties).  The tied candidate that comes first in the simplicity order wins (for
+configurations, the order of the grid, simplest first; for families,
+``spec.FAMILY_SIMPLICITY_ORDER``).  Hyperparameter selection (within one family) and
+family selection (across families) are separate calls and never share scores across
+different outer folds.
 """
 
 from __future__ import annotations
@@ -21,7 +26,7 @@ from collections.abc import Mapping, Sequence
 import numpy as np
 
 from healthcare_cost.modeling import spec
-from healthcare_cost.modeling.metrics import mse_by_panel, pooled_mse
+from healthcare_cost.modeling.metrics import mse_by_panel, person_pooled_mse
 
 
 class SelectionError(ValueError):
@@ -31,11 +36,15 @@ class SelectionError(ValueError):
 def pooled_inner_score(
     y: np.ndarray, pred_nonneg: np.ndarray, panel: np.ndarray
 ) -> tuple[float, dict[str, float]]:
-    """Equal-panel MSE of pooled inner-validation predictions (and its panel MSEs)."""
+    """Person-pooled MSE of the pooled inner-validation predictions.
+
+    Returns ``(score, panel_mses)``; the panel MSEs (secondary diagnostics, from which
+    the equal-panel MSE is their mean) are never used for selection.
+    """
     if not np.all(np.isfinite(pred_nonneg)):
         raise SelectionError("inner predictions must all be finite")
     panels = mse_by_panel(y, pred_nonneg, panel)
-    return pooled_mse(panels), panels
+    return person_pooled_mse(y, pred_nonneg), panels
 
 
 def pick(

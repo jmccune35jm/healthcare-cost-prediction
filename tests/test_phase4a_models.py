@@ -233,17 +233,29 @@ def py_mse(y, p):
     return sum((a - b) ** 2 for a, b in zip(y, p, strict=True)) / len(y)
 
 
-def test_pooled_rmse_is_not_the_mean_of_panel_rmse_and_equal_panel_weighted() -> None:
+def test_primary_rmse_is_person_pooled_and_distinct_from_equal_panel_and_mean_of_rmses() -> (
+    None
+):
     y = np.array([0.0, 10.0, 0.0, 100.0, 0.0, 50.0])
     p = np.array([0.0, 0.0, 0.0, 0.0, 10.0, 10.0])
     panel = np.array(["A", "A", "B", "B", "B", "B"])
     mse = metrics.mse_by_panel(y, p, panel)
     assert mse["A"] == py_mse([0.0, 10.0], [0.0, 0.0])
     assert mse["B"] == py_mse([0.0, 100.0, 0.0, 50.0], [0.0, 0.0, 10.0, 10.0])
-    pooled = metrics.pooled_rmse(mse)
-    assert math.isclose(pooled, math.sqrt((mse["A"] + mse["B"]) / 2))
-    assert not math.isclose(pooled, (math.sqrt(mse["A"]) + math.sqrt(mse["B"])) / 2)
-    assert not math.isclose(pooled, math.sqrt(py_mse(y, p)))  # not person-pooled
+    person = metrics.person_pooled_rmse(y, p)
+    assert math.isclose(person, math.sqrt(py_mse(y, p)))
+    equal = metrics.equal_panel_rmse(mse)
+    assert math.isclose(equal, math.sqrt((mse["A"] + mse["B"]) / 2))
+    mean_of_rmse = (math.sqrt(mse["A"]) + math.sqrt(mse["B"])) / 2
+    assert not math.isclose(person, equal)
+    assert not math.isclose(equal, mean_of_rmse)
+    assert not math.isclose(person, mean_of_rmse)
+    ev = metrics.evaluate_predictions(y, np.maximum(p, 0), panel)
+    assert math.isclose(ev["pooled"]["rmse"], person)
+    assert math.isclose(ev["equal_panel"]["rmse"], equal)
+    assert math.isclose(
+        ev["equal_panel"]["mean_of_panel_rmse_not_pooled"], mean_of_rmse
+    )
 
 
 def test_tweedie_deviance_matches_independent_implementations() -> None:

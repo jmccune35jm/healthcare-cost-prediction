@@ -32,6 +32,7 @@ from typing import Any, Final
 
 from healthcare_cost.data import specification as spec_mod
 from healthcare_cost.data.access import AccessPolicy, SealedHoldoutError
+from healthcare_cost.governance import amendment_002 as a2
 from healthcare_cost.governance import amendment_approval as aa
 from healthcare_cost.governance import spec_integrity as si
 from healthcare_cost.modeling import budget, spec
@@ -42,7 +43,26 @@ BENCHMARK_REPORT: Final = "reports/model_pipeline_benchmark.json"
 PROTOCOL_ID: Final = "model-development-protocol-v1"
 PROTOCOL_TAG: Final = "model-development-protocol-v1"
 LOCK_DATE: Final = "2026-12-04"
-CODE_GLOB: Final = "src/healthcare_cost/modeling/*.py"
+#: modules that *define the statistical procedure*; their hashes form the code digest
+#: of the protocol.  The executor layer (``loader``, ``guard``, ``run``, ``execute``,
+#: evaluation, report, preflight, the protocol and synthetic-validation tooling) is
+#: deliberately outside this list: it moves data into and results out of the frozen
+#: procedure and may be revised without changing it, but an executor change that needs
+#: a change in these modules is a protocol change and requires review.
+FROZEN_PROCEDURE_MODULES: Final = (
+    "artifacts",
+    "assemble",
+    "cv",
+    "data",
+    "estimators",
+    "hypotheses",
+    "metrics",
+    "preprocess",
+    "runner",
+    "selection",
+    "spec",
+)
+CODE_DIR: Final = "src/healthcare_cost/modeling"
 LOCK_FILES: Final = (
     "requirements.lock",
     "requirements-phase3.lock",
@@ -53,8 +73,10 @@ VOLATILE_SECTIONS: Final = ("code_reference", "synthetic_validation", "budget")
 LIBRARIES: Final = ("numpy", "pandas", "scipy", "scikit-learn", "statsmodels")
 
 PROHIBITIONS: Final = (
-    "fitting any model on real MEPS records during Phase 4A",
-    "empirical hyperparameter search in Phase 4A",
+    "fitting any model on real MEPS records except through the guarded Phase 4B executor on HC-244 and HC-252 after this protocol is frozen and authorized",
+    "changing a grid, fold, roster, objective or metric after observing empirical performance",
+    "final holdout evaluation, final-model freezing for the holdout, or any holdout feature pipeline",
+    "formal calibration development or calibrators",
     "portfolio or aggregate-risk simulation",
     "any access to HC-257 (extract, parse, inspect, summarize) or a holdout feature pipeline",
     "winsorizing, trimming or capping any outcome, predictor or prediction",
@@ -87,9 +109,9 @@ PREPROCESSING: Final[dict[str, Any]] = {
     "constant_features": "columns constant in the training rows are dropped and listed",
     "deterministic_column_order": "feature-policy order (sorted harmonized names); within a variable: value, structural indicator, missing indicator, one-hot levels sorted numerically then M then S, log1p",
     "accounting_redundancy": {
-        "known_identities": "TOTEXPY1 equals the sum of the ten service-type expenditures exactly; the eight registered payment sources sum to TOTEXPY1 within rounding (not an exact dependency)",
+        "known_identities": "TOTEXPY1 equals the sum of the ten service-type expenditures exactly; the registered payment sources agree with TOTEXPY1 only approximately (a small nonzero residual in a minority of person-years, never 5 dollars or more); the ten- and eight-source forms are the same residual; the cause is unresolved (rounding is a possible but unestablished explanation); official expenditure values are used unchanged and the sources are never treated as an exact dependency",
         "linear_and_glm_rule": f"sequential Gram-Schmidt on the standardized design in a fixed priority order (accounting totals {list(spec.REDUNDANCY_LAST)} last); a column is dropped when at most {spec.REDUNDANCY_TOLERANCE:g} of its variance is unexplained by accepted columns",
-        "information_retained": "dropping an exactly redundant column removes no information from the linear span; near-redundant payment sources are retained (rounding information) and handled by the least-squares minimum-norm / ridge / penalized solvers",
+        "information_retained": "dropping an exactly redundant column removes no information from the linear span; near-redundant payment sources are retained (they carry the unexplained residual) and handled by the least-squares minimum-norm / ridge / penalized solvers",
         "tree_rule": "no pruning: exact dependence does not harm axis-aligned trees and an accounting total is a useful single split variable",
     },
     "transformations": "log1p only for nonnegative dollar (and, for the log-link kind, count) predictors, applied without any evaluation-fold information; no outcome transformation of any kind",
@@ -106,9 +128,9 @@ SAFEGUARDS: Final[dict[str, Any]] = {
     "degenerate_classes": f"logistic part needs at least {spec.MIN_CLASS_COUNT} zeros and {spec.MIN_CLASS_COUNT} positives; Gamma part needs at least {spec.MIN_POSITIVE_COUNT} positives",
     "unregularized_gamma": "alpha = 0 is a candidate; if it fails under the rules above it is excluded and recorded (not tuned around)",
     "ols_rank_deficiency": f"minimum-norm least squares (numpy gelsd, rcond {spec.RANK_RCOND:g}); rank and condition number recorded; not a failure",
-    "configuration_failure_policy": "a configuration that fails in any inner fold is excluded from selection in that entire outer fold (identical treatment of all three inner folds)",
+    "configuration_failure_policy": "a configuration that fails in any inner fold is excluded from selection within that outer-training partition only (identical treatment of all three inner folds)",
     "refit_failure_policy": "if the selected configuration fails to refit on the full outer-training set, the next configuration in the same deterministic ranking is used and the fallback is recorded; if none succeeds the family-fold FAILED",
-    "family_failure_policy": "a family that FAILED in any outer fold is removed from every procedure roster in all folds (roster identical across folds) and recorded; OLS failing is a procedure failure; failed predictions are never replaced by the historical mean",
+    "family_failure_policy": "per outer-training partition: a multi-family procedure selects among the families that are valid in that fold (a failure in one fold never changes the roster of another fold); a standalone family without valid predictions for every eligible observation is labelled INCOMPLETE and no primary score is computed on a subset; a procedure with no valid family in some fold is incomplete; if an entire required hypothesis-comparison procedure fails the comparison is reported as incomplete (or the run stops); failed predictions are never replaced by the historical mean; every failure and fallback is recorded",
     "tolerances": {
         "selection_tie_relative": spec.TIE_RELATIVE_TOLERANCE,
         "repeat_run_relative": spec.RELATIVE_REPRODUCIBILITY_TOLERANCE,
@@ -117,8 +139,8 @@ SAFEGUARDS: Final[dict[str, Any]] = {
 }
 
 SELECTION: Final[dict[str, Any]] = {
-    "score": "pooled inner-validation equal-panel MSE: mean over panels of the panel MSE computed on all inner-validation observations pooled over the three inner folds (not a mean of fold RMSEs); selection on MSE equals selection on RMSE",
-    "tie_rule": f"candidates within a relative {spec.TIE_RELATIVE_TOLERANCE:g} of the best score are tied; the simplest wins",
+    "score": "PERSON-POOLED inner-validation MSE (amendment 002, R1): the sum of all squared inner-validation errors divided by the total number of inner-validation observations, pooled over the three inner folds and both panels (never a mean of fold or panel RMSEs); selection on MSE equals selection on RMSE; the equal-panel MSE and the panel MSEs are secondary diagnostics and never used for selection",
+    "tie_rule": f"with best score s*, a candidate is tied when score <= s* (1 + {spec.TIE_RELATIVE_TOLERANCE:g}) (relative tolerance; a best score of exactly 0 admits only exact ties); among tied candidates the simplest wins (configuration order of the grid, then the family simplicity order)",
     "configuration_order_simplest_first": {
         f: [c.id for c in spec.GRIDS[f]] for f in spec.GRIDS
     },
@@ -130,52 +152,53 @@ SELECTION: Final[dict[str, Any]] = {
 }
 
 HYPOTHESES: Final[dict[str, Any]] = {
-    "common": "descriptive development-CV contrasts only; positive difference favours the candidate; no p-value, no naive t test, no confirmatory claim",
+    "common": "descriptive development-CV contrasts only; positive difference favours the candidate; no p-value, no naive t test, no confirmatory claim; the primary contrast is the person-pooled RMSE difference, with equal-panel RMSE, MAE, signed bias, ranking (Spearman, capture) differences, panel-specific differences and per-outer-fold directions alongside; an incomplete prediction set is never contrasted",
     "H1": {
-        "candidate": "procedure 'traditional' under the primary policy (54 variables)",
-        "comparator": "the same procedure, selected independently inside each training partition, under no_prior_year_expenditure (35 variables: all 19 expenditure-derived variables removed, utilization counts retained)",
+        "definition": "amendment 002 U4: independent nested selection of the same predefined traditional procedure (roster: OLS, Tweedie GLM, two-part model; hyperparameters and family selected inside each training partition) under the 54-variable primary policy (candidate) and the 35-variable no_prior_year_expenditure policy (comparator; all 19 expenditure-derived variables removed, utilization counts retained), on identical evaluation observations and household folds",
+        "interpretation": "incremental predictive value of access to expenditure information under this procedure; not a causal feature-effect analysis",
         "contrast": "MSE(reduced) - MSE(primary) on identical outer evaluation rows",
-        "variant_frozen_wording": "reduced policy forced to the model class the primary procedure chose in the same outer fold, hyperparameters tuned independently",
+        "descriptive_sensitivity": "same-model-class comparison: the reduced policy refitted in the family selected under the primary policy in each fold, hyperparameters re-selected on training data only",
     },
     "H2": {
         "candidate": "procedure 'actuarial' (Tweedie or two-part Gamma; family and hyperparameters nested)",
         "comparator": "frozen M1 (OLS), the predefined linear comparator (ridge is descriptive only and does not replace it)",
         "contrast": "MSE(OLS) - MSE(actuarial)",
+        "standalone": "two-part and Tweedie standalone and ridge are reported descriptively against OLS",
     },
     "H3": {
-        "candidate": "procedure 'nonlinear' (HGB or random forest; family and hyperparameters nested)",
-        "comparator": "procedure 'actuarial' (nested)",
+        "definition": "amendment 002 U1: nested-selected nonlinear procedure (HGB, random forest) against nested-selected actuarial procedure (Tweedie, two-part); both selection levels inside the training partition",
         "contrast": "MSE(actuarial) - MSE(nonlinear)",
-        "variant_frozen_wording": "frozen M4 (HGB alone) against the traditional winner (procedure 'traditional')",
+        "descriptive_sensitivity": "original frozen wording: frozen M4 (HGB alone) against the traditional winner (procedure 'traditional')",
+        "status": "no confirmatory claim from development cross-validation",
     },
     "H4": {
-        "candidate": "ranking by the procedure 'overall' conditional mean (all five families, nested)",
+        "candidate": "ranking by the procedure 'overall' conditional mean (all five selection families, nested)",
         "comparator": "ranking by prior-year expenditure TOTEXPY1 (frozen M0 history ranking)",
         "metric": "share of realized TOTEXPY2 captured by the top k = ceil(f n) persons; f = 5% primary, 1% and 10% sensitivities; ties by ascending original index",
-        "references": "perfect hindsight and random expectation (k/n) are reported; capture results never alter RMSE-based selection",
+        "references": "exact capacity, captured dollars and share of total, absolute percentage-point and relative improvement, random expectation with actual k/n, perfect hindsight and the fraction of hindsight achieved; pooled and panel-specific; capacity is never optimized and the overall model is never selected on capture; descriptive, no savings interpretation",
     },
     "H5": "descriptive aggregate relative error and observed/expected ratio per panel; no test",
 }
 
 METRICS: Final[dict[str, Any]] = {
-    "primary": "pooled RMSE in constant 2024 dollars = sqrt(mean over panels of panel MSE)",
+    "primary": "person-pooled RMSE in constant 2024 dollars = sqrt(sum of squared errors over all evaluated persons / number of evaluated persons) (amendment 002 R1)",
     "secondary": [
-        "MSE",
-        "MAE (equal-panel mean of panel MAEs)",
-        "signed bias",
-        "aggregate relative error and observed/expected ratio (panel-specific and person-pooled)",
+        "person-pooled MSE, MAE and mean signed error",
+        "equal-panel MSE and RMSE (square root of the mean of panel MSEs; the mean of panel RMSEs is never reported as a pooled RMSE) and equal-panel MAE and bias",
+        "aggregate relative error and observed/expected ratio (person-pooled and panel-specific)",
         f"common-power Tweedie deviance, power {spec.DEVIANCE_POWER}, predictions floored at ${spec.DEVIANCE_PREDICTION_FLOOR:g} (constant 2024) in the deviance only; never used for RMSE, selection or cross-power comparison",
         "Spearman rank correlation (person-pooled and by panel)",
         "capture of realized spending at 5% (primary), 1% and 10% with perfect-hindsight and random-expectation bounds",
     ],
-    "two_part_diagnostics": "Brier score, probability calibration bins, positive-severity error (formal calibration reserved for Phase 5)",
+    "two_part_diagnostics": "positive prevalence, Brier score and its constant-prevalence baseline, equal-count probability calibration summaries, positive-severity RMSE/MAE/bias (Gamma part fitted to positives only), unconditional RMSE and bias, and verification of the identity E = p x severity (formal calibration, calibrators and severity distributions are reserved for Phase 5)",
     "pooling_rule": "pooled and panel-specific values are always both reported; a mean of fold RMSEs is never reported as pooled RMSE",
-    "weighted_evaluation": "sensitivity F: weighted (LONGWT) and unweighted metrics on the same primary B/C rows; descriptive",
+    "weighted_evaluation": "sensitivity F: weighted (LONGWT) and unweighted metrics on the same amended primary B/C rows (A and ALL5RDS == 1); equal-panel weighted aggregation is the headline, the composite weighted total is secondary; no weighted refit; no variance estimate",
     "high_cost": {
         "fixed_thresholds_constant_2024": list(spec_mod.ATTACHMENTS_CONSTANT_2024),
         "inclusive_rule": ">=",
         "percentile": "lower empirical 95th percentile computed from the corresponding outer-training partition only (never the EDA development percentile)",
         "use": "predicted conditional means are descriptive ranking scores, not exceedance probabilities; no dedicated classifiers",
+        "reported": "event counts, ROC-AUC, average precision, precision and recall at the prespecified capacities (top 1/5/10%) and prevalence baselines; fixed-threshold pooled metrics are distinguished from fold-specific event definitions; small cells suppressed",
     },
 }
 
@@ -193,59 +216,87 @@ RECONCILIATION: Final[list[dict[str, Any]]] = [
         "id": "U1",
         "topic": "H3 candidate and comparator",
         "frozen_text": "candidate M4 (one gradient-boosting family); comparator the traditional winner (best of M1, M2, M3)",
-        "protocol_text": "candidate: nested-selected nonlinear (HGB or RF); comparator: nested-selected actuarial (Tweedie or two-part); the frozen wording is reported as a variant",
+        "protocol_text": "candidate: nested-selected nonlinear (HGB or RF); comparator: nested-selected actuarial (Tweedie or two-part), both selection levels inside the training partition; the frozen wording is a descriptive sensitivity; the confirmatory family is not expanded",
         "approval_required": "amendment 002",
-        "blocks_freeze": True,
+        "resolution": "APPROVED in amendment 002 (U1)",
+        "blocks_freeze": False,
     },
     {
         "id": "U2",
         "topic": "Tweedie power selection",
         "frozen_text": "power chosen on development CV deviance; one common power reused for all comparisons",
-        "protocol_text": "power is a hyperparameter selected jointly with alpha on inner-validation RMSE (MSE); no cross-power deviance comparison; common evaluation deviance power 1.5",
+        "protocol_text": "power is a hyperparameter selected jointly with alpha (12-configuration grid) on person-pooled inner-validation MSE; deviance uses the common evaluation power 1.5 with a $1 prediction floor in the deviance only (never RMSE or primary predictions); the fitting power is not an independently validated distributional parameter",
         "approval_required": "amendment 002",
-        "blocks_freeze": True,
+        "resolution": "APPROVED in amendment 002 (U2)",
+        "blocks_freeze": False,
     },
     {
         "id": "U3",
         "topic": "candidate model families",
         "frozen_text": "M0-M4 only (M4: one gradient-boosting family)",
-        "protocol_text": "adds RandomForestRegressor to the nonlinear roster and ridge as a descriptive linear benchmark (outside every selection set)",
+        "protocol_text": "adds RandomForestRegressor (eligible for the nonlinear and overall rosters) and ridge as a descriptive linear benchmark (outside every selection roster); OLS remains the H2 comparator",
         "approval_required": "amendment 002",
-        "blocks_freeze": True,
+        "resolution": "APPROVED in amendment 002 (U3)",
+        "blocks_freeze": False,
     },
     {
         "id": "U4",
         "topic": "H1 operationalization",
         "frozen_text": "the same model class fitted with the reduced policy",
-        "protocol_text": "same selection procedure run independently under the reduced policy; the frozen wording is reported as a variant",
+        "protocol_text": "the same predefined traditional selection procedure run independently under the 54- and 35-variable policies on identical observations and folds (incremental predictive value of access to expenditure information, not causal); the same-class comparison is a descriptive sensitivity",
         "approval_required": "amendment 002",
-        "blocks_freeze": True,
+        "resolution": "APPROVED in amendment 002 (U4)",
+        "blocks_freeze": False,
     },
     {
         "id": "U5",
         "topic": "preprocessing refinement",
         "frozen_text": "reserved codes recoded to missing plus a missing-indicator, fitted in training folds",
         "protocol_text": "structural and ordinary missingness kept distinct; log1p-only dollar/count inputs for log-link models; deterministic redundancy pruning",
-        "approval_required": "clarification recorded; approval requested but not blocking",
+        "approval_required": "clarification recorded; not blocking",
+        "resolution": "disclosed in this protocol (implementation refinement within the frozen intent)",
         "blocks_freeze": False,
     },
     {
         "id": "U6",
         "topic": "temporal sensitivity inner-fold seed",
         "frozen_text": "inner seed rule defined for outer folds 0-4 only",
-        "protocol_text": f"sensitivity B uses protocol-defined inner seed {spec.TEMPORAL_INNER_FOLD_SEED}",
-        "approval_required": "none (new seed in an unused range); disclosed",
+        "protocol_text": f"sensitivity B uses protocol-defined inner seed {spec.TEMPORAL_INNER_FOLD_SEED}; the full-development selection uses the frozen rule with outer index {spec.FULL_DEVELOPMENT_OUTER} (seed base + 5)",
+        "approval_required": "none (new seeds in an unused range); disclosed",
+        "resolution": "disclosed",
         "blocks_freeze": False,
     },
     {
         "id": "U7",
         "topic": "Phase 3 interpretation text (accounting identity)",
         "frozen_text": "Phase 3 prose: total equals the sum of eight sources 'within one dollar for every person'",
-        "protocol_text": "in cohort A about 20% of person-years have a nonzero payment-source residual and about 2% fall outside +-1 dollar (none reaches 5 dollars); the ten- and eight-source identities are the same residual; clarified in docs/phase4a_eda_reconciliation.md without editing frozen EDA outputs",
-        "approval_required": "amendment of the EDA prose only if a correction is wanted",
+        "protocol_text": "in cohort A about 20% of person-years have a nonzero payment-source residual and about 2% fall outside +-1 dollar (none reaches 5 dollars); the ten- and eight-source identities are the same residual; the cause of the residual is unresolved (rounding is a possible but unestablished explanation); official expenditure values are unchanged; clarified in docs/phase4a_eda_reconciliation.md (revised in Phase 4B) without editing frozen EDA outputs",
+        "approval_required": "accepted in amendment 002 (R2)",
+        "resolution": "ACCEPTED in amendment 002 (R2)",
         "blocks_freeze": False,
     },
 ]
+
+EVALUATION_PLAN: Final[dict[str, Any]] = {
+    "status": "descriptive development-only diagnostics computed from stored honest out-of-fold predictions; no refit, no correction fitted, no prediction altered",
+    "high_cost": "thresholds $25k/$50k/$100k (constant 2024) and the training-fold lower empirical 95th percentile; counts, ROC-AUC, average precision, precision/recall at top 1/5/10% capacity, prevalence baselines; conditional means are ranking scores, not probabilities",
+    "expenditure_calibration": "mean predicted vs observed, observed/expected ratios, groups by prespecified predicted-expenditure bins (equal-count deciles of the prediction), aggregate bias; error by observed range and by prior-year range reported separately from calibration by predicted values; aggregate bins and small-cell suppression (cells below 11 persons suppressed); no calibrator",
+    "fairness_audit": "audit-only variables stratify aggregate evaluation only (group RMSE, MAE, mean signed error, observed/expected, high-cost ranking where the event count allows) under the small-cell policy and a minimum group size of 100 persons; no discrimination, causal or regulatory claim; audit variables never enter fitting or selection",
+    "interpretability": "linear/GLM coefficient stability (sign agreement and rank correlation across outer folds), design rank and condition number, regularization and convergence summaries; tree impurity importance (not predictive contribution); optional bounded permutation importance on evaluation partitions grouped by original variable (primary scenario, RF/HGB selected configuration, one repeat, deterministic seed) which may be deferred for budget; importances are not used for feature selection and are not causal",
+    "survey_weighted": "see metrics.weighted_evaluation",
+    "reports": "aggregates only; 12 disclosure-reviewed figures; no raw records, identifiers, person-level scatter, predictions, fold assignments or serialized models",
+}
+
+EXECUTION_LAYER: Final[dict[str, Any]] = {
+    "frozen_procedure_modules": list(FROZEN_PROCEDURE_MODULES),
+    "outside_the_frozen_digest": "loader, guard, preflight, run, execute and evaluation/report modules, the protocol builder and the synthetic-validation tooling: they move data into and results out of the frozen procedure; a change that would alter the procedure is a protocol change",
+    "restricted_roster_scenarios": list(spec.RESTRICTED_ROSTER_SCENARIOS),
+    "restricted_roster_excludes": list(spec.RESTRICTED_ROSTER_EXCLUDES),
+    "restricted_roster_rule": "sensitivities that exclude random forest are labelled restricted and compared only with the primary result restricted alike (assembled from the stored primary units at no refit cost); never a full-roster comparison",
+    "authorized_sources": ["HC-244", "HC-252"],
+    "prohibited_sources": ["HC-257"],
+    "authorization": "configs/phase4b_authorization.json names this protocol's digest; the guard refuses without it",
+}
 
 ARTIFACTS: Final[dict[str, Any]] = {
     "location": "artifacts/model_runs/<run_id>/<scenario>/outer<k>/<family>/ (git-ignored)",
@@ -292,7 +343,7 @@ def _sha256_file(path: Path) -> str:
 
 
 def code_files(root: Path) -> list[Path]:
-    return sorted(root.glob(CODE_GLOB))
+    return [root / CODE_DIR / f"{m}.py" for m in FROZEN_PROCEDURE_MODULES]
 
 
 def modeling_code_digest(root: Path) -> tuple[str, dict[str, str]]:
@@ -330,10 +381,10 @@ def _families_section() -> dict[str, Any]:
             "selection_roles": [p for p, r in spec.PROCEDURES.items() if family in r],
         }
     out["two_part"]["joint_grid_note"] = (
-        "logistic C x Gamma alpha = 12 joint configurations tuned on unconditional RMSE; a logistic fit depends only on C and a Gamma fit only on alpha, so seven component fits give all 12 predictions"
+        "logistic C x Gamma alpha = 12 joint configurations tuned on the person-pooled unconditional inner-validation MSE; a logistic fit depends only on C and a Gamma fit only on alpha, so seven component fits give all 12 predictions"
     )
     out["tweedie"]["power_note"] = (
-        "powers 1.1/1.5/1.9 are tuned jointly with alpha on validation RMSE; deviances are not compared across powers; common evaluation-deviance power is 1.5"
+        "powers 1.1/1.5/1.9 are tuned jointly with alpha on person-pooled inner-validation MSE; deviances are not compared across powers; common evaluation-deviance power is 1.5"
     )
     out["hgb"]["loss_note"] = (
         "squared_error and poisson (log link; nonnegative-mean compatible and valid with zeros); gamma loss is not used because it requires positive outcomes"
@@ -404,6 +455,7 @@ def _synthetic_section(root: Path) -> dict[str, Any]:
 def build_protocol(root: Path) -> dict[str, Any]:
     """Assemble the PROPOSED protocol from the code's constants and committed records."""
     approved = _read(root, aa.APPROVED_PATH)
+    amendment_002 = _read(root, a2.APPROVED_PATH)
     p3 = _read(root, "configs/exploratory_analysis_protocol.json")
     digest, hashes = modeling_code_digest(root)
     unresolved = [r["id"] for r in RECONCILIATION if r["blocks_freeze"]]
@@ -412,7 +464,7 @@ def build_protocol(root: Path) -> dict[str, Any]:
         "protocol_id": PROTOCOL_ID,
         "schema_version": 1,
         "status": "PROPOSED",
-        "phase": "4A",
+        "phase": "4B",
         "date": LOCK_DATE,
         "parent": {
             "research_specification_digest_sha256": si.FROZEN_V1_DIGEST,
@@ -421,6 +473,11 @@ def build_protocol(root: Path) -> dict[str, Any]:
                 "amendment_digest_sha256"
             ],
             "amendment_001_tag": aa.AMENDMENT_TAG,
+            "amendment_002_digest_sha256": amendment_002["integrity"][
+                "amendment_digest_sha256"
+            ],
+            "amendment_002_tag": a2.AMENDMENT_TAG,
+            "phase4a_proposed_protocol_digest_sha256": a2.PROPOSED_PROTOCOL_DIGEST,
             "exploratory_protocol_digest_sha256": p3["integrity"][
                 "protocol_digest_sha256"
             ],
@@ -429,8 +486,8 @@ def build_protocol(root: Path) -> dict[str, Any]:
         "lock_files": {name: _sha256_file(root / name) for name in LOCK_FILES},
         "libraries": {lib: metadata.version(lib) for lib in LIBRARIES},
         "authorized_scope": {
-            "phase_4a": "synthetic-data implementation and validation only",
-            "phase_4b": "development-panel (HC-244, HC-252) fitting after protocol freeze and a separate human authorization file naming the protocol digest",
+            "phase_4a": "synthetic-data implementation and validation only (completed)",
+            "phase_4b": "development-panel (HC-244, HC-252) fitting after this protocol is frozen and a separate authorization file naming its digest (configs/phase4b_authorization.json); development-only; no final holdout evaluation, predictive-distribution fitting, formal calibration development or portfolio simulation",
             "holdout": "HC-257 stays sealed; no holdout feature pipeline exists; access is default-deny",
         },
         "prohibited": list(PROHIBITIONS),
@@ -449,7 +506,8 @@ def build_protocol(root: Path) -> dict[str, Any]:
             "outer": f"{spec.N_OUTER_FOLDS} household-grouped folds; SHA-256 of 'seed|n_folds|Pnn:DUID' mod 5, seed {spec.OUTER_FOLD_SEED}; identical for every procedure; no stratification",
             "inner": f"{spec.N_INNER_FOLDS} folds by the same rule on the outer-training households, seed {spec.INNER_FOLD_SEED_BASE} + outer fold",
             "psu_grouped_sensitivity": "shared (VARSTR, VARPSU) cells hashed with the PSU fold seed; households checked to nest",
-            "temporal_sensitivity": "train and select on Panel 26 only (inner folds by household, protocol seed), evaluate once on Panel 27",
+            "temporal_sensitivity": "train, preprocess, tune and select on Panel 26 only (inner folds by household, protocol seed) with the complete applicable primary selection roster including random forest; evaluate on Panel 27; no Panel 27 outcome influences any decision; reported separately and not called strictly non-overlapping calendar-period",
+            "full_development_selection": f"after nested evaluation the frozen selection is run on the full development population with training-only internal folds (inner seed base + {spec.FULL_DEVELOPMENT_OUTER}); refit predictions are in-sample, kept git-ignored and never reported as out-of-sample",
             "per_outer_fold": [
                 "restrict to outer-training households",
                 "build inner folds",
@@ -466,6 +524,8 @@ def build_protocol(root: Path) -> dict[str, Any]:
         "hypotheses": HYPOTHESES,
         "metrics": METRICS,
         "inference": INFERENCE,
+        "evaluation_plan": EVALUATION_PLAN,
+        "execution_layer": EXECUTION_LAYER,
         "sensitivities": _sensitivities_section(),
         "budget": _budget_section(root),
         "artifacts": ARTIFACTS,
@@ -520,6 +580,9 @@ def verify_protocol(
     amend_report = aa.verify_approved_amendment(root)
     if not amend_report.ok:
         problems.append("amendment 001 does not verify")
+    a2_report = a2.verify_amendment(root)
+    if not a2_report.ok:
+        problems.append("amendment 002 does not verify")
     parent = doc.get("parent", {})
     if parent.get("research_specification_digest_sha256") != si.FROZEN_V1_DIGEST:
         problems.append("specification digest differs from the pinned frozen digest")
@@ -529,6 +592,11 @@ def verify_protocol(
         != approved["integrity"]["amendment_digest_sha256"]
     ):
         problems.append("amendment 001 digest differs from the approved record")
+    if (
+        parent.get("amendment_002_digest_sha256")
+        != _read(root, a2.APPROVED_PATH)["integrity"]["amendment_digest_sha256"]
+    ):
+        problems.append("amendment 002 digest differs from the approved record")
     for name in LOCK_FILES:
         if doc.get("lock_files", {}).get(name) != _sha256_file(root / name):
             problems.append(f"lock file {name} differs from the protocol record")
@@ -576,6 +644,9 @@ def verify_protocol(
         if warnings and any("differs from the code" in w for w in warnings):
             problems.append("code or reports changed since the freeze")
         if check_git:
+            a2_git = a2.verify_amendment(root, check_git=True)
+            if not a2_git.ok:
+                problems.append("amendment 002 tag verification failed")
             code, kind = _git(root, "cat-file", "-t", f"refs/tags/{PROTOCOL_TAG}")
             if code != 0 or kind.strip() != b"tag":
                 problems.append("annotated tag missing")

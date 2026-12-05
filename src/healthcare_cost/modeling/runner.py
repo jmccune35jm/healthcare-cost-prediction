@@ -169,11 +169,12 @@ class ScenarioPredictions:
 
     scenario: str
     splits: list[cv.OuterSplit]
-    families: dict[str, assemble.PredictionSet | None]
+    families: dict[str, assemble.PredictionSet]
     benchmarks: dict[str, assemble.PredictionSet]
-    procedures: dict[str, assemble.PredictionSet | None]
+    procedures: dict[str, assemble.PredictionSet]
     expected_rows: np.ndarray
     unit_summaries: list[dict[str, Any]]
+    roster_excluding: tuple[str, ...] = ()
 
 
 def assemble_scenario(
@@ -182,23 +183,35 @@ def assemble_scenario(
     scenario: str,
     scheme: str,
     units: Mapping[str, Mapping[int, cv.UnitResult]],
+    roster_excluding: Sequence[str] = (),
 ) -> ScenarioPredictions:
+    """Predictions of every family, benchmark and selection procedure of a scenario.
+
+    ``roster_excluding`` removes families from the *procedure* rosters only (used to
+    form the matched restricted-roster primary result from stored primary units, at no
+    refit cost); standalone family results are unaffected and every restricted
+    procedure carries ``restricted_roster_excluding`` so it can never be mistaken for
+    a full-roster result.
+    """
     splits = cv.outer_splits(data, scheme)
     expected = np.zeros(data.n, dtype=bool)
     for s in splits:
         expected[s.evaluation] = True
-    fam_sets: dict[str, assemble.PredictionSet | None] = {
+    fam_sets: dict[str, assemble.PredictionSet] = {
         f: assemble.family_prediction_set(f, u, splits, data.n)
         for f, u in units.items()
     }
-    procs: dict[str, assemble.PredictionSet | None] = {}
+    excluded = tuple(roster_excluding)
+    procs: dict[str, assemble.PredictionSet] = {}
     for name, roster in spec.PROCEDURES.items():
         # sensitivity scenarios run a prespecified, cost-based sub-roster; the roster
         # actually used is recorded on every procedure set (never chosen from results)
-        usable = tuple(f for f in roster if f in units)
+        usable = tuple(f for f in roster if f in units and f not in excluded)
         if not usable:
             continue
-        procs[name] = assemble.procedure_set(name, usable, fam_sets, splits, data.n)
+        ps = assemble.procedure_set(name, usable, fam_sets, splits, data.n)
+        ps.restricted_roster_excluding = excluded
+        procs[name] = ps
     return ScenarioPredictions(
         scenario=scenario,
         splits=splits,
@@ -207,4 +220,5 @@ def assemble_scenario(
         procedures=procs,
         expected_rows=expected,
         unit_summaries=[u.summary() for fam in units.values() for u in fam.values()],
+        roster_excluding=excluded,
     )

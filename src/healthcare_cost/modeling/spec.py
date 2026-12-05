@@ -21,6 +21,9 @@ INNER_FOLD_SEED_BASE: Final = 20261202010  # frozen: + outer fold index (0..4)
 MODEL_SEED: Final = 2026120204  # frozen model seed
 TEMPORAL_INNER_FOLD_SEED: Final = 20261202015  # protocol-defined (sensitivity B only)
 N_OUTER_FOLDS: Final = 5
+FULL_DEVELOPMENT_OUTER: Final = (
+    5  # pseudo outer index of the full-development selection
+)
 N_INNER_FOLDS: Final = 3
 MAX_WORKERS: Final = 2
 MAX_THREADS: Final = 2
@@ -28,7 +31,9 @@ MAX_CONFIGS_PER_FAMILY: Final = 12
 PLANNING_BUDGET_HOURS: Final = 2.0
 
 # ----------------------------------------------------------------- numerical policy
-TIE_RELATIVE_TOLERANCE: Final = 1e-6  # on the pooled inner-validation panel-MSE score
+TIE_RELATIVE_TOLERANCE: Final = (
+    1e-6  # relative, on the person-pooled inner-validation MSE
+)
 RANK_RCOND: Final = (
     1e-10  # OLS least-squares singular-value cutoff (standardized design)
 )
@@ -304,7 +309,7 @@ SCENARIO_PLAN: Final[tuple[dict[str, Any], ...]] = (
         "priority": 6,
         "kind": "tuned",
         "required": True,
-        "role": "sensitivity B (select and tune on Panel 26 only)",
+        "role": "sensitivity B: full primary roster (incl. random forest); every preprocessing, tuning and family-selection decision uses Panel 26 only; evaluated on Panel 27",
     },
     {
         "name": "demographic_sensitivity",
@@ -333,9 +338,27 @@ SCENARIO_PLAN: Final[tuple[dict[str, Any], ...]] = (
         "required": False,
         "role": "sensitivity G (optional; deferred first if the budget is exceeded)",
     },
+    {
+        "name": "full_development_selection",
+        "policy": "primary",
+        "fold_scheme": "full",
+        "priority": 10,
+        "kind": "tuned",
+        "required": True,
+        "role": "post-evaluation full-development selection (training-only inner folds, inner seed base + 5); refit predictions are in-sample, never out-of-sample estimates",
+    },
+    {
+        "name": "full_development_h1_reduced",
+        "policy": "no_prior_year_expenditure",
+        "fold_scheme": "full",
+        "priority": 11,
+        "kind": "tuned",
+        "required": True,
+        "role": "full-development selection of the H1-reduced traditional procedure",
+    },
 )
 
-FOLD_SCHEMES: Final = ("household", "psu", "temporal")
+FOLD_SCHEMES: Final = ("household", "psu", "temporal", "full")
 
 #: families fitted (and tuned) per scenario; fixed in advance from cost, not results
 SCENARIO_FAMILIES: Final[dict[str, tuple[str, ...]]] = {
@@ -343,11 +366,24 @@ SCENARIO_FAMILIES: Final[dict[str, tuple[str, ...]]] = {
     "h1_no_prior_year": H1_FAMILIES,
     "demographic_ablation": ("ols", "two_part", "tweedie", "hgb"),
     "psu_grouped": ("ols", "two_part", "tweedie", "hgb"),
-    "panel26_to_panel27": ("ols", "two_part", "tweedie", "hgb"),
+    "panel26_to_panel27": ("ols", "ridge", "two_part", "tweedie", "rf", "hgb"),
     "demographic_sensitivity": ("ols", "two_part", "tweedie", "hgb"),
     "condition_flag_sensitivity": ("ols", "two_part", "tweedie", "hgb"),
     "nominal_dollars": ("ols", "two_part", "tweedie", "hgb"),
+    "full_development_selection": ("ols", "ridge", "two_part", "tweedie", "rf", "hgb"),
+    "full_development_h1_reduced": H1_FAMILIES,
 }
+
+#: scenarios whose selection rosters exclude random forest (labelled restricted-roster;
+#: never a full-roster comparison); compared with the primary result restricted alike
+RESTRICTED_ROSTER_EXCLUDES: Final = ("rf",)
+RESTRICTED_ROSTER_SCENARIOS: Final = (
+    "demographic_ablation",
+    "psu_grouped",
+    "demographic_sensitivity",
+    "condition_flag_sensitivity",
+    "nominal_dollars",
+)
 
 
 def procedure_roster(name: str) -> tuple[str, ...]:

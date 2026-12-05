@@ -1,5 +1,17 @@
 # Phase 4A: reconciliation of two Phase 3 descriptive findings
 
+> **Revision note (Phase 4B, amendment 002 R2).** The first version of this page
+> asserted that the payment-source residual "is rounding". That causal statement is
+> withdrawn: it is not established. The frozen specification
+> (`docs/specification_freeze_v1.md`) deliberately says the cause is **unresolved**
+> and that rounding is not asserted. Rounding is at most a *possible* explanation
+> (MEPS publishes whole-dollar amounts, and the residual is small, concentrated at
+> -1, 0 and +1 dollars and never 5 dollars or more), but no documentary evidence or
+> demonstrated accounting mechanism is available here. The counts and shares below,
+> the identity of the ten- and eight-source residuals, and the modeling consequences
+> are unchanged. Official expenditure values are used as published. The original
+> text remains in git history (commit `361c8c7`).
+
 Status: clarification only. `reports/exploratory_analysis.json`, its Markdown and the
 Phase 3 figures are **not modified**. The numbers below come from
 `reports/phase4a_reconciliation.json`, produced by
@@ -19,10 +31,11 @@ the grouped `TOTOTH`). They looked like two different findings. They are one fin
   alike). The ten-source and eight-source residuals `TOTEXP - sum(sources)` are
   therefore *identical for every person* (0 persons differ, in all four panel-years).
   Reporting both only counted the same residual twice.
-* **The residual is rounding, not an accounting violation.** MEPS publishes every
-  amount rounded to whole dollars, separately for the total and for each source. The
-  residual of the payment-source identity is the accumulated rounding of up to ten
-  rounded terms.
+* **The payment-source residual is small, and its cause is unresolved.** MEPS
+  publishes every amount rounded to whole dollars, separately for the total and for
+  each source, so accumulated rounding of up to ten rounded terms is a *possible*
+  explanation; it has not been established, and no accounting violation or error has
+  been demonstrated either. The distribution of the residual is:
 
   | Panel / year | persons | residual exactly 0 | within 1 dollar | beyond 1 dollar | at least 4 dollars |
   |---|---|---|---|---|---|---|
@@ -37,15 +50,17 @@ the grouped `TOTOTH`). They looked like two different findings. They are one fin
   that total expenditure equals the sum of eight payment sources "within $1". That is
   not supported: about 2% of person-years are outside +-1 dollar (nearly all within
   +-3). Phase 3's own band tables use a $4 tolerance, which is consistent with these
-  results. The correct statement is: *exact for the ten service types
-  (`TOTEXPY1` identity), and within rounding (never 5 dollars or more here) for the
-  payment sources; the ten- and eight-source forms are the same identity.*
+  results. The supportable statement is: *exact for the ten service types
+  (`TOTEXPY1` identity); for the payment sources a small nonzero residual exists in a
+  minority of person-years (never 5 dollars or more here), its cause is unresolved
+  and rounding is only a possible explanation; the ten- and eight-source forms are
+  the same residual.*
 * **Consequence for modeling.** Two different dependencies exist among the primary
   year-1 predictors. (i) `TOTEXPY1` equals the sum of the ten year-1 service-type
   expenditures *exactly*; this is a true linear dependence, which the linear and
   log-link pipelines remove deterministically (Gram-Schmidt in a fixed priority order
   that drops the total last). (ii) The year-1 payment-source totals also sum to
-  `TOTEXPY1` only up to rounding (the residual above); this is near-collinearity, not
+  `TOTEXPY1` only approximately (the residual above, cause unresolved); this is near-collinearity, not
   exact dependence, so it is not pruned: OLS uses the minimum-norm least-squares
   solution (rank recorded), ridge shrinks it, and tree models are unaffected. Tree
   models keep the total, because exact dependence does not harm them.

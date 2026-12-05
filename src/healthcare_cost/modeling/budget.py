@@ -60,7 +60,7 @@ def scenario_fit_counts(
 
 
 def scenario_outer_folds(scheme: str) -> int:
-    return 1 if scheme == "temporal" else spec.N_OUTER_FOLDS
+    return 1 if scheme in ("temporal", "full") else spec.N_OUTER_FOLDS
 
 
 def plan_fit_counts() -> list[dict[str, Any]]:
@@ -145,8 +145,9 @@ def estimate_runtime(timings: Mapping[str, Any]) -> dict[str, Any]:
             continue
         fams = spec.SCENARIO_FAMILIES[sc["name"]]
         folds = scenario_outer_folds(sc["fold_scheme"])
-        # temporal training uses ~half of the rows; scale by the row ratio
-        scale = 0.5 if sc["fold_scheme"] == "temporal" else 1.0
+        # temporal training uses ~half of the rows and the full-development training
+        # partition is all rows (1.25x an outer-training partition): scale by row ratio
+        scale = {"temporal": 0.5, "full": 1.25}.get(sc["fold_scheme"], 1.0)
         missing = [f for f in fams if f not in per_family]
         if missing:
             raise ValueError(f"no timing for families {missing}")

@@ -25,7 +25,7 @@ from healthcare_cost.modeling import (
     spec,
 )
 from healthcare_cost.modeling import run as run_cli
-from healthcare_cost.modeling.data import load_model_data
+from healthcare_cost.modeling.loader import load_model_data
 from phase4a_helpers import ROOT, load_registry, shrink_grids, small_data
 
 
@@ -233,9 +233,9 @@ def test_holdout_is_default_deny_and_dev_data_requires_dev_sources() -> None:
     d = small_data((120, 140))
     bad = replace(d, panel=np.where(d.panel == "HC-252", "HC-257", d.panel))
     assert "HC-257" in set(bad.panel)  # the in-memory table cannot hide it ...
-    from healthcare_cost.modeling import data as data_mod
+    from healthcare_cost.modeling import loader as loader_mod
 
-    assert set(data_mod.DEV_SOURCES) == {"HC-244", "HC-252"}
+    assert set(loader_mod.DEV_SOURCES) == {"HC-244", "HC-252"}
 
 
 def test_no_holdout_extraction_and_no_modeling_code_reads_it() -> None:
@@ -250,6 +250,8 @@ def test_no_holdout_extraction_and_no_modeling_code_reads_it() -> None:
             "guard.py",
             "protocol.py",
             "data.py",
+            "loader.py",
+            "preflight.py",
             "spec.py",
             "synthetic.py",
             "run.py",
@@ -293,13 +295,22 @@ def test_phase4_install_procedure_is_documented_once() -> None:
 
 
 # ----------------------------------------------------------------- protocol governance
-def test_committed_protocol_verifies_and_is_proposed_with_blocking_decisions() -> None:
+def test_committed_protocol_verifies_and_is_frozen_with_every_decision_resolved() -> (
+    None
+):
     rep = protocol.verify_protocol(ROOT)
     assert rep["problems"] == [], rep
     doc = json.loads((ROOT / protocol.PROTOCOL_PATH).read_text())
-    assert doc["status"] == "PROPOSED" and doc["unresolved_decisions"]
+    assert doc["status"] == "FROZEN"
+    assert doc["unresolved_decisions"] == []
     assert doc["integrity"]["protocol_digest_sha256"] == spec_mod.canonical_digest(doc)
-    assert "freeze" in doc and doc["freeze"] is None
+    assert doc["freeze"]["tag"] == "model-development-protocol-v1"
+    assert (
+        doc["freeze"]["proposed_protocol_digest_sha256"]
+        != (doc["integrity"]["protocol_digest_sha256"])
+    )
+    assert doc["parent"]["amendment_002_tag"] == "research-spec-v1-amendment-002"
+    assert doc["execution_layer"]["prohibited_sources"] == ["HC-257"]
     assert doc["parent"][
         "research_specification_digest_sha256"
     ] == spec_mod.canonical_digest(
@@ -379,13 +390,9 @@ def _copy_repo(dst: Path) -> Path:
     return root
 
 
-def test_freeze_mechanism_in_a_scratch_copy(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    """Exercise build -> verify -> freeze -> guard on a copy; the real protocol stays PROPOSED."""
+def test_freeze_mechanism_in_a_scratch_copy(tmp_path: Path) -> None:
+    """Exercise build -> verify -> freeze -> guard on a scratch copy of the repository."""
     root = _copy_repo(tmp_path)
-    resolved = [{**r, "blocks_freeze": False} for r in protocol.RECONCILIATION]
-    monkeypatch.setattr(protocol, "RECONCILIATION", resolved)
     synth = root / protocol.SYNTHETIC_REPORT
     rep = json.loads(synth.read_text())
     rep["all_passed"] = True
@@ -434,10 +441,19 @@ def test_freeze_mechanism_in_a_scratch_copy(
     )
 
 
-def test_real_protocol_cannot_be_frozen_while_decisions_are_unresolved() -> None:
+def test_a_frozen_protocol_cannot_be_frozen_again() -> None:
     doc = json.loads((ROOT / protocol.PROTOCOL_PATH).read_text())
-    with pytest.raises(ValueError, match="unresolved"):
+    with pytest.raises(ValueError, match="only a PROPOSED"):
         protocol.freeze_protocol(ROOT, doc["integrity"]["protocol_digest_sha256"])
+
+
+def test_unresolved_blocking_decision_prevents_a_freeze(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    blocked = [{**r, "blocks_freeze": r["id"] == "U1"} for r in protocol.RECONCILIATION]
+    monkeypatch.setattr(protocol, "RECONCILIATION", blocked)
+    built = protocol.build_protocol(ROOT)
+    assert built["unresolved_decisions"] == ["U1"]
 
 
 def test_every_blocking_reconciliation_item_is_documented() -> None:
@@ -453,7 +469,10 @@ def test_every_blocking_reconciliation_item_is_documented() -> None:
             "blocks_freeze",
         } <= set(r)
     blocking = {r["id"] for r in protocol.RECONCILIATION if r["blocks_freeze"]}
-    assert blocking == {"U1", "U2", "U3", "U4"}
+    assert blocking == set()  # U1-U4 resolved by amendment 002
+    resolved = {r["id"]: r["resolution"] for r in protocol.RECONCILIATION}
+    for uid in ("U1", "U2", "U3", "U4"):
+        assert resolved[uid] == f"APPROVED in amendment 002 ({uid})"
 
 
 # ----------------------------------------------------------------- budget
@@ -503,8 +522,13 @@ def test_hypothesis_contrasts_are_descriptive_differences_without_p_values(  # t
     sc = runner.assemble_scenario(data, scenario="t", scheme="household", units=units)
     assert sc.procedures["traditional"] is not None
     # sensitivity-style rosters: RF absent, recorded on the set
-    assert sc.procedures["nonlinear"].roster == ("hgb",)
-    assert sc.procedures["overall"].roster == ("ols", "tweedie", "two_part", "hgb")
+    assert sc.procedures["nonlinear"].roster_by_fold[0] == ("hgb",)
+    assert sc.procedures["overall"].roster_by_fold[0] == (
+        "ols",
+        "tweedie",
+        "two_part",
+        "hgb",
+    )
     out = hypotheses.h2(data, sc.families["ols"], sc.procedures["actuarial"])
     text = json.dumps(out, default=float).lower()
     assert (

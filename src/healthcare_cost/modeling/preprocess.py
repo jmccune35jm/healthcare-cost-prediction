@@ -325,6 +325,7 @@ class FoldPreprocessor:
             "n_input_columns": len(self.columns),
             "n_raw_columns": len(self._raw_names),
             "n_final_columns": len(self.names_),
+            "final_column_names": list(self.names_),
             "dropped_constant": list(self.dropped_constant_),
             "dropped_redundant": list(self.dropped_redundant_),
             "structural_state_counts": {

@@ -25,8 +25,8 @@
   },
   "authorized_scope": {
     "holdout": "HC-257 stays sealed; no holdout feature pipeline exists; access is default-deny",
-    "phase_4a": "synthetic-data implementation and validation only",
-    "phase_4b": "development-panel (HC-244, HC-252) fitting after protocol freeze and a separate human authorization file naming the protocol digest"
+    "phase_4a": "synthetic-data implementation and validation only (completed)",
+    "phase_4b": "development-panel (HC-244, HC-252) fitting after this protocol is frozen and a separate authorization file naming its digest (configs/phase4b_authorization.json); development-only; no final holdout evaluation, predictive-distribution fitting, formal calibration development or portfolio simulation"
   },
   "budget": {
     "fit_counts": [
@@ -118,20 +118,24 @@
         "estimator_fits_per_outer_fold": {
           "hgb": 37,
           "ols": 4,
+          "rf": 37,
+          "ridge": 16,
           "tweedie": 37,
           "two_part": 23
         },
-        "estimator_fits_total": 101,
+        "estimator_fits_total": 154,
         "families": [
           "ols",
+          "ridge",
           "two_part",
           "tweedie",
+          "rf",
           "hgb"
         ],
         "outer_folds": 1,
         "preprocessor_fits_total": 12,
         "scenario": "panel26_to_panel27",
-        "units": 4
+        "units": 6
       },
       {
         "estimator_fits_per_outer_fold": {
@@ -189,6 +193,46 @@
         "preprocessor_fits_total": 60,
         "scenario": "nominal_dollars",
         "units": 20
+      },
+      {
+        "estimator_fits_per_outer_fold": {
+          "hgb": 37,
+          "ols": 4,
+          "rf": 37,
+          "ridge": 16,
+          "tweedie": 37,
+          "two_part": 23
+        },
+        "estimator_fits_total": 154,
+        "families": [
+          "ols",
+          "ridge",
+          "two_part",
+          "tweedie",
+          "rf",
+          "hgb"
+        ],
+        "outer_folds": 1,
+        "preprocessor_fits_total": 12,
+        "scenario": "full_development_selection",
+        "units": 6
+      },
+      {
+        "estimator_fits_per_outer_fold": {
+          "ols": 4,
+          "tweedie": 37,
+          "two_part": 23
+        },
+        "estimator_fits_total": 64,
+        "families": [
+          "ols",
+          "tweedie",
+          "two_part"
+        ],
+        "outer_folds": 1,
+        "preprocessor_fits_total": 8,
+        "scenario": "full_development_h1_reduced",
+        "units": 3
       }
     ],
     "max_configurations_per_family": 12,
@@ -199,92 +243,97 @@
         "safety_factor": 1.5,
         "scenarios": [
           {
-            "cumulative_hours": 0.4624891347222729,
-            "hours": 0.4624891347222729,
+            "cumulative_hours": 0.45716080165002493,
+            "hours": 0.45716080165002493,
             "required": true,
             "scenario": "primary"
           },
           {
-            "cumulative_hours": 0.4753952633676818,
-            "hours": 0.0129061286454089,
+            "cumulative_hours": 0.4695822806446813,
+            "hours": 0.012421478994656353,
             "required": true,
             "scenario": "h1_no_prior_year"
           },
           {
-            "cumulative_hours": 0.4753952633676818,
+            "cumulative_hours": 0.4695822806446813,
             "hours": 0.0,
             "scenario": "weighted_evaluation"
           },
           {
-            "cumulative_hours": 0.5737616662314394,
-            "hours": 0.09836640286375768,
+            "cumulative_hours": 0.565589627608036,
+            "hours": 0.0960073469633547,
             "required": true,
             "scenario": "demographic_ablation"
           },
           {
-            "cumulative_hours": 0.6721280690951972,
-            "hours": 0.09836640286375768,
+            "cumulative_hours": 0.6615969745713907,
+            "hours": 0.0960073469633547,
             "required": true,
             "scenario": "psu_grouped"
           },
           {
-            "cumulative_hours": 0.6819647093815729,
-            "hours": 0.00983664028637577,
+            "cumulative_hours": 0.7073130547363932,
+            "hours": 0.0457160801650025,
             "required": true,
             "scenario": "panel26_to_panel27"
           },
           {
-            "cumulative_hours": 0.7803311122453306,
-            "hours": 0.09836640286375768,
+            "cumulative_hours": 0.8033204016997479,
+            "hours": 0.0960073469633547,
             "required": true,
             "scenario": "demographic_sensitivity"
           },
           {
-            "cumulative_hours": 0.8786975151090882,
-            "hours": 0.09836640286375768,
+            "cumulative_hours": 0.8993277486631026,
+            "hours": 0.0960073469633547,
             "required": true,
             "scenario": "condition_flag_sensitivity"
           },
           {
-            "cumulative_hours": 0.977063917972846,
-            "hours": 0.09836640286375768,
+            "cumulative_hours": 0.9953350956264573,
+            "hours": 0.0960073469633547,
             "required": false,
             "scenario": "nominal_dollars"
+          },
+          {
+            "cumulative_hours": 1.1096252960389634,
+            "hours": 0.11429020041250623,
+            "required": true,
+            "scenario": "full_development_selection"
+          },
+          {
+            "cumulative_hours": 1.1127306657876277,
+            "hours": 0.0031053697486640884,
+            "required": true,
+            "scenario": "full_development_h1_reduced"
           }
         ],
-        "total_hours": 0.977063917972846,
+        "total_hours": 1.1127306657876277,
         "within_budget": true
       },
       "report": "reports/model_pipeline_benchmark.json",
-      "report_sha256": "ac130ae650a28c247156da22665bc1158f93cc52076b6f9a675d6c2aebebcd92"
+      "report_sha256": "f5866810e61e2db462ba6357b6c5e2232654eb77e26a613aa070120e6a3a17b0"
     },
     "workers": 2
   },
   "code_reference": {
     "files": {
-      "src/healthcare_cost/modeling/__init__.py": "22093f2fa0d5f4054065ecfe3f637d4139b68bdffe469e17c478eedaa64f7023",
       "src/healthcare_cost/modeling/artifacts.py": "2b7f6bbe138e709b92a113caf4371387847fac878a5aeedd5fd45acbee591fec",
-      "src/healthcare_cost/modeling/assemble.py": "8c730a579da9f46ff31ecadab87e8c7867cd88f49f5cec6ff9aa5e052c20c630",
-      "src/healthcare_cost/modeling/budget.py": "9e0489d8751cfc9cd112927c924c197e47624cdb2f3c9ccbc584b545d3f6a701",
-      "src/healthcare_cost/modeling/cv.py": "4f60a3058e23b71e0de4a2cdfa2641618c9da55e7f6fa8a192271a387c60fd76",
-      "src/healthcare_cost/modeling/data.py": "a44f42530ca5c409647f21524e9e3e2fc54e61949487690c7e394a6ed09eae76",
-      "src/healthcare_cost/modeling/estimators.py": "f514ba5cc75f503244705d8d5b4dec568f577794b299ae8e3080160be19afe9b",
-      "src/healthcare_cost/modeling/guard.py": "dd06e62174ca431affc7e35088c03bb57537a8461b211b00ef43c76e3fba797e",
-      "src/healthcare_cost/modeling/hypotheses.py": "28c5e86a9e726de0dadb8e1362b8ee328d213563fc5b7245158e84ce540b9452",
-      "src/healthcare_cost/modeling/metrics.py": "2eca783cfc1d53eb56835d92f37fbe1cf03ead3990ee6fe0afd40b64beb7160a",
-      "src/healthcare_cost/modeling/preprocess.py": "24bcd31a9c4ec33606f105cbe37957cbe560cd4b3cce9dba523f1d6455402095",
-      "src/healthcare_cost/modeling/protocol.py": "c4c22911cc24a4fa49828bc0be6d1da7b021a73c7105b9de59545a3fb8b00c27",
-      "src/healthcare_cost/modeling/reconcile.py": "b2fdf4f06c99ce8b42d546dcea7a7836326fd34c48a265325998dc80908738b1",
-      "src/healthcare_cost/modeling/run.py": "d5c36811208b7b4a3882309fdd7eca9a8b554355030090cc85991db932a2f5b1",
-      "src/healthcare_cost/modeling/runner.py": "5b4cc786c3abbdc20412b472ef97f4b8cbe388cb327a266c25037960a215cccb",
-      "src/healthcare_cost/modeling/selection.py": "b537524b4c9811ec7b147a53ef447f7f7ccafa6c07be18e22a67cd401e7a17b1",
-      "src/healthcare_cost/modeling/spec.py": "b0b8584858eec65ba931cd36a29a5bea6c3a93399ffa9c08cb5425b090de73af",
-      "src/healthcare_cost/modeling/synthetic.py": "142fd3a0e43224653fa0a9f1bebf9892105a4e189b9aa4ae29503f8f8025e51b",
-      "src/healthcare_cost/modeling/synthetic_validation.py": "1846e06deaa07255e3ee3f9face0bd7f2f7b69d0b5559ccbc2469180083c7c4d"
+      "src/healthcare_cost/modeling/assemble.py": "b3f31c3adc52fd65f396815681bbda610ec2aeeb0a3fab4042d615685b1ac7ad",
+      "src/healthcare_cost/modeling/cv.py": "8d463c58f74a6fa3d5957ca1a6c48d57e04f1ab8ed2e0a0d7d9c4ff01a26ac1b",
+      "src/healthcare_cost/modeling/data.py": "1604b669fed062540aec26301a73e845b0ee5b9db0fddad47095eb19b1132612",
+      "src/healthcare_cost/modeling/estimators.py": "96997246c6c5631593941de3de7959c6e32db6d55daf2fedff4287df618970c3",
+      "src/healthcare_cost/modeling/hypotheses.py": "ef2b202b5aa9e95115bb3d834485cf604c3a4f4bfc9d7d3162d00cdfd96a7eb3",
+      "src/healthcare_cost/modeling/metrics.py": "64122b4f595ef6ed00e1e14722af614a7f8e92b1ec2216bbbcb41977e807fdab",
+      "src/healthcare_cost/modeling/preprocess.py": "e5d9caf26fcd84a1961ac24cde0f90e401fb4ba3f428a6dc6c9a936fba3517bd",
+      "src/healthcare_cost/modeling/runner.py": "61c81afb87345042eb5efa7f878eda9042b362b419d5bb64ba44252b6685ebfb",
+      "src/healthcare_cost/modeling/selection.py": "59c36e0b742a3f304fba82fec5fe34e5431ec9dd33cfe3704098e39313b09780",
+      "src/healthcare_cost/modeling/spec.py": "4b8000f5cec38c8f3354048392cf92992498099cda6eeac0984ec5e441ca1105"
     },
-    "modeling_code_digest_sha256": "34c133230967201e69d4ad81465a945023b5b83ad093bbb65c31ccbaf796293c"
+    "modeling_code_digest_sha256": "8d8081927b83397538c2b3e0c2d761ef4c3a3f9cbe6b415b880dfbbaeee54f56"
   },
   "cross_validation": {
+    "full_development_selection": "after nested evaluation the frozen selection is run on the full development population with training-only internal folds (inner seed base + 5); refit predictions are in-sample, kept git-ignored and never reported as out-of-sample",
     "honesty": "every evaluated observation receives exactly one outer prediction per procedure; outer performance never selects anything",
     "inner": "3 folds by the same rule on the outer-training households, seed 20261202010 + outer fold",
     "outer": "5 household-grouped folds; SHA-256 of 'seed|n_folds|Pnn:DUID' mod 5, seed 2026120201; identical for every procedure; no stratification",
@@ -299,10 +348,54 @@
       "store predictions in deterministic row order"
     ],
     "psu_grouped_sensitivity": "shared (VARSTR, VARPSU) cells hashed with the PSU fold seed; households checked to nest",
-    "temporal_sensitivity": "train and select on Panel 26 only (inner folds by household, protocol seed), evaluate once on Panel 27"
+    "temporal_sensitivity": "train, preprocess, tune and select on Panel 26 only (inner folds by household, protocol seed) with the complete applicable primary selection roster including random forest; evaluate on Panel 27; no Panel 27 outcome influences any decision; reported separately and not called strictly non-overlapping calendar-period"
   },
   "date": "2026-12-04",
   "document": "model_development_protocol",
+  "evaluation_plan": {
+    "expenditure_calibration": "mean predicted vs observed, observed/expected ratios, groups by prespecified predicted-expenditure bins (equal-count deciles of the prediction), aggregate bias; error by observed range and by prior-year range reported separately from calibration by predicted values; aggregate bins and small-cell suppression (cells below 11 persons suppressed); no calibrator",
+    "fairness_audit": "audit-only variables stratify aggregate evaluation only (group RMSE, MAE, mean signed error, observed/expected, high-cost ranking where the event count allows) under the small-cell policy and a minimum group size of 100 persons; no discrimination, causal or regulatory claim; audit variables never enter fitting or selection",
+    "high_cost": "thresholds $25k/$50k/$100k (constant 2024) and the training-fold lower empirical 95th percentile; counts, ROC-AUC, average precision, precision/recall at top 1/5/10% capacity, prevalence baselines; conditional means are ranking scores, not probabilities",
+    "interpretability": "linear/GLM coefficient stability (sign agreement and rank correlation across outer folds), design rank and condition number, regularization and convergence summaries; tree impurity importance (not predictive contribution); optional bounded permutation importance on evaluation partitions grouped by original variable (primary scenario, RF/HGB selected configuration, one repeat, deterministic seed) which may be deferred for budget; importances are not used for feature selection and are not causal",
+    "reports": "aggregates only; 12 disclosure-reviewed figures; no raw records, identifiers, person-level scatter, predictions, fold assignments or serialized models",
+    "status": "descriptive development-only diagnostics computed from stored honest out-of-fold predictions; no refit, no correction fitted, no prediction altered",
+    "survey_weighted": "see metrics.weighted_evaluation"
+  },
+  "execution_layer": {
+    "authorization": "configs/phase4b_authorization.json names this protocol's digest; the guard refuses without it",
+    "authorized_sources": [
+      "HC-244",
+      "HC-252"
+    ],
+    "frozen_procedure_modules": [
+      "artifacts",
+      "assemble",
+      "cv",
+      "data",
+      "estimators",
+      "hypotheses",
+      "metrics",
+      "preprocess",
+      "runner",
+      "selection",
+      "spec"
+    ],
+    "outside_the_frozen_digest": "loader, guard, preflight, run, execute and evaluation/report modules, the protocol builder and the synthetic-validation tooling: they move data into and results out of the frozen procedure; a change that would alter the procedure is a protocol change",
+    "prohibited_sources": [
+      "HC-257"
+    ],
+    "restricted_roster_excludes": [
+      "rf"
+    ],
+    "restricted_roster_rule": "sensitivities that exclude random forest are labelled restricted and compared only with the primary result restricted alike (assembled from the stored primary units at no refit cost); never a full-roster comparison",
+    "restricted_roster_scenarios": [
+      "demographic_ablation",
+      "psu_grouped",
+      "demographic_sensitivity",
+      "condition_flag_sensitivity",
+      "nominal_dollars"
+    ]
+  },
   "families": {
     "hgb": {
       "configuration_ids": [
@@ -449,7 +542,7 @@
       },
       "frozen_specification_label": "frozen M2",
       "implementation": "sklearn.linear_model.TweedieRegressor(link='log', lbfgs); power is a hyperparameter",
-      "power_note": "powers 1.1/1.5/1.9 are tuned jointly with alpha on validation RMSE; deviances are not compared across powers; common evaluation-deviance power is 1.5",
+      "power_note": "powers 1.1/1.5/1.9 are tuned jointly with alpha on person-pooled inner-validation MSE; deviances are not compared across powers; common evaluation-deviance power is 1.5",
       "preprocessing_kind": "glm",
       "protocol_label": "M5",
       "selection_roles": [
@@ -491,7 +584,7 @@
       },
       "frozen_specification_label": "frozen M3",
       "implementation": "sklearn LogisticRegression (L2, lbfgs) x GammaRegressor (log link, lbfgs, positives only)",
-      "joint_grid_note": "logistic C x Gamma alpha = 12 joint configurations tuned on unconditional RMSE; a logistic fit depends only on C and a Gamma fit only on alpha, so seven component fits give all 12 predictions",
+      "joint_grid_note": "logistic C x Gamma alpha = 12 joint configurations tuned on the person-pooled unconditional inner-validation MSE; a logistic fit depends only on C and a Gamma fit only on alpha, so seven component fits give all 12 predictions",
       "preprocessing_kind": "glm",
       "protocol_label": "M4",
       "selection_roles": [
@@ -524,97 +617,110 @@
       "n_variables": 54
     }
   },
-  "freeze": null,
+  "freeze": {
+    "frozen_on": "2026-12-04",
+    "proposed_protocol_digest_sha256": "165db629ecbf8a8a8911093277469a7a38ccd94c1b21849e0d0863a7f2d6fbe3",
+    "signature": "none (no signing key configured; the tag is an ordinary annotated tag)",
+    "tag": "model-development-protocol-v1"
+  },
   "frozen_spec_reconciliation": [
     {
       "approval_required": "amendment 002",
-      "blocks_freeze": true,
+      "blocks_freeze": false,
       "frozen_text": "candidate M4 (one gradient-boosting family); comparator the traditional winner (best of M1, M2, M3)",
       "id": "U1",
-      "protocol_text": "candidate: nested-selected nonlinear (HGB or RF); comparator: nested-selected actuarial (Tweedie or two-part); the frozen wording is reported as a variant",
+      "protocol_text": "candidate: nested-selected nonlinear (HGB or RF); comparator: nested-selected actuarial (Tweedie or two-part), both selection levels inside the training partition; the frozen wording is a descriptive sensitivity; the confirmatory family is not expanded",
+      "resolution": "APPROVED in amendment 002 (U1)",
       "topic": "H3 candidate and comparator"
     },
     {
       "approval_required": "amendment 002",
-      "blocks_freeze": true,
+      "blocks_freeze": false,
       "frozen_text": "power chosen on development CV deviance; one common power reused for all comparisons",
       "id": "U2",
-      "protocol_text": "power is a hyperparameter selected jointly with alpha on inner-validation RMSE (MSE); no cross-power deviance comparison; common evaluation deviance power 1.5",
+      "protocol_text": "power is a hyperparameter selected jointly with alpha (12-configuration grid) on person-pooled inner-validation MSE; deviance uses the common evaluation power 1.5 with a $1 prediction floor in the deviance only (never RMSE or primary predictions); the fitting power is not an independently validated distributional parameter",
+      "resolution": "APPROVED in amendment 002 (U2)",
       "topic": "Tweedie power selection"
     },
     {
       "approval_required": "amendment 002",
-      "blocks_freeze": true,
+      "blocks_freeze": false,
       "frozen_text": "M0-M4 only (M4: one gradient-boosting family)",
       "id": "U3",
-      "protocol_text": "adds RandomForestRegressor to the nonlinear roster and ridge as a descriptive linear benchmark (outside every selection set)",
+      "protocol_text": "adds RandomForestRegressor (eligible for the nonlinear and overall rosters) and ridge as a descriptive linear benchmark (outside every selection roster); OLS remains the H2 comparator",
+      "resolution": "APPROVED in amendment 002 (U3)",
       "topic": "candidate model families"
     },
     {
       "approval_required": "amendment 002",
-      "blocks_freeze": true,
+      "blocks_freeze": false,
       "frozen_text": "the same model class fitted with the reduced policy",
       "id": "U4",
-      "protocol_text": "same selection procedure run independently under the reduced policy; the frozen wording is reported as a variant",
+      "protocol_text": "the same predefined traditional selection procedure run independently under the 54- and 35-variable policies on identical observations and folds (incremental predictive value of access to expenditure information, not causal); the same-class comparison is a descriptive sensitivity",
+      "resolution": "APPROVED in amendment 002 (U4)",
       "topic": "H1 operationalization"
     },
     {
-      "approval_required": "clarification recorded; approval requested but not blocking",
+      "approval_required": "clarification recorded; not blocking",
       "blocks_freeze": false,
       "frozen_text": "reserved codes recoded to missing plus a missing-indicator, fitted in training folds",
       "id": "U5",
       "protocol_text": "structural and ordinary missingness kept distinct; log1p-only dollar/count inputs for log-link models; deterministic redundancy pruning",
+      "resolution": "disclosed in this protocol (implementation refinement within the frozen intent)",
       "topic": "preprocessing refinement"
     },
     {
-      "approval_required": "none (new seed in an unused range); disclosed",
+      "approval_required": "none (new seeds in an unused range); disclosed",
       "blocks_freeze": false,
       "frozen_text": "inner seed rule defined for outer folds 0-4 only",
       "id": "U6",
-      "protocol_text": "sensitivity B uses protocol-defined inner seed 20261202015",
+      "protocol_text": "sensitivity B uses protocol-defined inner seed 20261202015; the full-development selection uses the frozen rule with outer index 5 (seed base + 5)",
+      "resolution": "disclosed",
       "topic": "temporal sensitivity inner-fold seed"
     },
     {
-      "approval_required": "amendment of the EDA prose only if a correction is wanted",
+      "approval_required": "accepted in amendment 002 (R2)",
       "blocks_freeze": false,
       "frozen_text": "Phase 3 prose: total equals the sum of eight sources 'within one dollar for every person'",
       "id": "U7",
-      "protocol_text": "in cohort A about 20% of person-years have a nonzero payment-source residual and about 2% fall outside +-1 dollar (none reaches 5 dollars); the ten- and eight-source identities are the same residual; clarified in docs/phase4a_eda_reconciliation.md without editing frozen EDA outputs",
+      "protocol_text": "in cohort A about 20% of person-years have a nonzero payment-source residual and about 2% fall outside +-1 dollar (none reaches 5 dollars); the ten- and eight-source identities are the same residual; the cause of the residual is unresolved (rounding is a possible but unestablished explanation); official expenditure values are unchanged; clarified in docs/phase4a_eda_reconciliation.md (revised in Phase 4B) without editing frozen EDA outputs",
+      "resolution": "ACCEPTED in amendment 002 (R2)",
       "topic": "Phase 3 interpretation text (accounting identity)"
     }
   ],
   "hypotheses": {
     "H1": {
-      "candidate": "procedure 'traditional' under the primary policy (54 variables)",
-      "comparator": "the same procedure, selected independently inside each training partition, under no_prior_year_expenditure (35 variables: all 19 expenditure-derived variables removed, utilization counts retained)",
       "contrast": "MSE(reduced) - MSE(primary) on identical outer evaluation rows",
-      "variant_frozen_wording": "reduced policy forced to the model class the primary procedure chose in the same outer fold, hyperparameters tuned independently"
+      "definition": "amendment 002 U4: independent nested selection of the same predefined traditional procedure (roster: OLS, Tweedie GLM, two-part model; hyperparameters and family selected inside each training partition) under the 54-variable primary policy (candidate) and the 35-variable no_prior_year_expenditure policy (comparator; all 19 expenditure-derived variables removed, utilization counts retained), on identical evaluation observations and household folds",
+      "descriptive_sensitivity": "same-model-class comparison: the reduced policy refitted in the family selected under the primary policy in each fold, hyperparameters re-selected on training data only",
+      "interpretation": "incremental predictive value of access to expenditure information under this procedure; not a causal feature-effect analysis"
     },
     "H2": {
       "candidate": "procedure 'actuarial' (Tweedie or two-part Gamma; family and hyperparameters nested)",
       "comparator": "frozen M1 (OLS), the predefined linear comparator (ridge is descriptive only and does not replace it)",
-      "contrast": "MSE(OLS) - MSE(actuarial)"
+      "contrast": "MSE(OLS) - MSE(actuarial)",
+      "standalone": "two-part and Tweedie standalone and ridge are reported descriptively against OLS"
     },
     "H3": {
-      "candidate": "procedure 'nonlinear' (HGB or random forest; family and hyperparameters nested)",
-      "comparator": "procedure 'actuarial' (nested)",
       "contrast": "MSE(actuarial) - MSE(nonlinear)",
-      "variant_frozen_wording": "frozen M4 (HGB alone) against the traditional winner (procedure 'traditional')"
+      "definition": "amendment 002 U1: nested-selected nonlinear procedure (HGB, random forest) against nested-selected actuarial procedure (Tweedie, two-part); both selection levels inside the training partition",
+      "descriptive_sensitivity": "original frozen wording: frozen M4 (HGB alone) against the traditional winner (procedure 'traditional')",
+      "status": "no confirmatory claim from development cross-validation"
     },
     "H4": {
-      "candidate": "ranking by the procedure 'overall' conditional mean (all five families, nested)",
+      "candidate": "ranking by the procedure 'overall' conditional mean (all five selection families, nested)",
       "comparator": "ranking by prior-year expenditure TOTEXPY1 (frozen M0 history ranking)",
       "metric": "share of realized TOTEXPY2 captured by the top k = ceil(f n) persons; f = 5% primary, 1% and 10% sensitivities; ties by ascending original index",
-      "references": "perfect hindsight and random expectation (k/n) are reported; capture results never alter RMSE-based selection"
+      "references": "exact capacity, captured dollars and share of total, absolute percentage-point and relative improvement, random expectation with actual k/n, perfect hindsight and the fraction of hindsight achieved; pooled and panel-specific; capacity is never optimized and the overall model is never selected on capture; descriptive, no savings interpretation"
     },
     "H5": "descriptive aggregate relative error and observed/expected ratio per panel; no test",
-    "common": "descriptive development-CV contrasts only; positive difference favours the candidate; no p-value, no naive t test, no confirmatory claim"
+    "common": "descriptive development-CV contrasts only; positive difference favours the candidate; no p-value, no naive t test, no confirmatory claim; the primary contrast is the person-pooled RMSE difference, with equal-panel RMSE, MAE, signed bias, ranking (Spearman, capture) differences, panel-specific differences and per-outer-fold directions alongside; an incomplete prediction set is never contrasted"
   },
   "inference": "Amendment 001 and the frozen inference modules are preserved unchanged: PSU-clustered stratified linearized t on paired squared-error differences, one-sided, design df (#PSU - #strata) >= 100, finite strictly positive variance, influential-PSU diagnostics, Holm m = 4 with the H4 placeholder p = 1, descriptive fallback. Development cross-validation is exploratory and selection-biased; any uncertainty display is labelled conditional and descriptive. Final H1-H3 inference is reserved for HC-257.",
   "integrity": {
     "digest_convention": "sha256 of canonical JSON (sorted keys, compact separators, ascii) of every top-level field except 'integrity'",
-    "is_freeze_digest": false,
-    "protocol_digest_sha256": "97ce6be5afbdfa51a7dc6d0d037669bb4ccb103430fb442398f6f26b1aaee6a1"
+    "is_freeze_digest": true,
+    "protocol_digest_sha256": "fe5f63cdd1f806501cd3edbffc92066608a0eed0bbc015f003cef6028db30f2e"
   },
   "libraries": {
     "numpy": "2.5.5",
@@ -637,35 +743,38 @@
       ],
       "inclusive_rule": ">=",
       "percentile": "lower empirical 95th percentile computed from the corresponding outer-training partition only (never the EDA development percentile)",
+      "reported": "event counts, ROC-AUC, average precision, precision and recall at the prespecified capacities (top 1/5/10%) and prevalence baselines; fixed-threshold pooled metrics are distinguished from fold-specific event definitions; small cells suppressed",
       "use": "predicted conditional means are descriptive ranking scores, not exceedance probabilities; no dedicated classifiers"
     },
     "pooling_rule": "pooled and panel-specific values are always both reported; a mean of fold RMSEs is never reported as pooled RMSE",
-    "primary": "pooled RMSE in constant 2024 dollars = sqrt(mean over panels of panel MSE)",
+    "primary": "person-pooled RMSE in constant 2024 dollars = sqrt(sum of squared errors over all evaluated persons / number of evaluated persons) (amendment 002 R1)",
     "secondary": [
-      "MSE",
-      "MAE (equal-panel mean of panel MAEs)",
-      "signed bias",
-      "aggregate relative error and observed/expected ratio (panel-specific and person-pooled)",
+      "person-pooled MSE, MAE and mean signed error",
+      "equal-panel MSE and RMSE (square root of the mean of panel MSEs; the mean of panel RMSEs is never reported as a pooled RMSE) and equal-panel MAE and bias",
+      "aggregate relative error and observed/expected ratio (person-pooled and panel-specific)",
       "common-power Tweedie deviance, power 1.5, predictions floored at $1 (constant 2024) in the deviance only; never used for RMSE, selection or cross-power comparison",
       "Spearman rank correlation (person-pooled and by panel)",
       "capture of realized spending at 5% (primary), 1% and 10% with perfect-hindsight and random-expectation bounds"
     ],
-    "two_part_diagnostics": "Brier score, probability calibration bins, positive-severity error (formal calibration reserved for Phase 5)",
-    "weighted_evaluation": "sensitivity F: weighted (LONGWT) and unweighted metrics on the same primary B/C rows; descriptive"
+    "two_part_diagnostics": "positive prevalence, Brier score and its constant-prevalence baseline, equal-count probability calibration summaries, positive-severity RMSE/MAE/bias (Gamma part fitted to positives only), unconditional RMSE and bias, and verification of the identity E = p x severity (formal calibration, calibrators and severity distributions are reserved for Phase 5)",
+    "weighted_evaluation": "sensitivity F: weighted (LONGWT) and unweighted metrics on the same amended primary B/C rows (A and ALL5RDS == 1); equal-panel weighted aggregation is the headline, the composite weighted total is secondary; no weighted refit; no variance estimate"
   },
   "parent": {
     "amendment_001_digest_sha256": "d47fe154ec96d8183c930a66d6a163d1751785b063f170ac47fb6b8fd1d8d74f",
     "amendment_001_tag": "research-spec-v1-amendment-001",
+    "amendment_002_digest_sha256": "c5edc7fb6bcf71009a84f496eee7c27691b1cb66894399a188a3753f90365f2a",
+    "amendment_002_tag": "research-spec-v1-amendment-002",
     "exploratory_protocol_digest_sha256": "671143be43baf6edc2d340b622650d7e3a351295d0a230dde5c8ef7e0e1f1675",
     "phase3_checkpoint": "542d868",
+    "phase4a_proposed_protocol_digest_sha256": "97ce6be5afbdfa51a7dc6d0d037669bb4ccb103430fb442398f6f26b1aaee6a1",
     "research_specification_digest_sha256": "114f2a421ac0683a26de3322962b7c5978ca82485ec3d811aaa673cccc380846",
     "research_specification_tag": "research-spec-v1"
   },
-  "phase": "4A",
+  "phase": "4B",
   "preprocessing": {
     "accounting_redundancy": {
-      "information_retained": "dropping an exactly redundant column removes no information from the linear span; near-redundant payment sources are retained (rounding information) and handled by the least-squares minimum-norm / ridge / penalized solvers",
-      "known_identities": "TOTEXPY1 equals the sum of the ten service-type expenditures exactly; the eight registered payment sources sum to TOTEXPY1 within rounding (not an exact dependency)",
+      "information_retained": "dropping an exactly redundant column removes no information from the linear span; near-redundant payment sources are retained (they carry the unexplained residual) and handled by the least-squares minimum-norm / ridge / penalized solvers",
+      "known_identities": "TOTEXPY1 equals the sum of the ten service-type expenditures exactly; the registered payment sources agree with TOTEXPY1 only approximately (a small nonzero residual in a minority of person-years, never 5 dollars or more); the ten- and eight-source forms are the same residual; the cause is unresolved (rounding is a possible but unestablished explanation); official expenditure values are used unchanged and the sources are never treated as an exact dependency",
       "linear_and_glm_rule": "sequential Gram-Schmidt on the standardized design in a fixed priority order (accounting totals ['TOTEXPY1'] last); a column is dropped when at most 1e-10 of its variance is unexplained by accepted columns",
       "tree_rule": "no pruning: exact dependence does not harm axis-aligned trees and an accounting total is a useful single split variable"
     },
@@ -689,8 +798,10 @@
     "transformations": "log1p only for nonnegative dollar (and, for the log-link kind, count) predictors, applied without any evaluation-fold information; no outcome transformation of any kind"
   },
   "prohibited": [
-    "fitting any model on real MEPS records during Phase 4A",
-    "empirical hyperparameter search in Phase 4A",
+    "fitting any model on real MEPS records except through the guarded Phase 4B executor on HC-244 and HC-252 after this protocol is frozen and authorized",
+    "changing a grid, fold, roster, objective or metric after observing empirical performance",
+    "final holdout evaluation, final-model freezing for the holdout, or any holdout feature pipeline",
+    "formal calibration development or calibrators",
     "portfolio or aggregate-risk simulation",
     "any access to HC-257 (extract, parse, inspect, summarize) or a holdout feature pipeline",
     "winsorizing, trimming or capping any outcome, predictor or prediction",
@@ -717,7 +828,7 @@
     "workers_and_threads": "at most 2 workers and 2 native threads"
   },
   "safeguards": {
-    "configuration_failure_policy": "a configuration that fails in any inner fold is excluded from selection in that entire outer fold (identical treatment of all three inner folds)",
+    "configuration_failure_policy": "a configuration that fails in any inner fold is excluded from selection within that outer-training partition only (identical treatment of all three inner folds)",
     "convergence": "lbfgs, max_iter 2000, tol 1e-06; any ConvergenceWarning is a failure",
     "degenerate_classes": "logistic part needs at least 10 zeros and 10 positives; Gamma part needs at least 30 positives",
     "failure_reasons": [
@@ -730,7 +841,7 @@
       "solver_error",
       "numerical_warning"
     ],
-    "family_failure_policy": "a family that FAILED in any outer fold is removed from every procedure roster in all folds (roster identical across folds) and recorded; OLS failing is a procedure failure; failed predictions are never replaced by the historical mean",
+    "family_failure_policy": "per outer-training partition: a multi-family procedure selects among the families that are valid in that fold (a failure in one fold never changes the roster of another fold); a standalone family without valid predictions for every eligible observation is labelled INCOMPLETE and no primary score is computed on a subset; a procedure with no valid family in some fold is incomplete; if an entire required hypothesis-comparison procedure fails the comparison is reported as incomplete (or the run stops); failed predictions are never replaced by the historical mean; every failure and fallback is recorded",
     "finite_prediction_rule": "every prediction must be finite; otherwise the configuration fit is invalid (never silently repaired)",
     "no_winsorizing_trimming_or_caps": true,
     "nonnegative_rule": "final prediction = max(raw, 0); raw predictions are retained; negative-prediction prevalence and the RMSE effect of clipping are reported",
@@ -846,8 +957,8 @@
         "two_part"
       ]
     },
-    "score": "pooled inner-validation equal-panel MSE: mean over panels of the panel MSE computed on all inner-validation observations pooled over the three inner folds (not a mean of fold RMSEs); selection on MSE equals selection on RMSE",
-    "tie_rule": "candidates within a relative 1e-06 of the best score are tied; the simplest wins"
+    "score": "PERSON-POOLED inner-validation MSE (amendment 002, R1): the sum of all squared inner-validation errors divided by the total number of inner-validation observations, pooled over the three inner folds and both panels (never a mean of fold or panel RMSEs); selection on MSE equals selection on RMSE; the equal-panel MSE and the panel MSEs are secondary diagnostics and never used for selection",
+    "tie_rule": "with best score s*, a candidate is tied when score <= s* (1 + 1e-06) (relative tolerance; a best score of exactly 0 admits only exact ties); among tied candidates the simplest wins (configuration order of the grid, then the family simplicity order)"
   },
   "sensitivities": [
     {
@@ -929,8 +1040,10 @@
     {
       "families": [
         "ols",
+        "ridge",
         "two_part",
         "tweedie",
+        "rf",
         "hgb"
       ],
       "fold_scheme": "temporal",
@@ -940,7 +1053,7 @@
       "policy": "primary",
       "priority": 6,
       "required": true,
-      "role": "sensitivity B (select and tune on Panel 26 only)"
+      "role": "sensitivity B: full primary roster (incl. random forest); every preprocessing, tuning and family-selection decision uses Panel 26 only; evaluated on Panel 27"
     },
     {
       "families": [
@@ -989,15 +1102,48 @@
       "priority": 9,
       "required": false,
       "role": "sensitivity G (optional; deferred first if the budget is exceeded)"
+    },
+    {
+      "families": [
+        "ols",
+        "ridge",
+        "two_part",
+        "tweedie",
+        "rf",
+        "hgb"
+      ],
+      "fold_scheme": "full",
+      "kind": "tuned",
+      "name": "full_development_selection",
+      "outer_folds": 1,
+      "policy": "primary",
+      "priority": 10,
+      "required": true,
+      "role": "post-evaluation full-development selection (training-only inner folds, inner seed base + 5); refit predictions are in-sample, never out-of-sample estimates"
+    },
+    {
+      "families": [
+        "ols",
+        "tweedie",
+        "two_part"
+      ],
+      "fold_scheme": "full",
+      "kind": "tuned",
+      "name": "full_development_h1_reduced",
+      "outer_folds": 1,
+      "policy": "no_prior_year_expenditure",
+      "priority": 11,
+      "required": true,
+      "role": "full-development selection of the H1-reduced traditional procedure"
     }
   ],
-  "status": "PROPOSED",
+  "status": "FROZEN",
   "synthetic_validation": {
-    "n_checks": 17,
+    "n_checks": 28,
     "passed": true,
     "present": true,
     "report": "reports/model_pipeline_synthetic_validation.json",
-    "report_sha256": "416c9b203d99e66485acee8fb761b711b4adabfa4b8f30d07eef1d730dc1b48c"
+    "report_sha256": "4745b1a27efb2288a8ed45f5f7751df9ca8494da373750b318cb9bfdc92debd6"
   },
   "target": {
     "excluded": "no future information or design variables as features; secondary private-insurance modeling is not part of model selection; total expenditure is not insurer-paid claims or employer liability",
@@ -1006,10 +1152,5 @@
     "survey_weighting": "secondary, descriptive; weighted and unweighted metrics are reported on the same B/C population when comparing the effect of weighting",
     "training_objective": "unweighted"
   },
-  "unresolved_decisions": [
-    "U1",
-    "U2",
-    "U3",
-    "U4"
-  ]
+  "unresolved_decisions": []
 }

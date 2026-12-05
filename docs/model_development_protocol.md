@@ -1,7 +1,11 @@
-# Model-development protocol v1 (Phase 4A)
+# Model-development protocol v1 (Phase 4B, FROZEN)
 
-**Status: PROPOSED. It is not frozen and no tag exists.** The authoritative
-machine-readable form is `configs/model_development_protocol_v1.json`; this document
+**Status: FROZEN** by the annotated local tag `model-development-protocol-v1` (see the
+freeze record inside the JSON; the tag is unsigned and local, no cryptographic signing
+is claimed). The Phase 4A proposal (digest `97ce6be5…e6a1`, status PROPOSED) was revised
+for the human-review decision recorded in
+[`research_spec_amendment_002_approved.md`](research_spec_amendment_002_approved.md)
+(U1 to U4 approved with revisions R1 to R6). The authoritative machine-readable form is `configs/model_development_protocol_v1.json`; this document
 explains it. Every grid, rule and constant below is generated from the code
 (`src/healthcare_cost/modeling/spec.py` and `protocol.py`), and the verifier rebuilds
 the JSON from the code and compares it section by section, so the two cannot drift.
@@ -15,12 +19,15 @@ a cryptographic signature**; no signing key is configured. Verify with
 python -m healthcare_cost.modeling.protocol verify [--check-git]
 ```
 
-Four decisions are open (U1 to U4,
-[`research_spec_amendment_002_proposal.md`](research_spec_amendment_002_proposal.md)).
-Until they are decided, `freeze` refuses and real-data fitting is blocked by
-`healthcare_cost.modeling.guard`. Phase 4A fitted **no** model on MEPS records,
-searched **no** hyperparameters empirically, simulated **no** portfolio and did not
-touch HC-257.
+Decisions U1 to U4 of
+[`research_spec_amendment_002_proposal.md`](research_spec_amendment_002_proposal.md)
+are resolved by amendment 002. Real-data fitting is blocked by
+`healthcare_cost.modeling.guard` unless the protocol is FROZEN and verifies and
+`configs/phase4b_authorization.json` names its digest. The frozen *procedure* is the
+set of modules listed under `execution_layer.frozen_procedure_modules`; the executor
+layer (loader, guard, runner CLI, evaluation and report code) is outside the code
+digest. Grids are never changed after performance is observed, and HC-257 stays
+sealed.
 
 ## 1. Target and estimands
 
@@ -79,7 +86,8 @@ fitted quantity.
   log-link pipelines prune exactly redundant columns by sequential Gram-Schmidt in a
   fixed priority order with `TOTEXPY1` last (tolerance 1e-10) and record every dropped
   column; trees keep it. Payment-source totals are near-collinear with `TOTEXPY1`
-  (rounding) and are not pruned. Constant training columns are dropped and listed.
+  (small unexplained residual; rounding is only a possible, unestablished explanation)
+  and are not pruned. Constant training columns are dropped and listed.
 * No global complete-case analysis, imputation, scaling or encoding before CV.
 
 ## 4. Safeguards and failure policy
@@ -92,12 +100,18 @@ training outcome (an instability flag, not a cap), a degenerate logistic class (
 than 10 zeros or positives) or fewer than 30 positives for the Gamma part. lbfgs
 `max_iter = 2000`, `tol = 1e-6`. Policy, identical for every fold:
 
-* a configuration that fails in any inner fold is excluded from that whole outer fold;
+* a configuration that fails in any inner fold is excluded within that outer-training
+  partition only;
 * if the selected configuration fails to refit, the next one in the same deterministic
-  ranking is used and the fallback is recorded; if none succeeds the family-fold has
-  FAILED;
-* a family that FAILED in any outer fold is removed from every procedure roster in all
-  folds and recorded; OLS failing is a procedure failure;
+  ranking (selected on that partition only) is used and the fallback is recorded; if
+  none succeeds the family-fold has FAILED;
+* a multi-family procedure selects among the families valid **in that fold**; a failure
+  in one fold never changes the roster in another fold; the per-fold roster and the
+  failed families are recorded;
+* a standalone family lacking valid predictions for every eligible observation is
+  labelled INCOMPLETE and receives no comparable primary score on a subset; a procedure
+  with no valid family in some fold is incomplete; if an entire required
+  hypothesis-comparison procedure fails the comparison is reported as incomplete;
 * a failed prediction is never replaced by the historical mean.
 
 ## 5. Nested cross-validation and selection
@@ -110,10 +124,12 @@ than 10 zeros or positives) or fewer than 30 positives for the Gamma part. lbfgs
   preprocessing and the model on all outer-training rows; predict the outer evaluation
   fold once. Each eligible observation therefore receives exactly one honest outer
   prediction per procedure; outer performance never selects anything.
-* Score: **pooled inner-validation equal-panel MSE** (mean over panels of the panel MSE
-  of all inner-validation observations pooled over the three inner folds; never a mean
-  of fold RMSEs). Ties (within a relative 1e-6 of the best) go to the simplest
-  configuration (grid order, simplest first) or family
+* Score (amendment 002, R1): **person-pooled inner-validation MSE** (sum of all squared
+  inner-validation errors over the total number of inner-validation observations, both
+  panels; never a mean of fold or panel RMSEs). The equal-panel MSE and the panel MSEs
+  are secondary diagnostics. With best score `s*`, a candidate is tied when
+  `score <= s* (1 + 1e-6)` (a best score of exactly 0 admits only exact ties); the tie
+  goes to the simplest configuration (grid order, simplest first) or family
   (`ols < tweedie < two_part < hgb < rf`).
 * Hyperparameter selection (within a family) and family selection (across families,
   from each family's own selected-configuration inner score in the same outer fold) are
@@ -124,26 +140,44 @@ than 10 zeros or positives) or fewer than 30 positives for the Gamma part. lbfgs
 ## 6. Hypotheses (development, descriptive)
 
 Positive contrasts favour the candidate; no p-values, no naive t tests, no confirmatory
-language. H1: traditional procedure under the primary policy against the same procedure
-selected independently under the reduced policy (`MSE(reduced) - MSE(primary)`); the
-frozen "same model class" wording is computed as a variant. H2: nested actuarial
-against frozen OLS. H3: nested nonlinear against nested actuarial; frozen wording (HGB
-against the traditional winner) as a variant. H4: ranking by the nested overall
-conditional mean against ranking by `TOTEXPY1`, share of realized spending captured by
-the top `k = ceil(0.05 n)` persons (1% and 10% sensitivities), with perfect-hindsight
-and random-expectation bounds, ties by ascending index. H5: descriptive aggregate
-relative error. H1 to H3 use the open decisions U1 to U4.
+language; an incomplete prediction set is never contrasted.
+
+* **H1** (U4): the same predefined traditional procedure (OLS, Tweedie, two-part;
+  hyperparameters and family selected inside each training partition) under the 54- and
+  35-variable policies, on identical evaluation rows and household folds
+  (`MSE(reduced) - MSE(primary)`). It estimates the incremental predictive value of
+  access to expenditure information, not a causal effect. The same-model-class
+  comparison (family forced to the primary choice of the fold, hyperparameters
+  re-selected) is a descriptive sensitivity.
+* **H2**: nested actuarial procedure (Tweedie, two-part) against OLS (the predefined
+  comparator; ridge never substitutes for it). Two-part and Tweedie standalone and
+  ridge are reported descriptively.
+* **H3** (U1): nested nonlinear procedure (HGB, RF) against nested actuarial procedure;
+  the original frozen comparison (HGB against the traditional winner) is a descriptive
+  sensitivity. No confirmatory claim.
+* **H4**: ranking by the nested overall conditional mean against ranking by `TOTEXPY1`;
+  share captured at `k = ceil(f n)` for f = 5% (primary), 1%, 10%, with captured dollars,
+  absolute and relative improvement, random expectation, perfect hindsight and the
+  fraction of hindsight achieved; pooled and by panel; descriptive; no savings
+  interpretation.
+* **H5**: descriptive aggregate relative error.
 
 ## 7. Metrics and high-cost summaries
 
-Primary: pooled RMSE = `sqrt(mean over panels of panel MSE)` (constant 2024 dollars),
-always shown next to panel-specific values. Secondary: MSE, MAE, bias, aggregate
-relative error, observed/expected ratio, Tweedie deviance (power 1.5, predictions
-floored at $1 in the deviance only), Spearman correlation, capture shares. Two-part
-diagnostics: Brier score, calibration bins, positive-severity error. High cost: fixed
-$25,000 / $50,000 / $100,000 (`>=`) plus the lower empirical 95th percentile of the
-outer-**training** partition; event counts accompany every high-cost summary; no
-dedicated classifier.
+Primary (R1): **person-pooled RMSE** `sqrt(sum e^2 / N)` in constant 2024 dollars,
+always shown next to panel-specific values. Secondary: person-pooled MSE, MAE, mean
+signed error, equal-panel MSE and RMSE (the mean of panel RMSEs is never reported as a
+pooled RMSE), aggregate relative error, observed/expected ratio, Tweedie deviance
+(power 1.5, predictions floored at $1 in the deviance only), Spearman correlation,
+capture shares. Two-part diagnostics: positive prevalence, Brier score, probability
+calibration summaries, positive-severity RMSE/MAE, unconditional RMSE/bias and the
+`E = p x severity` identity. High cost: fixed $25,000 / $50,000 / $100,000 (`>=`) plus
+the lower empirical 95th percentile of the outer-**training** partition; event counts,
+ROC-AUC, average precision and precision/recall at 1/5/10% capacity accompany every
+summary; fixed-threshold pooled metrics are distinguished from fold-specific event
+definitions; no dedicated classifier. Calibration, fairness (audit-only variables;
+aggregate and small-cell safeguarded) and interpretability diagnostics are described in
+the `evaluation_plan` section of the JSON.
 
 ## 8. Inference
 
@@ -156,31 +190,35 @@ variance estimator.
 
 ## 9. Sensitivities, run order and budget
 
-Run in this order (priority; later items are deferrable). Rosters exclude RF in
-sensitivities for cost only (RF is about 78% of primary-scenario runtime); the roster
-actually used is recorded on every procedure set.
+Run in this order (priority; later items are deferrable). Sensitivities C, A, D, E and G
+exclude random forest for cost only (restricted roster, labelled as such, compared with
+the primary result restricted alike, which is assembled from the stored primary units);
+sensitivity B (Panel 26 to Panel 27) keeps the complete primary roster including random
+forest, with every preprocessing, tuning and selection decision made on Panel 26 only.
 
 | # | Scenario | Folds | Families | Required | Est. estimator fits |
 |---|---|---|---|---|---|
 | 1 | primary | 5 household | OLS, ridge, two-part, Tweedie, RF, HGB | yes | 770 |
 | 2 | H1: no-prior-year policy | 5 household | OLS, Tweedie, two-part | yes | 320 |
 | 3 | F: weighted B/C evaluation | stored predictions | none | yes | 0 |
-| 4 | C: demographic ablation | 5 household | OLS, two-part, Tweedie, HGB | yes | 505 |
-| 5 | A: PSU-grouped CV | 5 PSU-grouped | same | yes | 505 |
-| 6 | B: Panel 26 to Panel 27 | 1 temporal | same | yes | 101 |
-| 7 | D: demographic / socioeconomic | 5 household | same | yes | 505 |
-| 8 | E: condition flags | 5 household | same | yes | 505 |
-| 9 | G: nominal dollars | 5 household | same | optional | 505 |
+| 4 | C: demographic ablation (restricted) | 5 household | OLS, two-part, Tweedie, HGB | yes | 505 |
+| 5 | A: PSU-grouped CV (restricted) | 5 PSU-grouped | same | yes | 505 |
+| 6 | B: Panel 26 to Panel 27 (full roster) | 1 temporal | OLS, ridge, two-part, Tweedie, RF, HGB | yes | 154 |
+| 7 | D: socioeconomic (restricted) | 5 household | OLS, two-part, Tweedie, HGB | yes | 505 |
+| 8 | E: condition flags (restricted) | 5 household | same | yes | 505 |
+| 9 | G: nominal dollars (restricted) | 5 household | same | optional | 505 |
+| 10 | full-development selection | all rows | full roster | yes | 154 |
+| 11 | full-development H1-reduced selection | all rows | traditional roster | yes | 64 |
 
-Total 3,716 estimator fits and 412 preprocessor fits, two workers, native threads at
+Total 3,987 estimator fits and 432 preprocessor fits, two workers, native threads at
 2. Synthetic timing at the size of cohort A (one outer fold per family):
 `reports/model_pipeline_benchmark.json`; with a 1.5 safety factor the planned total is
-about 1.0 hour of the 2-hour planning budget (the optional run G included). Real
-convergence and tree depth may be slower than synthetic, so this is a planning
-estimate, not a measurement on MEPS. If the deadline is reached, the runner stops
-**between units**, keeps every completed unit and resumes with the same command; the
-optional run G is the first to be deferred, then E, D, B in reverse order, and every
-deferral is recorded.
+about the planning budget of two hours (see the `budget` section). Real convergence and
+tree depth may be slower than synthetic, so this is a planning estimate, not a
+measurement on MEPS. If the deadline is reached, the runner stops **between units**,
+keeps every completed unit and resumes with the same command; the optional run G is the
+first to be deferred, and every deferral is recorded. Grids, folds, rosters and the
+objective are never changed on resume.
 
 ## 10. Artifacts
 
@@ -195,12 +233,15 @@ never committed; tracked reports hold disclosure-reviewed aggregates only.
 
 ## 11. Synthetic validation
 
-`reports/model_pipeline_synthetic_validation.json` records 17 end-to-end checks on
-seeded synthetic data (folds, honest predictions, checkpoint resume, timeout, stale and
-tamper refusal, reproducibility, reduced-policy H1, hypothesis descriptives, the
-real-data guard), and `tests/test_phase4a_*.py` adds adversarial leakage tests and
-independent-implementation checks. **Synthetic success shows that the pipeline
-behaves as specified; it does not show validity for the real MEPS population.**
+`reports/model_pipeline_synthetic_validation.json` records end-to-end checks on seeded
+synthetic data (folds, honest predictions, checkpoint resume, timeout, stale and tamper
+refusal, reproducibility, reduced-policy H1, hypothesis descriptives, the per-fold
+failure policy with injected failures, the Panel 26 to Panel 27 full roster and its
+independence from Panel 27 outcomes, restricted-roster labelling, the full-development
+scheme and the real-data guard), and `tests/test_phase4*.py` adds adversarial leakage
+tests and independent-implementation checks. **Synthetic success shows that the
+pipeline behaves as specified; it does not show validity for the real MEPS
+population.**
 
 ## 12. Limitations
 

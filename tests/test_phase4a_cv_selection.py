@@ -148,13 +148,17 @@ def test_family_selection_uses_simplicity_across_families_not_grid_order() -> No
     assert spec.FAMILY_SIMPLICITY_ORDER == ("ols", "tweedie", "two_part", "hgb", "rf")
 
 
-def test_pooled_inner_score_is_the_equal_panel_mean_of_pooled_mse() -> None:
+def test_pooled_inner_score_is_person_pooled_mse_with_panel_mses_as_diagnostics() -> (
+    None
+):
     y = np.array([0.0, 10.0, 0.0, 0.0, 0.0, 100.0])
     p = np.zeros(6)
     panel = np.array(["A", "A", "A", "A", "A", "B"])
     score, panels = selection.pooled_inner_score(y, p, panel)
     assert panels == {"A": 20.0, "B": 10000.0}
-    assert score == (20.0 + 10000.0) / 2  # equal panel weights, not person pooled
+    assert score == (10.0**2 + 100.0**2) / 6  # person pooled (amendment 002, R1)
+    assert score != (20.0 + 10000.0) / 2  # not the equal-panel mean
+    assert np.mean(list(panels.values())) == (20.0 + 10000.0) / 2  # secondary
     with pytest.raises(selection.SelectionError):
         selection.pooled_inner_score(y, np.full(6, np.nan), panel)
 
@@ -243,12 +247,11 @@ def test_no_signal_data_is_not_beaten_by_an_honest_flexible_model(columns) -> No
     splits = cv.outer_splits(d, "household")
     units = {s.outer: unit(d, columns, "ols", outer=s.outer) for s in splits}
     fam = assemble.family_prediction_set("ols", units, splits, d.n)
-    assert fam is not None
     bench = assemble.benchmark_sets(d, splits)["mean"]
-    from healthcare_cost.modeling.metrics import mse_by_panel, pooled_rmse
+    from healthcare_cost.modeling.metrics import person_pooled_rmse
 
-    ols_rmse = pooled_rmse(mse_by_panel(d.y, fam.pred, d.panel))
-    mean_rmse = pooled_rmse(mse_by_panel(d.y, bench.pred, d.panel))
+    ols_rmse = person_pooled_rmse(d.y, fam.pred)
+    mean_rmse = person_pooled_rmse(d.y, bench.pred)
     assert ols_rmse > 0.95 * mean_rmse
 
 
@@ -260,7 +263,7 @@ def test_each_observation_gets_exactly_one_honest_outer_prediction(
     rows = cv.evaluation_rows_complete(units, data.n)
     assert sorted(rows.tolist()) == list(range(data.n))
     fam = assemble.family_prediction_set("ols", units, splits, data.n)
-    assert fam is not None and fam.evaluated.all() and np.isfinite(fam.pred).all()
+    assert fam.complete and fam.evaluated.all() and np.isfinite(fam.pred).all()
     broken = dict(units)
     broken[0] = replace(units[0], evaluation_rows=units[1].evaluation_rows)
     with pytest.raises(assemble.AssemblyError):
@@ -352,8 +355,8 @@ def test_all_configurations_failing_marks_the_unit_failed_with_no_substitute(  #
     assert u.failure_reason == "all_configurations_failed_in_inner_cv"
 
 
-def test_family_failing_in_any_fold_is_removed_from_every_fold_and_ols_is_mandatory(  # type: ignore[no-untyped-def]
-    data, columns, monkeypatch
+def test_family_failing_in_one_fold_is_excluded_in_that_fold_only(  # type: ignore[no-untyped-def]
+    data, columns
 ) -> None:
     splits = cv.outer_splits(data, "household")
     fams = ("ols", "tweedie", "two_part")
@@ -361,6 +364,10 @@ def test_family_failing_in_any_fold_is_removed_from_every_fold_and_ols_is_mandat
         f: {s.outer: unit(data, columns, f, outer=s.outer) for s in splits}
         for f in fams
     }
+    clean_sets = {
+        f: assemble.family_prediction_set(f, units[f], splits, data.n) for f in fams
+    }
+    clean = assemble.procedure_set("traditional", fams, clean_sets, splits, data.n)
     units["tweedie"][3] = replace(
         units["tweedie"][3],
         failed=True,
@@ -371,15 +378,49 @@ def test_family_failing_in_any_fold_is_removed_from_every_fold_and_ols_is_mandat
     sets = {
         f: assemble.family_prediction_set(f, units[f], splits, data.n) for f in fams
     }
-    assert sets["tweedie"] is None  # failed in one fold: no prediction set at all
+    tw = sets["tweedie"]
+    assert not tw.complete and tw.failed_folds == {3: "forced"}
+    assert not tw.evaluated[splits[3].evaluation].any()  # no substituted prediction
+    assert np.isnan(tw.pred[splits[3].evaluation]).all()
+    with pytest.raises(assemble.IncompleteSetError):
+        tw.require_complete()
     proc = assemble.procedure_set("traditional", fams, sets, splits, data.n)
-    assert proc is not None and proc.roster == ("ols", "two_part")
-    assert "tweedie" in proc.failed_families
-    assert set(proc.selected_by_fold.values()) <= {"ols", "two_part"}  # every fold
-    assert len(proc.selected_by_fold) == 5
-    sets["ols"] = None
-    with pytest.raises(assemble.AssemblyError):
-        assemble.procedure_set("traditional", fams, sets, splits, data.n)
+    assert proc.complete
+    assert proc.roster_by_fold[3] == ("ols", "two_part")
+    assert all(proc.roster_by_fold[o] == fams for o in (0, 1, 2, 4))
+    assert proc.failed_families_by_fold == {3: {"tweedie": "forced"}}
+    assert set(proc.selected_by_fold) == {0, 1, 2, 3, 4}
+    assert proc.selected_by_fold[3] != "tweedie"
+    for o in (0, 1, 2, 4):  # other folds are untouched by the failure in fold 3
+        assert proc.selected_by_fold[o] == clean.selected_by_fold[o]
+
+
+def test_olsfailure_is_a_family_failure_and_empty_fold_makes_a_procedure_incomplete(  # type: ignore[no-untyped-def]
+    data, columns
+) -> None:
+    splits = cv.outer_splits(data, "household")
+    fams = ("ols", "tweedie")
+    units = {
+        f: {s.outer: unit(data, columns, f, outer=s.outer) for s in splits}
+        for f in fams
+    }
+    for f in fams:
+        units[f][2] = replace(
+            units[f][2], failed=True, failure_reason="forced", pred=None, selected=None
+        )
+    sets = {
+        f: assemble.family_prediction_set(f, units[f], splits, data.n) for f in fams
+    }
+    proc = assemble.procedure_set("traditional", fams, sets, splits, data.n)
+    assert not proc.complete and 2 in proc.failed_folds
+    assert not proc.evaluated[splits[2].evaluation].any()
+    with pytest.raises(assemble.IncompleteSetError):
+        proc.require_complete()
+    # a family that was not run at all is a prespecified restriction, not a failure
+    restricted = assemble.procedure_set(
+        "traditional", fams, {"ols": sets["ols"]}, splits, data.n
+    )
+    assert restricted.failed_families_by_fold == {2: {"ols": "forced"}}  # not tweedie
 
 
 def test_procedure_family_choice_depends_only_on_inner_scores(data, columns) -> None:  # type: ignore[no-untyped-def]
@@ -393,7 +434,6 @@ def test_procedure_family_choice_depends_only_on_inner_scores(data, columns) -> 
         f: assemble.family_prediction_set(f, units[f], splits, data.n) for f in fams
     }
     proc = assemble.procedure_set("traditional", fams, sets, splits, data.n)
-    assert proc is not None
     for s in splits:
         scores = {f: units[f][s.outer].selected_score for f in fams}
         chosen = selection.select_family(scores, fams)

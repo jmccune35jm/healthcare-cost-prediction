@@ -6,60 +6,72 @@
     "safety_factor": 1.5,
     "scenarios": [
       {
-        "cumulative_hours": 0.4624891347222729,
-        "hours": 0.4624891347222729,
+        "cumulative_hours": 0.45716080165002493,
+        "hours": 0.45716080165002493,
         "required": true,
         "scenario": "primary"
       },
       {
-        "cumulative_hours": 0.4753952633676818,
-        "hours": 0.0129061286454089,
+        "cumulative_hours": 0.4695822806446813,
+        "hours": 0.012421478994656353,
         "required": true,
         "scenario": "h1_no_prior_year"
       },
       {
-        "cumulative_hours": 0.4753952633676818,
+        "cumulative_hours": 0.4695822806446813,
         "hours": 0.0,
         "scenario": "weighted_evaluation"
       },
       {
-        "cumulative_hours": 0.5737616662314394,
-        "hours": 0.09836640286375768,
+        "cumulative_hours": 0.565589627608036,
+        "hours": 0.0960073469633547,
         "required": true,
         "scenario": "demographic_ablation"
       },
       {
-        "cumulative_hours": 0.6721280690951972,
-        "hours": 0.09836640286375768,
+        "cumulative_hours": 0.6615969745713907,
+        "hours": 0.0960073469633547,
         "required": true,
         "scenario": "psu_grouped"
       },
       {
-        "cumulative_hours": 0.6819647093815729,
-        "hours": 0.00983664028637577,
+        "cumulative_hours": 0.7073130547363932,
+        "hours": 0.0457160801650025,
         "required": true,
         "scenario": "panel26_to_panel27"
       },
       {
-        "cumulative_hours": 0.7803311122453306,
-        "hours": 0.09836640286375768,
+        "cumulative_hours": 0.8033204016997479,
+        "hours": 0.0960073469633547,
         "required": true,
         "scenario": "demographic_sensitivity"
       },
       {
-        "cumulative_hours": 0.8786975151090882,
-        "hours": 0.09836640286375768,
+        "cumulative_hours": 0.8993277486631026,
+        "hours": 0.0960073469633547,
         "required": true,
         "scenario": "condition_flag_sensitivity"
       },
       {
-        "cumulative_hours": 0.977063917972846,
-        "hours": 0.09836640286375768,
+        "cumulative_hours": 0.9953350956264573,
+        "hours": 0.0960073469633547,
         "required": false,
         "scenario": "nominal_dollars"
+      },
+      {
+        "cumulative_hours": 1.1096252960389634,
+        "hours": 0.11429020041250623,
+        "required": true,
+        "scenario": "full_development_selection"
+      },
+      {
+        "cumulative_hours": 1.1127306657876277,
+        "hours": 0.0031053697486640884,
+        "required": true,
+        "scenario": "full_development_h1_reduced"
       }
     ],
-    "total_hours": 0.977063917972846,
+    "total_hours": 1.1127306657876277,
     "within_budget": true
   },
   "n_outer_training_rows": 11587,
@@ -70,43 +82,43 @@
         "estimator_fits": 37,
         "failed": false,
         "inner_failures": 0,
-        "seconds": 41.02093162480742
+        "seconds": 40.121216624975204
       },
       "ols": {
         "estimator_fits": 4,
         "failed": false,
         "inner_failures": 0,
-        "seconds": 2.0498179169371724
+        "seconds": 2.0790911251679063
       },
       "rf": {
         "estimator_fits": 37,
         "failed": false,
         "inner_failures": 0,
-        "seconds": 174.59906708309427
+        "seconds": 173.18766599986702
       },
       "ridge": {
         "estimator_fits": 16,
         "failed": false,
         "inner_failures": 0,
-        "seconds": 0.17984420899301767
+        "seconds": 0.16599224973469973
       },
       "tweedie": {
         "estimator_fits": 37,
         "failed": false,
         "inner_failures": 0,
-        "seconds": 1.6949577908962965
+        "seconds": 1.5045410422608256
       },
       "two_part": {
         "estimator_fits": 23,
         "failed": false,
         "inner_failures": 0,
-        "seconds": 2.4501660419628024
+        "seconds": 2.378677750006318
       }
     },
     "n_outer_training_rows": 11587,
     "n_rows": 14688,
     "synthetic": true,
-    "total_seconds": 222.00528095802292
+    "total_seconds": 219.44630550034344
   },
   "reduced_policy": {
     "families": {
@@ -114,25 +126,25 @@
         "estimator_fits": 4,
         "failed": false,
         "inner_failures": 0,
-        "seconds": 1.5469714170321822
+        "seconds": 1.5086937500163913
       },
       "tweedie": {
         "estimator_fits": 37,
         "failed": false,
         "inner_failures": 0,
-        "seconds": 2.2717724996618927
+        "seconds": 2.163195750210434
       },
       "two_part": {
         "estimator_fits": 23,
         "failed": false,
         "inner_failures": 0,
-        "seconds": 0.3818917078897357
+        "seconds": 0.3582946672104299
       }
     },
     "n_outer_training_rows": 11587,
     "n_rows": 14688,
     "synthetic": true,
-    "total_seconds": 4.209912708029151
+    "total_seconds": 4.040797625202686
   },
   "synthetic": true
 }

@@ -113,6 +113,11 @@ def _finite_coefficients(*arrays: Any) -> None:
             raise FitFailureError("nonfinite_coefficients")
 
 
+def _coef(values: Any) -> list[float]:
+    """Plain-float coefficient / importance vector (aggregate model parameters)."""
+    return [float(v) for v in np.asarray(values, dtype=np.float64).ravel()]
+
+
 def apply_nonnegative_rule(raw: np.ndarray) -> tuple[np.ndarray, int]:
     """Prespecified nonnegative rule: ``max(raw, 0)``; returns the number clipped."""
     raw = np.asarray(raw, dtype=np.float64)
@@ -171,6 +176,8 @@ class OLSFitter(FamilyFitter):
                     "n_design_columns": int(a.shape[1]),
                     "rank_deficient": bool(rank < a.shape[1]),
                     "condition_number": float(sv[0] / sv[-1]) if sv[-1] > 0 else None,
+                    "coef": _coef(beta[1:]),
+                    "intercept": float(beta[0]),
                 },
             )
 
@@ -185,7 +192,10 @@ class RidgeFitter(FamilyFitter):
             m = Ridge(alpha=params["alpha"], solver="cholesky", fit_intercept=True)
             m.fit(x_train, y_train)
             _finite_coefficients(m.coef_, m.intercept_)
-            return ConfigOutcome(pred_raw=_check_prediction(m.predict(x_test), y_train))
+            return ConfigOutcome(
+                pred_raw=_check_prediction(m.predict(x_test), y_train),
+                diagnostics={"coef": _coef(m.coef_), "intercept": float(m.intercept_)},
+            )
 
         return _run_guarded(fit)
 
@@ -208,7 +218,11 @@ class TweedieFitter(FamilyFitter):
             _finite_coefficients(m.coef_, m.intercept_)
             return ConfigOutcome(
                 pred_raw=_check_prediction(m.predict(x_test), y_train),
-                diagnostics={"n_iter": int(m.n_iter_)},
+                diagnostics={
+                    "n_iter": int(m.n_iter_),
+                    "coef": _coef(m.coef_),
+                    "intercept": float(m.intercept_),
+                },
             )
 
         return _run_guarded(fit)
@@ -230,7 +244,12 @@ class RandomForestFitter(FamilyFitter):
                 random_state=ctx.seed,
             )
             m.fit(x_train, y_train)
-            return ConfigOutcome(pred_raw=_check_prediction(m.predict(x_test), y_train))
+            return ConfigOutcome(
+                pred_raw=_check_prediction(m.predict(x_test), y_train),
+                diagnostics={
+                    "impurity_importance": _coef(m.feature_importances_),
+                },
+            )
 
         return _run_guarded(fit)
 
@@ -280,12 +299,15 @@ class TwoPartFitter(FamilyFitter):
         n_pos, n_zero = int(positive.sum()), int((~positive).sum())
         logistic: dict[float, np.ndarray | FitFailureError] = {}
         gamma: dict[float, np.ndarray | FitFailureError] = {}
+        coefs: dict[str, dict[float, list[float]]] = {"logistic": {}, "gamma": {}}
         for c_val in sorted({p["C"] for p in cfgs.values()}):
             logistic[c_val] = self._logistic(
-                c_val, x_train, positive, x_test, n_pos, n_zero
+                c_val, x_train, positive, x_test, n_pos, n_zero, coefs["logistic"]
             )
         for a_val in sorted({p["alpha"] for p in cfgs.values()}):
-            gamma[a_val] = self._gamma(a_val, x_train, y_train, positive, x_test, n_pos)
+            gamma[a_val] = self._gamma(
+                a_val, x_train, y_train, positive, x_test, n_pos, coefs["gamma"]
+            )
         out: dict[str, ConfigOutcome] = {}
         for cid, p in cfgs.items():
             lg, gm = logistic[p["C"]], gamma[p["alpha"]]
@@ -307,12 +329,17 @@ class TwoPartFitter(FamilyFitter):
                 out[cid] = ConfigOutcome(failure=e.reason, detail=e.detail)
                 continue
             out[cid] = ConfigOutcome(
-                pred_raw=pred, extras={"p_positive": lg, "mu_positive": gm}
+                pred_raw=pred,
+                extras={"p_positive": lg, "mu_positive": gm},
+                diagnostics={
+                    "coef_logistic": coefs["logistic"].get(p["C"]),
+                    "coef_gamma": coefs["gamma"].get(p["alpha"]),
+                },
             )
         return out
 
     @staticmethod
-    def _logistic(c_val, x_train, positive, x_test, n_pos, n_zero):  # type: ignore[no-untyped-def]
+    def _logistic(c_val, x_train, positive, x_test, n_pos, n_zero, sink):  # type: ignore[no-untyped-def]
         if n_pos < spec.MIN_CLASS_COUNT or n_zero < spec.MIN_CLASS_COUNT:
             return FitFailureError(
                 "degenerate_class", f"{n_zero} zeros, {n_pos} positives"
@@ -328,6 +355,7 @@ class TwoPartFitter(FamilyFitter):
             )
             m.fit(x_train, positive.astype(int))
             _finite_coefficients(m.coef_, m.intercept_)
+            sink[c_val] = _coef(m.coef_)
             p = m.predict_proba(x_test)[:, list(m.classes_).index(1)]
             if not np.all(np.isfinite(p)):
                 raise FitFailureError("nonfinite_prediction")
@@ -339,7 +367,7 @@ class TwoPartFitter(FamilyFitter):
             return e
 
     @staticmethod
-    def _gamma(a_val, x_train, y_train, positive, x_test, n_pos):  # type: ignore[no-untyped-def]
+    def _gamma(a_val, x_train, y_train, positive, x_test, n_pos, sink):  # type: ignore[no-untyped-def]
         if n_pos < spec.MIN_POSITIVE_COUNT:
             return FitFailureError("too_few_positives", f"{n_pos} positives")
 
@@ -353,6 +381,7 @@ class TwoPartFitter(FamilyFitter):
             )
             m.fit(x_train[positive], y_train[positive])
             _finite_coefficients(m.coef_, m.intercept_)
+            sink[a_val] = _coef(m.coef_)
             mu = m.predict(x_test)
             if not np.all(np.isfinite(mu)):
                 raise FitFailureError("nonfinite_prediction")

@@ -6,10 +6,19 @@ without that observation.  Predictions are stored in the deterministic row order
 the modeling table; rows that are not evaluated in a scheme (the earlier panel under
 the temporal sensitivity) are ``NaN`` with ``evaluated = False``.
 
-Uniform failure policy: a *family* whose unit failed in **any** outer fold (every
-configuration excluded, or no configuration refitted) is removed from every procedure
-roster in **all** folds and recorded; the roster is therefore identical across folds.
-OLS failing is a procedure failure.  Historical-mean substitution never occurs.
+Failure policy (amendment 002, R3), applied **within each outer-training partition**:
+
+* a configuration that failed in an inner fold is excluded in that partition (cv);
+* a family whose unit failed in an outer fold has no valid prediction there; a
+  *multi-family procedure* simply selects among the families that are valid **in that
+  fold** (the roster may differ between folds; a failure in one fold never changes the
+  roster of another fold) and records the fold's roster and the failed families;
+* a *standalone family* without a valid prediction for every eligible observation is
+  labelled ``complete = False``: its predictions exist only where valid and no
+  comparable primary score is computed on that subset (metrics and hypothesis
+  contrasts refuse an incomplete set);
+* a procedure with no valid family in some fold is incomplete in the same way;
+* a failed prediction is never replaced by a historical mean.
 """
 
 from __future__ import annotations
@@ -27,7 +36,11 @@ from healthcare_cost.modeling.data import ModelData
 
 
 class AssemblyError(ValueError):
-    """The unit results cannot form a complete, honest out-of-fold prediction set."""
+    """The unit results cannot form a consistent out-of-fold prediction set."""
+
+
+class IncompleteSetError(AssemblyError):
+    """A primary score was requested for an incomplete prediction set."""
 
 
 @dataclass
@@ -41,8 +54,25 @@ class PredictionSet:
     extras: dict[str, np.ndarray] = field(default_factory=dict)
     selected_by_fold: dict[int, str] = field(default_factory=dict)  # config or family
     inner_score_by_fold: dict[int, float] = field(default_factory=dict)
-    roster: tuple[str, ...] = ()
-    failed_families: dict[str, str] = field(default_factory=dict)
+    roster_by_fold: dict[int, tuple[str, ...]] = field(default_factory=dict)
+    failed_families_by_fold: dict[int, dict[str, str]] = field(default_factory=dict)
+    failed_folds: dict[int, str] = field(default_factory=dict)
+    complete: bool = True
+    restricted_roster_excluding: tuple[str, ...] = ()
+
+    @property
+    def incomplete_reason(self) -> str:
+        if self.complete:
+            return ""
+        return "no valid prediction in outer fold(s) " + ", ".join(
+            f"{k} ({v})" for k, v in sorted(self.failed_folds.items())
+        )
+
+    def require_complete(self) -> None:
+        if not self.complete:
+            raise IncompleteSetError(
+                f"{self.name}: INCOMPLETE - {self.incomplete_reason}"
+            )
 
 
 def _empty(n: int) -> np.ndarray:
@@ -51,12 +81,10 @@ def _empty(n: int) -> np.ndarray:
 
 def family_prediction_set(
     family: str, units: Mapping[int, UnitResult], splits: Sequence[OuterSplit], n: int
-) -> PredictionSet | None:
-    """Prediction set of a family, or ``None`` if the family failed in any fold."""
+) -> PredictionSet:
+    """Prediction set of a family; ``complete`` is False if any fold failed."""
     if {s.outer for s in splits} != set(units):
         raise AssemblyError(f"{family}: units do not cover the outer folds")
-    if any(u.failed for u in units.values()):
-        return None
     pred, raw = _empty(n), _empty(n)
     evaluated = np.zeros(n, dtype=bool)
     extras: dict[str, np.ndarray] = {}
@@ -67,6 +95,10 @@ def family_prediction_set(
             raise AssemblyError(
                 f"{family}: outer fold {s.outer} rows do not match the plan"
             )
+        if u.failed:
+            out.complete = False
+            out.failed_folds[s.outer] = u.failure_reason
+            continue
         if evaluated[s.evaluation].any():
             raise AssemblyError("an observation was evaluated twice")
         assert u.pred is not None and u.pred_raw is not None
@@ -78,6 +110,7 @@ def family_prediction_set(
         assert u.selected is not None and u.selected_score is not None
         out.selected_by_fold[s.outer] = u.selected
         out.inner_score_by_fold[s.outer] = u.selected_score
+        out.roster_by_fold[s.outer] = (family,)
     out.extras = extras
     return out
 
@@ -101,17 +134,8 @@ def benchmark_sets(
     }
 
 
-def surviving_roster(
-    roster: Sequence[str], family_sets: Mapping[str, PredictionSet | None]
-) -> tuple[tuple[str, ...], dict[str, str]]:
-    """Roster after uniform removal of families that failed in any fold."""
-    keep, failed = [], {}
-    for f in roster:
-        if family_sets.get(f) is None:
-            failed[f] = "family failed in at least one outer fold (or was not run)"
-        else:
-            keep.append(f)
-    return tuple(keep), failed
+def _valid_in_fold(fs: PredictionSet | None, outer: int) -> bool:
+    return fs is not None and outer in fs.inner_score_by_fold
 
 
 def procedure_set(
@@ -120,24 +144,40 @@ def procedure_set(
     family_sets: Mapping[str, PredictionSet | None],
     splits: Sequence[OuterSplit],
     n: int,
-) -> PredictionSet | None:
-    """Select a family in every outer fold from inner scores and stitch predictions."""
-    keep, failed = surviving_roster(roster, family_sets)
-    if "ols" in roster and "ols" not in keep:
-        raise AssemblyError("OLS failed: procedure failure (not a family exclusion)")
-    if not keep:
-        return None
+) -> PredictionSet:
+    """Select a family in every outer fold among the families valid in that fold.
+
+    ``roster`` lists the families the procedure is defined over; families absent from
+    ``family_sets`` are not part of this run (a prespecified restricted roster) and are
+    not failures.  A family present but without a valid unit in a fold is recorded as
+    failed *for that fold only*.  A fold in which no family is valid makes the
+    procedure incomplete (no replacement prediction is made).
+    """
     pred, raw = _empty(n), _empty(n)
     evaluated = np.zeros(n, dtype=bool)
-    out = PredictionSet(name, pred, raw, evaluated, roster=keep, failed_families=failed)
+    out = PredictionSet(name, pred, raw, evaluated)
     extras: dict[str, np.ndarray] = {}
+    defined = tuple(f for f in roster if f in family_sets)
     for s in splits:
+        valid = [f for f in defined if _valid_in_fold(family_sets[f], s.outer)]
+        failed = {
+            f: _fold_failure_reason(family_sets[f], s.outer)
+            for f in defined
+            if f not in valid
+        }
+        out.roster_by_fold[s.outer] = tuple(valid)
+        if failed:
+            out.failed_families_by_fold[s.outer] = failed
+        if not valid:
+            out.complete = False
+            out.failed_folds[s.outer] = "no valid family in the roster"
+            continue
         scores = {}
-        for f in keep:
+        for f in valid:
             fs = family_sets[f]
             assert fs is not None
             scores[f] = fs.inner_score_by_fold[s.outer]
-        chosen = selection.select_family(scores, keep)
+        chosen = selection.select_family(scores, valid)
         fs = family_sets[chosen]
         assert fs is not None
         pred[s.evaluation] = fs.pred[s.evaluation]
@@ -151,6 +191,12 @@ def procedure_set(
     return out
 
 
+def _fold_failure_reason(fs: PredictionSet | None, outer: int) -> str:
+    if fs is None:
+        return "family was not run"
+    return fs.failed_folds.get(outer, "no valid unit")
+
+
 def forced_family_set(
     name: str,
     chosen_by_fold: Mapping[int, str],
@@ -158,19 +204,23 @@ def forced_family_set(
     splits: Sequence[OuterSplit],
     n: int,
 ) -> PredictionSet:
-    """Predictions from a *prescribed* family in each fold (H1 fixed-class variant)."""
+    """Predictions from a *prescribed* family in each fold (same-class H1 variant)."""
     pred, raw = _empty(n), _empty(n)
     evaluated = np.zeros(n, dtype=bool)
     out = PredictionSet(name, pred, raw, evaluated)
     for s in splits:
-        fam = chosen_by_fold[s.outer]
-        fs = family_sets.get(fam)
-        if fs is None:
-            raise AssemblyError(f"family {fam} is unavailable for {name}")
+        fam = chosen_by_fold.get(s.outer)
+        fs = family_sets.get(fam) if fam is not None else None
+        if fam is None or not _valid_in_fold(fs, s.outer):
+            out.complete = False
+            out.failed_folds[s.outer] = f"prescribed family {fam} has no valid unit"
+            continue
+        assert fs is not None
         pred[s.evaluation] = fs.pred[s.evaluation]
         raw[s.evaluation] = fs.pred_raw[s.evaluation]
         evaluated[s.evaluation] = True
         out.selected_by_fold[s.outer] = fam
+        out.roster_by_fold[s.outer] = (fam,)
     return out
 
 

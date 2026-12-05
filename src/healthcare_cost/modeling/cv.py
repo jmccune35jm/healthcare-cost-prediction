@@ -4,13 +4,18 @@ Outer folds (frozen): household key ``Pnn:DUID`` hashed with SHA-256, seed
 2026120201, five folds; identical for every procedure.  Inner folds (frozen): the same
 rule with three folds and seed ``20261202010 + outer_fold`` applied to the households
 of the outer-training set only.  The PSU-grouped sensitivity uses the PSU-cell rule
-of ``psu_folds``; the temporal sensitivity trains on the earlier panel only.
+of ``psu_folds``; the temporal sensitivity trains on the earlier panel only.  The
+``full`` scheme is the post-evaluation full-development selection: one split whose
+training partition is every development row (inner seed ``base + 5``) and whose
+"evaluation" rows are the same rows, so its predictions are *refit* (in-sample)
+predictions and are never reported as out-of-sample performance.
 
 One *unit* evaluates one family in one outer fold:
 
 1. restrict to outer-training rows and build the inner folds;
 2. fit the preprocessing on each inner-training fold, evaluate every configuration;
-3. score each configuration by the pooled inner-validation equal-panel MSE;
+3. score each configuration by the person-pooled inner-validation MSE (amendment 002,
+   R1; the panel MSEs are kept as secondary diagnostics);
 4. exclude configurations that failed in any inner fold (recorded);
 5. select by the frozen rule, refit on the full outer-training set (preprocessing
    refitted), and predict the outer evaluation fold (the only place outer rows are
@@ -83,6 +88,9 @@ def outer_splits(data: ModelData, scheme: str) -> list[OuterSplit]:
         fold = _psu_assignment(
             data.psu_cell, psu_folds.PSU_FOLD_SEED, spec.N_OUTER_FOLDS
         )
+    elif scheme == "full":
+        rows = np.arange(n)
+        return [OuterSplit(spec.FULL_DEVELOPMENT_OUTER, rows, rows)]
     elif scheme == "temporal":
         earlier = data.panel == EARLIER_PANEL
         if not earlier.any() or not (data.panel == LATER_PANEL).any():
@@ -111,7 +119,7 @@ def inner_assignment(
     data: ModelData, scheme: str, outer: int, train: np.ndarray
 ) -> np.ndarray:
     """Inner fold id of every outer-training row (3 folds, outer-training groups only)."""
-    if scheme == "household":
+    if scheme in ("household", "full"):
         a = _hash_assignment(
             data.household[train], spec.INNER_FOLD_SEED_BASE + outer, spec.N_INNER_FOLDS
         )

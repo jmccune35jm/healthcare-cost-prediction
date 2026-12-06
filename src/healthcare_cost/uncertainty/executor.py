@@ -177,6 +177,26 @@ def run_units(
     return report
 
 
+def open_scenario(
+    root: Path,
+    data: ModelData,
+    registry: Mapping[str, Any],
+    name: str,
+    base: Path,
+    inputs: Mapping[str, str],
+    plan4: Mapping[str, Any],
+) -> tuple[UnitStore, ModelData, tuple[str, ...], Mapping[str, Mapping[int, Any]]]:
+    """Scenario view, carried-forward Phase 4 units and the unit store of one scenario."""
+    sc = spec.SCENARIOS[name]
+    p4 = plan4[sc["phase4_scenario"]]
+    _sp, units4, view = develop.load_scenario(
+        root, spec.PHASE4_RUN_ID, data, p4, registry
+    )
+    ctx4, columns, _fams = exec4.scenario_context(root, view, p4, registry)
+    ctx = scenario_context(inputs, view, name, columns, context_digest(ctx4))
+    return UnitStore(base, name, ctx), view, columns, units4
+
+
 def execute(
     root: Path,
     *,
@@ -227,14 +247,9 @@ def execute(
     }
     plan4 = {s["name"]: s for s in exec4.scenario_plan(None)}
     for name in names:
-        sc = spec.SCENARIOS[name]
-        p4 = plan4[sc["phase4_scenario"]]
-        _sp, units4, view = develop.load_scenario(
-            root, spec.PHASE4_RUN_ID, data, p4, registry
+        store, view, columns, units4 = open_scenario(
+            root, data, registry, name, base, inputs, plan4
         )
-        ctx4, columns, _fams = exec4.scenario_context(root, view, p4, registry)
-        ctx = scenario_context(inputs, view, name, columns, context_digest(ctx4))
-        store = UnitStore(base, name, ctx)
         rep = run_units(
             view,
             scenario=name,

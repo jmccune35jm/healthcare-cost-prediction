@@ -324,10 +324,21 @@ def _unit_status(col: Collected) -> dict[str, Any]:
         for r in col.unit_records
         if r["failed"]
     ]
+    by_fold: dict[str, list[dict[str, Any]]] = {}
+    for r in sorted(col.unit_records, key=lambda r: (r["unit"], r["outer"])):
+        if r["unit"].startswith("dist_") and not r["failed"]:
+            by_fold.setdefault(r["unit"].removeprefix("dist_"), []).append(
+                {
+                    "scalars": r.get("scalars", {}),
+                    "configuration": r.get("carried_forward_configuration")
+                    or r.get("selected"),
+                }
+            )
     return {
-        "n_units": len(col.unit_records),
-        "n_failed": len(failed),
+        "units_total": len(col.unit_records),
+        "units_failed": len(failed),
         "failed": failed,
+        "distribution_parameters_by_fold": by_fold,
         "model_fits": sum(r["n_model_fits"] for r in col.unit_records),
         "compute_seconds": round(sum(r["seconds"] for r in col.unit_records), 1),
     }

@@ -92,7 +92,7 @@ def test_result_tree_is_json_serializable_aggregate_only(built) -> None:  # type
 
     assert longest_list(res) < col.rows.size // 4
     assert res["n_evaluated"] == col.rows.size
-    assert res["units"]["n_failed"] == 0
+    assert res["units"]["units_failed"] == 0
     assert all(c["complete"] for c in res["candidate_status"].values())
 
 

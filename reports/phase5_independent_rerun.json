@@ -1,0 +1,129 @@
+{
+ "all_within_tolerance": true,
+ "document": "phase5_independent_rerun",
+ "kind": "independent refit of a predeclared subset from scratch (not a regeneration of reports)",
+ "tolerance_relative_same_machine": 1e-08,
+ "units": [
+  {
+   "arrays_compared": 6,
+   "arrays_missing_in_refit": [],
+   "calibrator_or_selection_identical": true,
+   "fold": 0,
+   "max_relative_difference": 0.0,
+   "scenario": "primary",
+   "unit": "cal_ols",
+   "within_tolerance": true
+  },
+  {
+   "arrays_compared": 6,
+   "arrays_missing_in_refit": [],
+   "calibrator_or_selection_identical": true,
+   "fold": 0,
+   "max_relative_difference": 0.0,
+   "scenario": "primary",
+   "unit": "cal_ridge",
+   "within_tolerance": true
+  },
+  {
+   "arrays_compared": 6,
+   "arrays_missing_in_refit": [],
+   "calibrator_or_selection_identical": true,
+   "fold": 0,
+   "max_relative_difference": 0.0,
+   "scenario": "primary",
+   "unit": "cal_two_part",
+   "within_tolerance": true
+  },
+  {
+   "arrays_compared": 6,
+   "arrays_missing_in_refit": [],
+   "calibrator_or_selection_identical": true,
+   "fold": 0,
+   "max_relative_difference": 0.0,
+   "scenario": "primary",
+   "unit": "cal_hgb",
+   "within_tolerance": true
+  },
+  {
+   "arrays_compared": 2,
+   "arrays_missing_in_refit": [],
+   "calibrator_or_selection_identical": true,
+   "fold": 0,
+   "max_relative_difference": 0.0,
+   "scenario": "primary",
+   "unit": "dist_D1_two_part_gamma",
+   "within_tolerance": true
+  },
+  {
+   "arrays_compared": 2,
+   "arrays_missing_in_refit": [],
+   "calibrator_or_selection_identical": true,
+   "fold": 0,
+   "max_relative_difference": 0.0,
+   "scenario": "primary",
+   "unit": "dist_D2_two_part_lognormal",
+   "within_tolerance": true
+  },
+  {
+   "arrays_compared": 1,
+   "arrays_missing_in_refit": [],
+   "calibrator_or_selection_identical": true,
+   "fold": 0,
+   "max_relative_difference": 0.0,
+   "scenario": "primary",
+   "unit": "dist_D3_tweedie_cpg",
+   "within_tolerance": true
+  },
+  {
+   "arrays_compared": 1,
+   "arrays_missing_in_refit": [],
+   "calibrator_or_selection_identical": true,
+   "fold": 0,
+   "max_relative_difference": 0.0,
+   "scenario": "primary",
+   "unit": "dist_D4_hgb_quantile",
+   "within_tolerance": true
+  },
+  {
+   "arrays_compared": 6,
+   "arrays_missing_in_refit": [],
+   "calibrator_or_selection_identical": true,
+   "fold": 0,
+   "max_relative_difference": 0.0,
+   "scenario": "panel26_to_panel27",
+   "unit": "cal_ols",
+   "within_tolerance": true
+  },
+  {
+   "arrays_compared": 2,
+   "arrays_missing_in_refit": [],
+   "calibrator_or_selection_identical": true,
+   "fold": 0,
+   "max_relative_difference": 0.0,
+   "scenario": "panel26_to_panel27",
+   "unit": "dist_D1_two_part_gamma",
+   "within_tolerance": true
+  },
+  {
+   "arrays_compared": 2,
+   "arrays_missing_in_refit": [],
+   "calibrator_or_selection_identical": true,
+   "fold": 0,
+   "max_relative_difference": 0.0,
+   "scenario": "panel26_to_panel27",
+   "unit": "dist_D2_two_part_lognormal",
+   "within_tolerance": true
+  },
+  {
+   "arrays_compared": 1,
+   "arrays_missing_in_refit": [],
+   "calibrator_or_selection_identical": true,
+   "fold": 0,
+   "max_relative_difference": 0.0,
+   "scenario": "panel26_to_panel27",
+   "unit": "dist_D3_tweedie_cpg",
+   "within_tolerance": true
+  }
+ ],
+ "units_refit": 12
+}

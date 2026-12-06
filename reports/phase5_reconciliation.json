@@ -1,0 +1,436 @@
+{
+ "corrections_to_phase5_completion_report": [
+  "The Phase 5 completion report described the $100,000 event O/E ratios 0.655 (D1) and 0.500 (D2) as underprediction. O/E = observed / expected, so a ratio below 1 means the model OVERpredicts the event probability (mean predicted 1.42% and 1.87% against an observed 0.93%). D3 (0.826) also overpredicts at $100,000. The same direction applies to D3 at $25,000 and $50,000 (O/E 0.59 and 0.66); D1 at $25,000 (1.08) mildly underpredicts.",
+  "The excess ratios 1.24, 0.56 and 3.45 are individual tail diagnostics at the person-specific 99% quantile (not fixed-dollar attachments): ratio > 1 (D1 1.24, D3 3.45) means the realised excess above the predicted 99% quantile is larger than the model implies; ratio < 1 (D2 0.56) means the model overstates it.",
+  "The tag count '5 (no new ones)' was self-contradictory (see tag_reconciliation)."
+ ],
+ "document": "phase5_reconciliation",
+ "event_calibration": {
+  "definition": "O/E = (number of observed events) / (sum over persons of the predicted event probability); O/E < 1: the model OVERpredicts events; O/E > 1: it UNDERpredicts them",
+  "event": "y >= threshold; predicted probability P(Y > threshold | x) (equal to P(Y >= threshold) for the continuous positive part)",
+  "thresholds": {
+   "fixed_100000": {
+    "models": {
+     "B0_training_marginal": {
+      "direction": "approximately calibrated in aggregate",
+      "mean_predicted_probability": 0.009323052641861552,
+      "observed_over_expected": 1.0004600860076098,
+      "sum_predicted_probability": 136.9369972036625
+     },
+     "B1_prior_year_group_empirical": {
+      "direction": "approximately calibrated in aggregate",
+      "mean_predicted_probability": 0.009320735436781254,
+      "observed_over_expected": 1.0007088079254947,
+      "sum_predicted_probability": 136.90296209544306
+     },
+     "D1_two_part_gamma": {
+      "direction": "overpredicts events",
+      "mean_predicted_probability": 0.014237357828393183,
+      "observed_over_expected": 0.6551315321533194,
+      "sum_predicted_probability": 209.11831178343908
+     },
+     "D2_two_part_lognormal": {
+      "direction": "overpredicts events",
+      "mean_predicted_probability": 0.018653338783355587,
+      "observed_over_expected": 0.5000360609036432,
+      "sum_predicted_probability": 273.98024004992686
+     },
+     "D3_tweedie_cpg": {
+      "direction": "overpredicts events",
+      "mean_predicted_probability": 0.011289718887228187,
+      "observed_over_expected": 0.826180185804458,
+      "sum_predicted_probability": 165.82339101560763
+     }
+    },
+    "observed_events": 137,
+    "observed_prevalence": 0.009327342047930284
+   },
+   "fixed_25000": {
+    "models": {
+     "B0_training_marginal": {
+      "direction": "approximately calibrated in aggregate",
+      "mean_predicted_probability": 0.08605224276486344,
+      "observed_over_expected": 1.000051156311206,
+      "sum_predicted_probability": 1263.9353417303141
+     },
+     "B1_prior_year_group_empirical": {
+      "direction": "approximately calibrated in aggregate",
+      "mean_predicted_probability": 0.08605447239537418,
+      "observed_over_expected": 1.0000252454606906,
+      "sum_predicted_probability": 1263.968090543256
+     },
+     "D1_two_part_gamma": {
+      "direction": "underpredicts events",
+      "mean_predicted_probability": 0.07963857697715582,
+      "observed_over_expected": 1.080589937020842,
+      "sum_predicted_probability": 1169.7314186404647
+     },
+     "D2_two_part_lognormal": {
+      "direction": "overpredicts events",
+      "mean_predicted_probability": 0.08999089799877227,
+      "observed_over_expected": 0.9562816550774762,
+      "sum_predicted_probability": 1321.7863098059672
+     },
+     "D3_tweedie_cpg": {
+      "direction": "overpredicts events",
+      "mean_predicted_probability": 0.14547171587763674,
+      "observed_over_expected": 0.5915696007364117,
+      "sum_predicted_probability": 2136.6885628107284
+     }
+    },
+    "observed_events": 1264,
+    "observed_prevalence": 0.0860566448801743
+   },
+   "fixed_50000": {
+    "models": {
+     "B0_training_marginal": {
+      "direction": "approximately calibrated in aggregate",
+      "mean_predicted_probability": 0.03375787312444765,
+      "observed_over_expected": 1.0003314798991925,
+      "sum_predicted_probability": 495.835640451887
+     },
+     "B1_prior_year_group_empirical": {
+      "direction": "approximately calibrated in aggregate",
+      "mean_predicted_probability": 0.03377445903105902,
+      "observed_over_expected": 0.999840238737024,
+      "sum_predicted_probability": 496.0792542481949
+     },
+     "D1_two_part_gamma": {
+      "direction": "overpredicts events",
+      "mean_predicted_probability": 0.03796955196036873,
+      "observed_over_expected": 0.8893721794788316,
+      "sum_predicted_probability": 557.696779193896
+     },
+     "D2_two_part_lognormal": {
+      "direction": "overpredicts events",
+      "mean_predicted_probability": 0.043654306765095116,
+      "observed_over_expected": 0.7735562807706473,
+      "sum_predicted_probability": 641.1944577657171
+     },
+     "D3_tweedie_cpg": {
+      "direction": "overpredicts events",
+      "mean_predicted_probability": 0.05115721342065102,
+      "observed_over_expected": 0.6601036476157256,
+      "sum_predicted_probability": 751.3971507225222
+     }
+    },
+    "observed_events": 496,
+    "observed_prevalence": 0.03376906318082789
+   },
+   "training_p95": {
+    "models": {
+     "B0_training_marginal": {
+      "direction": "approximately calibrated in aggregate",
+      "mean_predicted_probability": 0.0500239951594665,
+      "observed_over_expected": 0.994892918085939,
+      "sum_predicted_probability": 734.752440902244
+     },
+     "B1_prior_year_group_empirical": {
+      "direction": "approximately calibrated in aggregate",
+      "mean_predicted_probability": 0.050039665371959974,
+      "observed_over_expected": 0.9945813615773419,
+      "sum_predicted_probability": 734.9826049833481
+     },
+     "D1_two_part_gamma": {
+      "direction": "overpredicts events",
+      "mean_predicted_probability": 0.051699683931442066,
+      "observed_over_expected": 0.962646475450712,
+      "sum_predicted_probability": 759.3649575850211
+     },
+     "D2_two_part_lognormal": {
+      "direction": "overpredicts events",
+      "mean_predicted_probability": 0.05841373573731518,
+      "observed_over_expected": 0.8520002682644037,
+      "sum_predicted_probability": 857.9809505096854
+     },
+     "D3_tweedie_cpg": {
+      "direction": "overpredicts events",
+      "mean_predicted_probability": 0.08239639584524858,
+      "observed_over_expected": 0.6040132946104879,
+      "sum_predicted_probability": 1210.2382621750112
+     }
+    },
+    "observed_events": 731,
+    "observed_prevalence": 0.04976851851851852
+   }
+  }
+ },
+ "fixed_attachment_excess": {
+  "attachments": {
+   "100000": {
+    "B0_training_marginal": {
+     "expected_total_excess": 11112000.555513712,
+     "observed_over_expected": 1.001343742692872
+    },
+    "B1_prior_year_group_empirical": {
+     "expected_total_excess": 11084627.935585152,
+     "observed_over_expected": 1.003816482585077
+    },
+    "D1_two_part_gamma": {
+     "expected_total_excess": 19983174.19968298,
+     "observed_over_expected": 0.5568150541989417
+    },
+    "D2_two_part_lognormal": {
+     "expected_total_excess": 42491684.83913292,
+     "observed_over_expected": 0.26186140340606057
+    },
+    "D3_tweedie_cpg": {
+     "expected_total_excess": 7384246.722629833,
+     "observed_over_expected": 1.5068472984473378
+    },
+    "observed_total_excess": 11126932.225063372,
+    "persons_exceeding": 137
+   },
+   "25000": {
+    "B0_training_marginal": {
+     "expected_total_excess": 44610471.2464578,
+     "observed_over_expected": 1.0004835272140014
+    },
+    "B1_prior_year_group_empirical": {
+     "expected_total_excess": 44590679.144362435,
+     "observed_over_expected": 1.0009276037002832
+    },
+    "D1_two_part_gamma": {
+     "expected_total_excess": 57306144.77544482,
+     "observed_over_expected": 0.7788351807336955
+    },
+    "D2_two_part_lognormal": {
+     "expected_total_excess": 86075591.87240097,
+     "observed_over_expected": 0.5185214606423819
+    },
+    "D3_tweedie_cpg": {
+     "expected_total_excess": 59533429.28918217,
+     "observed_over_expected": 0.7496971391742921
+    },
+    "observed_total_excess": 44632041.623334885,
+    "persons_exceeding": 1264
+   },
+   "250000": {
+    "B0_training_marginal": {
+     "expected_total_excess": 3264962.045048791,
+     "observed_over_expected": 1.000143812912456
+    },
+    "B1_prior_year_group_empirical": {
+     "expected_total_excess": 3254111.016573606,
+     "observed_over_expected": 1.0034788524786906
+    },
+    "D1_two_part_gamma": {
+     "expected_total_excess": 6257031.311875295,
+     "observed_over_expected": 0.5218819318599295
+    },
+    "D2_two_part_lognormal": {
+     "expected_total_excess": 21476513.762803793,
+     "observed_over_expected": 0.1520466321868825
+    },
+    "D3_tweedie_cpg": {
+     "expected_total_excess": 511417.64834962285,
+     "observed_over_expected": 6.38505847282999
+    },
+    "observed_total_excess": 3265431.588749548,
+    "persons_exceeding": 19
+   },
+   "50000": {
+    "B0_training_marginal": {
+     "expected_total_excess": 24577103.983510997,
+     "observed_over_expected": 1.0008010465983177
+    },
+    "B1_prior_year_group_empirical": {
+     "expected_total_excess": 24552731.62719614,
+     "observed_over_expected": 1.0017944953142626
+    },
+    "D1_two_part_gamma": {
+     "expected_total_excess": 37151068.47503096,
+     "observed_over_expected": 0.6620749388563311
+    },
+    "D2_two_part_lognormal": {
+     "expected_total_excess": 63277757.52853912,
+     "observed_over_expected": 0.3887114896250868
+    },
+    "D3_tweedie_cpg": {
+     "expected_total_excess": 26358640.712624125,
+     "observed_over_expected": 0.9331585667569413
+    },
+    "observed_total_excess": 24596791.38905349,
+    "persons_exceeding": 496
+   }
+  },
+  "definition": "ratio = sum_i (y_i - A)+ / sum_i E[(Y - A)+ | x_i] at a FIXED dollar attachment A; >1: the model understates excess above A; <1: overstates it"
+ },
+ "individual_tail_excess": {
+  "candidates": {
+   "D1_two_part_gamma": {
+    "0.950": {
+     "denominator_sum_expected_excess": 23351646.56587223,
+     "exceedance_rate": 0.028118191721132897,
+     "mean_expected_excess_per_person": 1589.8452182647216,
+     "mean_observed_excess_per_person": 1031.1153977888061,
+     "median_person_quantile_q": 27935.81974738707,
+     "n_persons": 14688,
+     "nominal_exceedance_rate": 0.050000000000000044,
+     "numerator_sum_observed_excess": 15145022.962721985,
+     "ratio": 0.6485633858837179
+    },
+    "0.990": {
+     "denominator_sum_expected_excess": 5243824.533960147,
+     "exceedance_rate": 0.008101851851851851,
+     "mean_expected_excess_per_person": 357.01419757353943,
+     "mean_observed_excess_per_person": 442.365465266696,
+     "median_person_quantile_q": 61133.74577776082,
+     "n_persons": 14688,
+     "nominal_exceedance_rate": 0.010000000000000009,
+     "numerator_sum_observed_excess": 6497463.953837231,
+     "ratio": 1.2390696736243256
+    }
+   },
+   "D2_two_part_lognormal": {
+    "0.950": {
+     "denominator_sum_expected_excess": 33831818.08951411,
+     "exceedance_rate": 0.04895152505446623,
+     "mean_expected_excess_per_person": 2303.3645213449145,
+     "mean_observed_excess_per_person": 1161.8335148109388,
+     "median_person_quantile_q": 17941.878086242774,
+     "n_persons": 14688,
+     "nominal_exceedance_rate": 0.050000000000000044,
+     "numerator_sum_observed_excess": 17065010.66554307,
+     "ratio": 0.5044071418329193
+    },
+    "0.990": {
+     "denominator_sum_expected_excess": 12195874.745458245,
+     "exceedance_rate": 0.014705882352941176,
+     "mean_expected_excess_per_person": 830.3291629533119,
+     "mean_observed_excess_per_person": 468.1762513869608,
+     "median_person_quantile_q": 45478.96860322066,
+     "n_persons": 14688,
+     "nominal_exceedance_rate": 0.010000000000000009,
+     "numerator_sum_observed_excess": 6876572.780371681,
+     "ratio": 0.5638441623822451
+    }
+   },
+   "D3_tweedie_cpg": {
+    "0.950": {
+     "denominator_sum_expected_excess": 12561122.713544339,
+     "exceedance_rate": 0.09082244008714598,
+     "mean_expected_excess_per_person": 855.1962631770383,
+     "mean_observed_excess_per_person": 1054.082088992578,
+     "median_person_quantile_q": 34900.211258879106,
+     "n_persons": 14688,
+     "nominal_exceedance_rate": 0.050000000000000044,
+     "numerator_sum_observed_excess": 15482357.723122988,
+     "ratio": 1.2325616169985152
+    },
+    "0.990": {
+     "denominator_sum_expected_excess": 2271758.689296552,
+     "exceedance_rate": 0.010280501089324618,
+     "mean_expected_excess_per_person": 154.66766675493955,
+     "mean_observed_excess_per_person": 533.809655283981,
+     "median_person_quantile_q": 56262.78634962522,
+     "n_persons": 14688,
+     "nominal_exceedance_rate": 0.010000000000000009,
+     "numerator_sum_observed_excess": 7840596.216811113,
+     "ratio": 3.4513332132291508
+    }
+   }
+  },
+  "definition": "ratio = sum_i (y_i - q_i)+ / sum_i (1 - a)(ES_i - q_i)+, q_i = person i's own predicted a-quantile, ES_i its integrated-quantile expected shortfall; pooled over all evaluated persons; thresholds are person-specific, not fixed dollars; ratio > 1: the model UNDERstates tail excess, < 1 it OVERstates it",
+  "identity": "for a correct predictive law E[(Y - q)+ | x] = (1 - a)(ES - q) per person"
+ },
+ "phase4b_unit_count": {
+  "corrected_count": 160,
+  "statement": "The figure 190 is a miscount first made in the Phase 4B completion report; 160 verified units are the correct count and no units are missing. This count is preserved.",
+  "units_expected": 160,
+  "units_verified_at_phase5_preflight": 160
+ },
+ "schema_version": 1,
+ "status": "supplementary reading of accepted Phase 5 artifacts; no accepted prediction, unit or report was changed",
+ "tag_reconciliation": {
+  "reconciliation": "The Phase 5 completion report wrote '5 local tags (no new ones)'. That sentence was wrong: the repository holds 5 tags because the one authorized Phase 5 tag, predictive-uncertainty-protocol-v1, was created in Phase 5 (4 tags existed at its start). No tag other than the authorized one was created.",
+  "tag_count_at_phase5_start": 4,
+  "tag_count_now": 5,
+  "tags": [
+   {
+    "commit": "57c47c3",
+    "commit_subject": "Phase 4B-0: revise and freeze the model-development protocol (amendment 002: person-pooled selection, per-fold failure policy, H1/H3 definitions, full-roster temporal sensitivity)",
+    "object_type": "tag",
+    "tag": "model-development-protocol-v1",
+    "tagged": "2026-12-04 19:54:42 -0500"
+   },
+   {
+    "commit": "94d1d17",
+    "commit_subject": "Phase 5B: predictive-uncertainty protocol v1 (frozen), procedure and executor layers, synthetic validation, tests",
+    "object_type": "tag",
+    "tag": "predictive-uncertainty-protocol-v1",
+    "tagged": "2026-12-05 17:33:07 -0500"
+   },
+   {
+    "commit": "7c0f3eb",
+    "commit_subject": "Phase 2C: research specification finalization and freeze",
+    "object_type": "tag",
+    "tag": "research-spec-v1",
+    "tagged": "2026-12-02 16:08:42 -0500"
+   },
+   {
+    "commit": "35b7cad",
+    "commit_subject": "Finalize specification amendment 001 as a separate approved record",
+    "object_type": "tag",
+    "tag": "research-spec-v1-amendment-001",
+    "tagged": "2026-12-02 23:08:49 -0500"
+   },
+   {
+    "commit": "4568279",
+    "commit_subject": "Phase 4B-0: finalize specification amendment 002 (approved record, verifier, tests)",
+    "object_type": "tag",
+    "tag": "research-spec-v1-amendment-002",
+    "tagged": "2026-12-04 10:46:09 -0500"
+   }
+  ],
+  "tags_at_phase5_start": [
+   "model-development-protocol-v1",
+   "research-spec-v1",
+   "research-spec-v1-amendment-001",
+   "research-spec-v1-amendment-002"
+  ],
+  "tags_created_during_phase5": [
+   "predictive-uncertainty-protocol-v1"
+  ]
+ },
+ "tweedie": {
+  "closed_form_checks": {
+   "max_absolute_error_p_zero_vs_exp_minus_lambda": 0.0,
+   "max_relative_error_mean_vs_mu": 7.489294741101405e-15,
+   "max_relative_error_variance_vs_phi_mu_power": 7.48977734516955e-15
+  },
+  "conclusion": "The implementation reproduces its own closed forms and independent simulation to Monte Carlo accuracy. The large gap between the implied and the observed zero mass follows from the Tweedie structure P(Y=0)=exp(-mu^(2-p)/(phi(2-p))) at the carried power (grid edge 1.1) and the Pearson dispersion: an empirical misspecification of the carried configuration, not a demonstrated implementation defect.",
+  "dispersion_phi": 14953.673222488713,
+  "implied_zero_mass_at_typical_means": {
+   "mu=2000": {
+    "dispersion_giving_observed_zero_share": 527.0579862644441,
+    "implied_p_zero": 0.9328673291399543
+   },
+   "mu=20000": {
+    "dispersion_giving_observed_zero_share": 4186.570398267705,
+    "implied_p_zero": 0.5757988766868628
+   },
+   "mu=500": {
+    "dispersion_giving_observed_zero_share": 151.35766045250426,
+    "implied_p_zero": 0.9802413925085987
+   },
+   "mu=8000": {
+    "dispersion_giving_observed_zero_share": 1835.3225073289307,
+    "implied_p_zero": 0.7850670143734108
+   }
+  },
+  "model_zero_mass": {
+   "mean_p_zero_implied_by_fit": 0.8075284362066175,
+   "observed_zero_share": 0.139229302832244
+  },
+  "persons": 14688,
+  "power": 1.1,
+  "simulation_checks": {
+   "max_abs_z_mean": 2.934893445469339,
+   "max_abs_z_zero_mass": 2.0675762312601482,
+   "note": "|z| beyond about 4 across 120 persons would indicate an implementation defect",
+   "persons_checked": 120,
+   "replications": 20000
+  }
+ }
+}

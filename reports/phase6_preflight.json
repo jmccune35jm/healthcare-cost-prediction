@@ -1,0 +1,97 @@
+{
+  "consumer_credit_risk": {
+    "head": "8927b85",
+    "present": true,
+    "unchanged_at_expected_commit": true
+  },
+  "current_state_verifier": {
+    "n_checks": 24,
+    "ok": true
+  },
+  "data_preflight": {
+    "artifacts_checked": 15,
+    "extracted_development_files": {
+      "HC-244": {
+        "crc32_matches": true,
+        "size_matches": true
+      },
+      "HC-252": {
+        "crc32_matches": true,
+        "size_matches": true
+      }
+    },
+    "holdout": {
+      "access_probes": {
+        "authorize_holdout": "denied: SealedHoldoutError",
+        "grant_extract": "denied: SealedHoldoutError",
+        "grant_parse": "denied: SealedHoldoutError"
+      },
+      "archive_sha256_matches_pin": true,
+      "extracted_data_like_files": [],
+      "extracted_directories": []
+    },
+    "ok": true,
+    "pin_mismatches": []
+  },
+  "development_dataset_digest": "3bfe243858028f1bf4939e3512aa63d630447d6f260e11b3eecc1bb65356fa9e",
+  "document": "phase6_preflight",
+  "git": {
+    "head": "9c12bd4",
+    "no_remote": true,
+    "phase5_checkpoint_is_ancestor": true,
+    "uncommitted_entries": 15,
+    "uncommitted_entries_outside_phase6_paths": 0,
+    "working_tree_clean": false
+  },
+  "historical_checkpoint_verifier": {
+    "checkpoint_assertion_failed": [],
+    "historical_verifier_failures": [
+      {
+        "check": "no_additional_freeze_tag",
+        "detail": "model-development-protocol-v1, predictive-uncertainty-protocol-v1, research-spec-v1-amendment-001, research-spec-v1-amendment-002"
+      }
+    ]
+  },
+  "historical_lock_hashes_match": {
+    "requirements-phase3.lock": true,
+    "requirements-phase4.lock": true,
+    "requirements.lock": true
+  },
+  "ok": true,
+  "phase4_artifacts": {
+    "ok": true,
+    "run_id": "phase4b_run1",
+    "units_expected": 160,
+    "units_verified": 160
+  },
+  "phase5_artifacts": {
+    "dataset_digest": "3bfe243858028f1bf4939e3512aa63d630447d6f260e11b3eecc1bb65356fa9e",
+    "manifest_chain": {
+      "head_sha256": "e05307015cfbda49b522a17cac55b8574bcae87844cf4e20744b8890700ed0c1",
+      "interrupted_invocations": [
+        "9b1246e6"
+      ],
+      "n_records": 3,
+      "ok": true,
+      "problems": []
+    },
+    "run_id": "phase5_run1",
+    "units_by_scenario": {
+      "full_development": 10,
+      "panel26_to_panel27": 10,
+      "primary": 50,
+      "psu_grouped": 40
+    },
+    "units_verified": 110
+  },
+  "problems": [],
+  "pytest_full_suite": "1122 passed in 607.32s (0:10:07)",
+  "verifiers": {
+    "amendment_001_current": true,
+    "amendment_002_current": true,
+    "model_development_protocol": true,
+    "phase3_protocol_and_addendum": true,
+    "predictive_uncertainty_protocol": true,
+    "research_specification_with_tag": true
+  }
+}

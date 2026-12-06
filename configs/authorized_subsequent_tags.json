@@ -1,0 +1,71 @@
+{
+  "document": "authorized_subsequent_tags",
+  "integrity": {
+    "digest_convention": "sha256 of canonical JSON of every top-level field except 'integrity'",
+    "registry_digest_sha256": "9b2f42db7332dc3866463cedf2f0e406c8d09cbd6477c841ee9bb81517c09ef6"
+  },
+  "original_freeze_commit": "7c0f3eb3188be33224992a7d5b60c6b1728d52ee",
+  "original_freeze_tag": "research-spec-v1",
+  "purpose": "records which tags other than the original freeze tag are authorized, so that the repository's current tag set can be verified without altering the historical Phase 2D checkpoint assertion",
+  "rules": [
+    "a tag absent from this list is unauthorized",
+    "a pinned commit must still be the tag's commit (tags are never moved)",
+    "a tag must be annotated and an ancestor of HEAD",
+    "creating, moving or deleting a tag requires a new human-reviewed authorization and a new registry record"
+  ],
+  "schema_version": 1,
+  "signature": "none (tags are ordinary unsigned annotated local tags; no signing is claimed)",
+  "tags": [
+    {
+      "commit": "35b7cadde49edb9be98be439e51ffc2e209e86ef",
+      "governing_record": {
+        "kind": "file_sha256",
+        "path": "configs/amendments/research_spec_v1_amendment_001.json",
+        "sha256": "59bbc292be9c25431c8d7b27bba915afb67d96a6cebe029b25df658392ae13da"
+      },
+      "phase": "2E",
+      "purpose": "approval of specification amendment 001",
+      "tag": "research-spec-v1-amendment-001"
+    },
+    {
+      "commit": "4568279ff0a05d385d54377255608c3e9ebb7bcf",
+      "governing_record": {
+        "kind": "file_sha256",
+        "path": "configs/amendments/research_spec_v1_amendment_002.json",
+        "sha256": "b174fe1e36af916292f0041be18265c83068b1f13b23b270965f8f4963f7778f"
+      },
+      "phase": "4A",
+      "purpose": "approval of specification amendment 002",
+      "tag": "research-spec-v1-amendment-002"
+    },
+    {
+      "commit": "57c47c379ce61c24c71350928ba4786a2c4d6ef1",
+      "governing_record": {
+        "kind": "file_sha256",
+        "path": "configs/model_development_protocol_v1.json",
+        "sha256": "0068aa0ecac82c2cbe22c4cdbcb9b30b356a545c89336db71e71e3a2e24fae70"
+      },
+      "phase": "4A",
+      "purpose": "freeze of the Phase 4 model-development protocol",
+      "tag": "model-development-protocol-v1"
+    },
+    {
+      "commit": "94d1d174f26e226b9543d6ed071b7b48747a5bd7",
+      "governing_record": {
+        "kind": "file_sha256",
+        "path": "configs/predictive_uncertainty_protocol_v1.json",
+        "sha256": "21d6c476c487993616af1382879931043a5816088b45c89b337066cefb44bd6a"
+      },
+      "phase": "5B",
+      "purpose": "freeze of the Phase 5 predictive-uncertainty protocol",
+      "tag": "predictive-uncertainty-protocol-v1"
+    },
+    {
+      "commit": null,
+      "governing_record": null,
+      "phase": "6A/6B",
+      "purpose": "freeze of the Phase 6 financial-risk protocol (self-referential: pinned by its protocol verifier)",
+      "tag": "financial-risk-protocol-v1"
+    }
+  ]
+}

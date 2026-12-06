@@ -1,0 +1,99 @@
+{
+ "document": "phase6_independent_rerun",
+ "failed_units_in_rerun": [],
+ "latent_correlation_used_by_rerun": 0.06890211225649413,
+ "passed": true,
+ "purpose": "independent recomputation of a predeclared subset from the frozen inputs; distinct from regenerating reports from stored artifacts",
+ "schema_version": 1,
+ "subset": [
+  "analysis|dependence",
+  "analysis|anchoring",
+  "analysis|reference",
+  "sim|D2|indep|N1000",
+  "sim|D2|hh_hat|N1000",
+  "sim|D1|indep|N1000",
+  "sim|B1|hh_hat|N1000",
+  "sim|D2_ols|indep|N1000",
+  "sim|D2|indep|N500",
+  "composition|500",
+  "refit|00",
+  "refit|17"
+ ],
+ "tolerance_relative": 1e-12,
+ "tolerance_scope": "same machine and software; 1e-06 would apply across platforms",
+ "units": {
+  "analysis|anchoring": {
+   "max_relative_difference_series": 0.0,
+   "max_relative_difference_summary_values": 0.0,
+   "mismatches": [],
+   "passed": true
+  },
+  "analysis|dependence": {
+   "max_relative_difference_series": 0.0,
+   "max_relative_difference_summary_values": 0.0,
+   "mismatches": [],
+   "passed": true
+  },
+  "analysis|reference": {
+   "max_relative_difference_series": 0.0,
+   "max_relative_difference_summary_values": 0.0,
+   "mismatches": [],
+   "passed": true
+  },
+  "composition|500": {
+   "max_relative_difference_series": 0.0,
+   "max_relative_difference_summary_values": 0.0,
+   "mismatches": [],
+   "passed": true
+  },
+  "refit|00": {
+   "max_relative_difference_series": 0.0,
+   "max_relative_difference_summary_values": 0.0,
+   "mismatches": [],
+   "passed": true
+  },
+  "refit|17": {
+   "max_relative_difference_series": 0.0,
+   "max_relative_difference_summary_values": 0.0,
+   "mismatches": [],
+   "passed": true
+  },
+  "sim|B1|hh_hat|N1000": {
+   "max_relative_difference_series": 0.0,
+   "max_relative_difference_summary_values": 0.0,
+   "mismatches": [],
+   "passed": true
+  },
+  "sim|D1|indep|N1000": {
+   "max_relative_difference_series": 0.0,
+   "max_relative_difference_summary_values": 0.0,
+   "mismatches": [],
+   "passed": true
+  },
+  "sim|D2_ols|indep|N1000": {
+   "max_relative_difference_series": 0.0,
+   "max_relative_difference_summary_values": 0.0,
+   "mismatches": [],
+   "passed": true
+  },
+  "sim|D2|hh_hat|N1000": {
+   "max_relative_difference_series": 0.0,
+   "max_relative_difference_summary_values": 0.0,
+   "mismatches": [],
+   "passed": true
+  },
+  "sim|D2|indep|N1000": {
+   "max_relative_difference_series": 0.0,
+   "max_relative_difference_summary_values": 0.0,
+   "mismatches": [],
+   "passed": true
+  },
+  "sim|D2|indep|N500": {
+   "max_relative_difference_series": 0.0,
+   "max_relative_difference_summary_values": 0.0,
+   "mismatches": [],
+   "passed": true
+  }
+ },
+ "wall_seconds": 17.7
+}

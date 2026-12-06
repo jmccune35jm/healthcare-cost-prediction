@@ -22,6 +22,7 @@ PHASE6_PREFIXES = (
     "configs/financial_risk_protocol_v1.json",
     "configs/phase6_authorization.json",
     "docs/financial_risk_protocol.md",
+    "docs/phase7_proposed_holdout_checklist.md",
     "docs/current_state_verification.md",
     "reports/",
     "notebooks/04_financial_risk.ipynb",
@@ -85,6 +86,35 @@ def cmd_authorize(root: Path, write: bool) -> int:
     return 0
 
 
+def cmd_rerun(root: Path, write: bool) -> int:
+    from healthcare_cost.financial_risk import report, rerun_check
+
+    rec = rerun_check.rerun(root, log=lambda m: print(m, flush=True))
+    text = json.dumps(rec, indent=1, sort_keys=True) + "\n"
+    if write:
+        _write(root / report.RERUN_JSON, text)
+    print(json.dumps({"passed": rec["passed"], "written": write}))
+    return 0 if rec["passed"] else 1
+
+
+def cmd_report(root: Path, write: bool) -> int:
+    from healthcare_cost.financial_risk import report
+
+    doc = report.compute(root)
+    if write:
+        report.write_json(root, doc)
+    print(json.dumps({"written": write}))
+    return 0
+
+
+def cmd_render(root: Path, write: bool) -> int:
+    from healthcare_cost.financial_risk import render
+
+    render.render_all(root, write=write)
+    print(json.dumps({"written": write}))
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", type=Path, default=Path.cwd())
@@ -96,7 +126,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     r.add_argument("--write", action="store_true")
     a = sub.add_parser("authorize")
     a.add_argument("--write", action="store_true")
+    for name in ("rerun", "report", "render"):
+        sub.add_parser(name).add_argument("--write", action="store_true")
     args = parser.parse_args(argv)
+    if args.command == "rerun":
+        return cmd_rerun(args.root, args.write)
+    if args.command == "report":
+        return cmd_report(args.root, args.write)
+    if args.command == "render":
+        return cmd_render(args.root, args.write)
     if args.command == "authorize":
         return cmd_authorize(args.root, args.write)
     if args.command == "preflight":

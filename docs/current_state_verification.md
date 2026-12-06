@@ -10,6 +10,7 @@ the tags that exist beyond `research-spec-v1`:
 - `research-spec-v1-amendment-002` (Phase 4A, approval of amendment 002)
 - `model-development-protocol-v1` (Phase 4A)
 - `predictive-uncertainty-protocol-v1` (Phase 5A)
+- `financial-risk-protocol-v1` (Phase 6, after the first version of this note)
 
 ## Diagnosis
 

@@ -5,7 +5,7 @@
     "unchanged_at_expected_commit": true
   },
   "current_state_verifier": {
-    "n_checks": 24,
+    "n_checks": 26,
     "ok": true
   },
   "data_preflight": {
@@ -36,10 +36,10 @@
   "development_dataset_digest": "3bfe243858028f1bf4939e3512aa63d630447d6f260e11b3eecc1bb65356fa9e",
   "document": "phase6_preflight",
   "git": {
-    "head": "9c12bd4",
+    "head": "ba79d17",
     "no_remote": true,
     "phase5_checkpoint_is_ancestor": true,
-    "uncommitted_entries": 15,
+    "uncommitted_entries": 23,
     "uncommitted_entries_outside_phase6_paths": 0,
     "working_tree_clean": false
   },
@@ -48,7 +48,7 @@
     "historical_verifier_failures": [
       {
         "check": "no_additional_freeze_tag",
-        "detail": "model-development-protocol-v1, predictive-uncertainty-protocol-v1, research-spec-v1-amendment-001, research-spec-v1-amendment-002"
+        "detail": "financial-risk-protocol-v1, model-development-protocol-v1, predictive-uncertainty-protocol-v1, research-spec-v1-amendment-001, research-spec-v1-amendment-002"
       }
     ]
   },
@@ -57,6 +57,7 @@
     "requirements-phase4.lock": true,
     "requirements.lock": true
   },
+  "note": "The working tree was clean (no uncommitted entries) at the start of Phase 6, before any Phase 6 file existed; entries counted here are Phase 6 work. Interrupted Phase 5 invocations are historical and are disclosed by the manifest chain.",
   "ok": true,
   "phase4_artifacts": {
     "ok": true,
@@ -85,7 +86,7 @@
     "units_verified": 110
   },
   "problems": [],
-  "pytest_full_suite": "1122 passed in 607.32s (0:10:07)",
+  "pytest_full_suite": "1179 passed in 345.47s (0:05:45)",
   "verifiers": {
     "amendment_001_current": true,
     "amendment_002_current": true,

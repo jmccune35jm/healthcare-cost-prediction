@@ -1,0 +1,30 @@
+{
+  "authorized_analyses": [
+    "anchoring_validation",
+    "household_dependence_estimation",
+    "aggregate_simulation_core_matrix",
+    "composition_resampling",
+    "parameter_refit_sensitivity"
+  ],
+  "authorized_by": "Phase 6 prompt of the project owner (human-review decision); identity not cryptographically verified",
+  "authorized_on": "2026-12-06",
+  "authorized_scope": "development_aggregate_financial_risk_simulation",
+  "authorized_sources": [
+    "HC-244",
+    "HC-252"
+  ],
+  "document": "phase6_authorization",
+  "integrity": {
+    "authorization_digest_sha256": "6a88eb60209cdd79dd5b5c9e760d1f3a2c42d779958dd2b3b4c3447b6360f64e",
+    "digest_convention": "sha256 of canonical JSON of every top-level field except 'integrity'"
+  },
+  "opens_holdout": false,
+  "prohibited_sources": [
+    "HC-257"
+  ],
+  "protocol_commit": "26a74c577800db6ed5adf3ec91af849f195df906",
+  "protocol_digest_sha256": "724a3996dad739b1d5645158b33e643f66f2b709d5b9221eb8abe9632a8ac37e",
+  "protocol_tag": "financial-risk-protocol-v1",
+  "schema_version": 1,
+  "statement": "authorizes development-only aggregate financial-risk simulation under the frozen financial-risk protocol on HC-244 and HC-252; it grants no permission to modify the protocol, open HC-257, evaluate on the holdout, begin Phase 7 or price stop-loss coverage"
+}

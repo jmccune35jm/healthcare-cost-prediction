@@ -61,6 +61,30 @@ def cmd_reconcile5(root: Path, write: bool) -> int:
     return 0
 
 
+def cmd_authorize(root: Path, write: bool) -> int:
+    import subprocess
+
+    from healthcare_cost.financial_risk import guard, spec
+
+    commit = subprocess.run(
+        ["git", "rev-list", "-n", "1", spec.TAG],
+        cwd=root,
+        capture_output=True,
+        check=True,
+        text=True,
+    ).stdout.strip()
+    doc = guard.build_authorization(root, protocol_commit=commit)
+    text = json.dumps(doc, indent=2, sort_keys=True) + "\n"
+    if write:
+        path = root / spec.AUTHORIZATION_PATH
+        if path.exists():
+            print("refusing to overwrite an existing authorization")
+            return 2
+        _write(path, text)
+    print(doc["integrity"]["authorization_digest_sha256"])
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", type=Path, default=Path.cwd())
@@ -70,7 +94,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     p.add_argument("--pytest-summary", default=None)
     r = sub.add_parser("reconcile5")
     r.add_argument("--write", action="store_true")
+    a = sub.add_parser("authorize")
+    a.add_argument("--write", action="store_true")
     args = parser.parse_args(argv)
+    if args.command == "authorize":
+        return cmd_authorize(args.root, args.write)
     if args.command == "preflight":
         return cmd_preflight(args.root, args.write, args.pytest_summary)
     if args.command == "reconcile5":

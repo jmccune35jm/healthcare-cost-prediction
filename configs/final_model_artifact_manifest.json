@@ -1,0 +1,308 @@
+{
+  "accepted_unit_files_sha256": {
+    "phase4/actuarial": "924455a1163c871589e1b35ecdc53154095e076034f6b800d8608ce1d172d0d2",
+    "phase4/nonlinear": "34a792a394690448b82110d006bf64a494f07e2d21b546ceba87360b5589579b",
+    "phase4/primary_ols": "3b4d0d57fcffa00edacac90fbf2ef6737a8753109e0a08eae842b4c46d71023a",
+    "phase4/ridge": "6a0412c54deeadf0f1b3d93015e23b75243365868ac7cd02739f351049616d8e",
+    "phase4/traditional_reduced": "38ff70618d6e5cf057238b78f3cf11cd69161835545797a48102438b538bab04",
+    "phase5/D1_two_part_gamma": "5737b3fb6aeefc18b8dffe37d68aaee66967777ec5eea0d24cf021b11b3944c7",
+    "phase5/D2_two_part_lognormal": "fdd23270b9d3ba8793138c4e618ee9bb9d117cfa43d8a6b56d42acc3b7023c12",
+    "phase5/D3_tweedie_cpg": "9def5362a09d313cd3b7f87ddee4197876387761c0ad51e2ea60201c8a372177",
+    "phase5/D4_hgb_quantile": "d18e50e1d1c17d24e581c150166dba509e43e0534215294b459082a637174dbe",
+    "phase5/cal_ols": "c7ec3ed6b34690f66b4db32654a4b0cc2d031e50ff6d0351ed309ac934fff965"
+  },
+  "construction": "Final procedures are reconstructed deterministically as the frozen Phase 4 and Phase 5 development-only procedures with training set = all 14,688 development persons (cohort A of HC-244 and HC-252), frozen seeds (cv.model_seed(5, 3) for the mean families, the Phase 5 seeds for the distributions), preprocessing learned on training rows only, and the accepted selected hyperparameters.  Nothing is retrained on or tuned with holdout records; the evaluation set at execution is development rows plus holdout predictor rows whose outcome is poisoned (NaN), so any use of a holdout outcome is impossible and visible.",
+  "date": "2026-12-06",
+  "development_dataset": {
+    "digest_sha256": "3bfe243858028f1bf4939e3512aa63d630447d6f260e11b3eecc1bb65356fa9e",
+    "n_persons": 14688,
+    "n_primary_bc": 14107,
+    "panels": [
+      "HC-244",
+      "HC-252"
+    ]
+  },
+  "distribution_carry_forward": {
+    "two_part": "two_part|C=0.1,alpha=1.0"
+  },
+  "document": "final_model_artifact_manifest",
+  "feature_policies": {
+    "no_prior_year_expenditure": {
+      "columns": [
+        "ACTLIM1",
+        "ADLHLP1",
+        "AGEY1X",
+        "CHBRON1",
+        "COGLIM1",
+        "DVTOTY1",
+        "ERTOTY1",
+        "HHTOTDY1",
+        "IADLHP1",
+        "INSCOVY1",
+        "INSURCY1",
+        "INSY1X",
+        "IPDISY1",
+        "IPNGTDY1",
+        "JTPAIN1_M18",
+        "MCDEVY1",
+        "MCREVY1",
+        "MILDIF1",
+        "MNHLTH1",
+        "MNHLTH2",
+        "OBDRVY1",
+        "OBTOTVY1",
+        "OPDRVY1",
+        "OPTOTVY1",
+        "PRVEVY1",
+        "REGIONY1",
+        "RTHLTH1",
+        "RTHLTH2",
+        "RXTOTY1",
+        "SEX",
+        "SOCLIM1",
+        "TRIEVY1",
+        "UNINSY1",
+        "WLKDIF1",
+        "WLKLIM1"
+      ],
+      "columns_digest_sha256": "8e2d47fd0562d8b7888ba8b82aab32fa1da1b734994ab95cad32e56e64b6ba6e",
+      "n_predictors": 35
+    },
+    "primary": {
+      "columns": [
+        "ACTLIM1",
+        "ADLHLP1",
+        "AGEY1X",
+        "CHBRON1",
+        "COGLIM1",
+        "DVTEXPY1",
+        "DVTOTY1",
+        "ERTEXPY1",
+        "ERTOTY1",
+        "HHAEXPY1",
+        "HHNEXPY1",
+        "HHTOTDY1",
+        "IADLHP1",
+        "INSCOVY1",
+        "INSURCY1",
+        "INSY1X",
+        "IPDISY1",
+        "IPNGTDY1",
+        "IPTEXPY1",
+        "JTPAIN1_M18",
+        "MCDEVY1",
+        "MCREVY1",
+        "MILDIF1",
+        "MNHLTH1",
+        "MNHLTH2",
+        "OBDRVY1",
+        "OBTOTVY1",
+        "OBVEXPY1",
+        "OPDRVY1",
+        "OPTEXPY1",
+        "OPTOTVY1",
+        "OTHEXPY1",
+        "PRVEVY1",
+        "REGIONY1",
+        "RTHLTH1",
+        "RTHLTH2",
+        "RXEXPY1",
+        "RXTOTY1",
+        "SEX",
+        "SOCLIM1",
+        "TOTEXPY1",
+        "TOTMCDY1",
+        "TOTMCRY1",
+        "TOTOTHY1",
+        "TOTPRVY1",
+        "TOTSLFY1",
+        "TOTTRIY1",
+        "TOTVAY1",
+        "TOTWCPY1",
+        "TRIEVY1",
+        "UNINSY1",
+        "VISEXPY1",
+        "WLKDIF1",
+        "WLKLIM1"
+      ],
+      "columns_digest_sha256": "0028750948c8e74ac11f2b6b5f0d9acf395366bd62561ec1d37b991b449031d3",
+      "n_predictors": 54
+    }
+  },
+  "fitted_procedures": {
+    "calibrated_ols": {
+      "development_prediction_digest_sha256": "24202264b566117e7b70c5c56389359d85dcafdf6086e5b0e630ec4d03e0a0b5",
+      "parameters_digest_sha256": "c5565c3d8068dad0f252c79b9012de7bf9ad0466c243d04ff188203c584abc08",
+      "selected_calibrator": "affine"
+    },
+    "distributions": {
+      "D1_two_part_gamma": {
+        "carried_forward": "two_part|C=0.1,alpha=1.0",
+        "development_parameter_digests_sha256": {
+          "mu_positive": "70bfbed01155f030a032a520becf1a95b0813e2135244ebb3524fe1743677e32",
+          "p_positive": "19463a7a0306f286cf72d1f7805614bea13931c002b68e2c3d6312bf7e907345"
+        },
+        "scalars": {
+          "phi": 5.228073727134685
+        },
+        "selected": null
+      },
+      "D2_two_part_lognormal": {
+        "carried_forward": "two_part|C=0.1,alpha=1.0",
+        "development_parameter_digests_sha256": {
+          "m": "3c6dea8007bf115a1312d056b384c8533b2b3b30e52c471200a42c61ba29dd80",
+          "p_positive": "19463a7a0306f286cf72d1f7805614bea13931c002b68e2c3d6312bf7e907345"
+        },
+        "scalars": {
+          "sigma2": 1.8292253557038243
+        },
+        "selected": "alpha=100.0"
+      },
+      "D3_tweedie_cpg": {
+        "carried_forward": "tweedie|alpha=1.0,power=1.1",
+        "development_parameter_digests_sha256": {
+          "mu": "09cb1c9097f5877ea2a1457a10e27e9803863ac16ba5942db34f4e65d15eb96f"
+        },
+        "scalars": {
+          "phi": 14953.673222488713,
+          "power": 1.1
+        },
+        "selected": null
+      },
+      "D4_hgb_quantile": {
+        "carried_forward": null,
+        "development_parameter_digests_sha256": {
+          "quantiles": "3b7cbc9c7984d2216eb320a8dc23ddc254d1fbb14557542136a80eab34726cda"
+        },
+        "scalars": null,
+        "selected": "q_leaves8_iter200"
+      }
+    },
+    "mean": {
+      "actuarial": {
+        "configuration": "tweedie|alpha=1.0,power=1.1",
+        "development_prediction_digest_sha256": "09cb1c9097f5877ea2a1457a10e27e9803863ac16ba5942db34f4e65d15eb96f",
+        "family": "tweedie",
+        "n_design_columns": null,
+        "n_negative_raw_development": 0,
+        "parameter_digest_sha256": "1f2a6c9c9ef42e98f4a43b98c96a9acc98461950af611f7434aec68d09d69d26",
+        "preprocessing_digest_sha256": "544713f9cf34746503d439d511edbddf223950a9b1470a1628df1c62cca8ddcd"
+      },
+      "nonlinear": {
+        "configuration": "hgb|loss=poisson,max_leaf_nodes=8,learning_rate=0.03,max_iter=300",
+        "development_prediction_digest_sha256": "e98bcaf16a4cd3794148e37039c22de854906d16e677076a64bbe51ccf6c9107",
+        "family": "hgb",
+        "n_design_columns": null,
+        "n_negative_raw_development": 0,
+        "parameter_digest_sha256": null,
+        "preprocessing_digest_sha256": "7b58a077cec1d68e241bae5b0750aaef779a9979340134bdfd58af4cbe425d61"
+      },
+      "primary_ols": {
+        "configuration": "ols|",
+        "development_prediction_digest_sha256": "afbbca29388ab8d7497764d8017fb1c3391bd253a0994cc507b4e6474b4b95df",
+        "family": "ols",
+        "n_design_columns": null,
+        "n_negative_raw_development": 1099,
+        "parameter_digest_sha256": "ca2fc72611cd5d6d37a46eb68202cfcecd7ff641f647e6d4cb2f6e1fc1b64a36",
+        "preprocessing_digest_sha256": "f14dbc9c9d637741c9f67121c17cdd118d93b5321cce848ef39fb4eb35de35e7"
+      },
+      "ridge": {
+        "configuration": "ridge|alpha=1000.0",
+        "development_prediction_digest_sha256": "8fc8751a01a057a5bae3bdf2b9ee215c6b177a2996215e930c45b5a9372fa86b",
+        "family": "ridge",
+        "n_design_columns": null,
+        "n_negative_raw_development": 1072,
+        "parameter_digest_sha256": "362a4babdd8e472531e65f31f0c601b34f4b626c671fe786ebccd40345d50f05",
+        "preprocessing_digest_sha256": "f14dbc9c9d637741c9f67121c17cdd118d93b5321cce848ef39fb4eb35de35e7"
+      },
+      "traditional_reduced": {
+        "configuration": "ols|",
+        "development_prediction_digest_sha256": "65eced7acc8a40f50810c611bd0e004c188a2b864bcf5f2fb26095d69bdafee4",
+        "family": "ols",
+        "n_design_columns": null,
+        "n_negative_raw_development": 1277,
+        "parameter_digest_sha256": "3d6c65a3866879702055eb5fa23fa1b509a5945a20e855da9d73c7426548c2ab",
+        "preprocessing_digest_sha256": "0cdce7106ef3f9a0cfe374157594fcb3878bfe9640f77c463dc8b22a113b8fc8"
+      }
+    }
+  },
+  "hgb_selection_instability": {
+    "statement": "the full-development procedure selected hist-gradient-boosting (not random forest) although random forest was selected in all five outer folds; the instability is disclosed and the full-development selection is preserved; random forest is not substituted"
+  },
+  "integrity": {
+    "digest_convention": "sha256 of canonical JSON of every top-level field except 'integrity'",
+    "manifest_digest_sha256": "e09e8bbcfad3fefe35e4ee9ef50a4a10fba34c1cd6810842c090a40dd40bd3fe"
+  },
+  "libraries": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0"
+  },
+  "lock_files": {
+    "requirements-phase3.lock": "5ef48f6735a2dfd463b5c5eb47ffd401713e5bff6eed8832cf95e760e51f03a2",
+    "requirements-phase4.lock": "82766de07db3c44cd5f4461b643f07f3b298f74a1e0fd42c35f01008f5c352ad",
+    "requirements.lock": "829237ec3d726dad66191cb6c8db26f1a1d412c5c78fad809a6d2aec49790424"
+  },
+  "protocol_id": "final-holdout-protocol-v1",
+  "reconstruction_verification": {
+    "all_match": true,
+    "max_abs_difference": 0.0,
+    "n_compared": 13,
+    "tolerance": {
+      "atol": 1e-06,
+      "rtol": 1e-08
+    }
+  },
+  "roles": {
+    "actuarial": {
+      "config": "tweedie|alpha=1.0,power=1.1",
+      "family": "tweedie",
+      "policy": "primary",
+      "stage": "actuarial (H2 candidate, H3 comparator)"
+    },
+    "nonlinear": {
+      "config": "hgb|loss=poisson,max_leaf_nodes=8,learning_rate=0.03,max_iter=300",
+      "family": "hgb",
+      "policy": "primary",
+      "stage": "nonlinear (H3 candidate)"
+    },
+    "primary_ols": {
+      "config": "ols|",
+      "family": "ols",
+      "policy": "primary",
+      "stage": "overall (H4 candidate, traditional full-feature)"
+    },
+    "ridge": {
+      "config": "ridge|alpha=1000.0",
+      "family": "ridge",
+      "policy": "primary",
+      "stage": "stabilized descriptive mean candidate (never confirmatory)"
+    },
+    "traditional_reduced": {
+      "config": "ols|",
+      "family": "ols",
+      "policy": "no_prior_year_expenditure",
+      "stage": "H1 comparator (traditional, 35 predictors)"
+    }
+  },
+  "schema_version": 1,
+  "thresholds": {
+    "convention": "lower empirical quantile (Hyndman-Fan type 1), x_(ceil(0.95 n)) of full-development TOTEXPY2 in constant 2024 dollars; event is y >= threshold",
+    "development_p95_lower_empirical_constant_2024_usd": 38334.608810404876,
+    "estimated_on_holdout": false,
+    "exploratory_attachment": 250000.0,
+    "fixed_thresholds": [
+      25000.0,
+      50000.0,
+      100000.0
+    ],
+    "level": 0.95,
+    "linear_interpolation_p95_constant_2024_usd_phase5_convention": 38318.39967348714,
+    "n_at_or_above_lower_empirical": 735,
+    "n_development_persons": 14688,
+    "order_statistic_rank": 13954,
+    "order_statistic_value": 38334.608810404876
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "active": false,
+  "archive_sha256": "07727bb87e8400cbf735ee539b738e5eee668ebe010668f3eb3031561b526cb8",
+  "archive_size_bytes": 4593805,
+  "authorized_executor": {
+    "command": "execute",
+    "executor_modules_digest_sha256": "1c3a3b8dd7b744914d05409dcbfad2f3c1fa5ac87a301458053eefba074274ce",
+    "module": "healthcare_cost.final_holdout.run",
+    "operator_identity": "REQUIRED_FROM_HUMAN_REVIEWER"
+  },
+  "authorized_member": "h257.dat",
+  "authorized_member_crc32": "6e3d8b39",
+  "authorized_scope": "single_final_holdout_evaluation",
+  "document": "phase7_authorization_template",
+  "inactive_notice": "TEMPLATE ONLY. It authorizes nothing: 'active' is false, no human approval is recorded and the sealed holdout HC-257 remains unreachable. To use it a human reviewer must copy it to configs/phase7_authorization.json, complete every REQUIRED_FROM_HUMAN_REVIEWER field and set 'active' to true, and the file digest must be recomputed.",
+  "integrity": {
+    "authorization_digest_sha256": "dbe246aefadb8574f0e76f8f2d04a899ba31e225ab757448e909340e2cc2567f",
+    "digest_convention": "sha256 of canonical JSON of every top-level field except 'integrity'"
+  },
+  "opens_holdout": false,
+  "opens_holdout_when_active": true,
+  "permitted_operations": [
+    "verify_protocol_and_artifact_digests",
+    "verify_explicit_human_authorization",
+    "verify_hc257_archive_checksum",
+    "extract_authorized_member_only",
+    "structural_validation",
+    "apply_frozen_eligibility_and_feature_transforms",
+    "generate_and_seal_predictions_before_outcome_scoring",
+    "evaluate_frozen_metrics_and_hypotheses",
+    "disclosure_reviewed_aggregate_reports",
+    "immutable_execution_receipts"
+  ],
+  "prohibited_operations": [
+    "refit_or_retune_any_model_using_holdout_records",
+    "learn_preprocessing_from_holdout_records",
+    "select_models_thresholds_calibrators_or_capacities_using_holdout_outcomes",
+    "evaluate_any_unlisted_metric_as_confirmatory",
+    "open_any_other_source",
+    "publish_or_push",
+    "report_person_level_values"
+  ],
+  "protocol_digest_sha256": "0a9da030537c1df9d2748b49d6429fbccfc563bb9923230728117f1d327af3c0",
+  "protocol_id": "final-holdout-protocol-v1",
+  "protocol_tag": "final-holdout-protocol-v1",
+  "recovery_restrictions": [
+    "the holdout is no longer untouched once the first authorized record access occurs; this is recorded in the receipts",
+    "an interrupted execution may resume only under this protocol digest, these artifacts and this authorization",
+    "a deterministic verification rerun or report regeneration is allowed only after completion and must reproduce the recorded result digest",
+    "a post-access defect stops execution for human review; receipts are preserved, exposure is documented, mechanical corrections are distinguished from methodological changes, the holdout state is never silently reset and no model is retrained automatically",
+    "no new protocol may be created after results are described as independent confirmation"
+  ],
+  "required_human_approval": {
+    "approved_by": "REQUIRED_FROM_HUMAN_REVIEWER",
+    "approved_on": "REQUIRED_FROM_HUMAN_REVIEWER",
+    "identity_verification": "not cryptographically verified; no signature is configured or claimed",
+    "statement": "REQUIRED_FROM_HUMAN_REVIEWER"
+  },
+  "schema_version": 1,
+  "single_use": true,
+  "source_id": "HC-257",
+  "structural_expectations": {
+    "documented_all5rds_cases": "REQUIRED_FROM_HUMAN_REVIEWER",
+    "documented_all5rds_population_millions": "REQUIRED_FROM_HUMAN_REVIEWER",
+    "note": "official AHRQ documented counts for Panel 28, entered by the human reviewer from the official documentation; used only as a structural check"
+  }
+}

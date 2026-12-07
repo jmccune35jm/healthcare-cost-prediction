@@ -2,7 +2,7 @@
   "document": "authorized_subsequent_tags",
   "integrity": {
     "digest_convention": "sha256 of canonical JSON of every top-level field except 'integrity'",
-    "registry_digest_sha256": "9b2f42db7332dc3866463cedf2f0e406c8d09cbd6477c841ee9bb81517c09ef6"
+    "registry_digest_sha256": "a6af7b9a34e36d40d51af26fff336c5ea13f61217a03a1a0a7cd58e8f200fa44"
   },
   "original_freeze_commit": "7c0f3eb3188be33224992a7d5b60c6b1728d52ee",
   "original_freeze_tag": "research-spec-v1",
@@ -66,6 +66,13 @@
       "phase": "6A/6B",
       "purpose": "freeze of the Phase 6 financial-risk protocol (self-referential: pinned by its protocol verifier)",
       "tag": "financial-risk-protocol-v1"
+    },
+    {
+      "commit": null,
+      "governing_record": null,
+      "phase": "7A",
+      "purpose": "freeze of the Phase 7A final holdout protocol (self-referential: pinned by its protocol verifier)",
+      "tag": "final-holdout-protocol-v1"
     }
   ]
 }

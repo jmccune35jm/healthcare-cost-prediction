@@ -40,7 +40,14 @@ DOC_PATH: Final = "docs/current_state_verification.md"
 HISTORICAL_CHECK: Final = "no_additional_freeze_tag"
 #: tag whose own commit contains the registry that lists it: pinned by its governing
 #: protocol verifier (tag content equals file) instead of by a recorded commit
-SELF_REFERENTIAL_TAGS: Final = frozenset({"financial-risk-protocol-v1"})
+SELF_REFERENTIAL_TAGS: Final = frozenset(
+    {"financial-risk-protocol-v1", "final-holdout-protocol-v1"}
+)
+#: self-referential tag -> protocol file whose FROZEN status makes the tag mandatory
+SELF_REFERENTIAL_PROTOCOLS: Final = {
+    "financial-risk-protocol-v1": "configs/financial_risk_protocol_v1.json",
+    "final-holdout-protocol-v1": "configs/final_holdout_protocol_v1.json",
+}
 
 
 def _git(root: Path, *args: str) -> tuple[int, str]:
@@ -97,11 +104,14 @@ def verify_current_state(root: Path) -> si.VerificationReport:
         actual <= allowed,
         f"unauthorized: {sorted(actual - allowed)}",
     )
-    frozen = False
-    fr = root / "configs/financial_risk_protocol_v1.json"
-    if fr.is_file():
-        frozen = json.loads(fr.read_text("utf-8")).get("status") == "FROZEN"
-    pending_ok = set() if frozen else set(SELF_REFERENTIAL_TAGS)
+    pending_ok: set[str] = set()
+    for tag_name, rel in SELF_REFERENTIAL_PROTOCOLS.items():
+        pf = root / rel
+        frozen = (
+            pf.is_file() and json.loads(pf.read_text("utf-8")).get("status") == "FROZEN"
+        )
+        if not frozen:
+            pending_ok.add(tag_name)
     missing = sorted(t for t in names - actual - pending_ok)
     report.add("all_authorized_tags_present", not missing, f"missing: {missing}")
     _, head = _git(root, "rev-parse", "HEAD")
@@ -154,6 +164,19 @@ def verify_current_state(root: Path) -> si.VerificationReport:
     report.add(
         "amendment_002_current_verifier", a2.verify_amendment(root, check_git=True).ok
     )
+    final_path = root / SELF_REFERENTIAL_PROTOCOLS["final-holdout-protocol-v1"]
+    if (
+        final_path.is_file()
+        and json.loads(final_path.read_text("utf-8")).get("status") == "FROZEN"
+    ):
+        from healthcare_cost.final_holdout import protocol as final_protocol
+
+        problems = final_protocol.verify_protocol(root, check_git=True)
+        report.add(
+            "final_holdout_protocol_current_verifier",
+            not problems,
+            "; ".join(problems[:3]),
+        )
     return report
 
 
@@ -187,6 +210,12 @@ _AUTHORIZED: Final = (
         "financial-risk-protocol-v1",
         "6A/6B",
         "freeze of the Phase 6 financial-risk protocol (self-referential: pinned by its protocol verifier)",
+        None,
+    ),
+    (
+        "final-holdout-protocol-v1",
+        "7A",
+        "freeze of the Phase 7A final holdout protocol (self-referential: pinned by its protocol verifier)",
         None,
     ),
 )

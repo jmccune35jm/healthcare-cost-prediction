@@ -1,0 +1,286 @@
+{
+  "amendment_001_historical_assertion": {
+    "assertion": "no_additional_freeze_tag",
+    "current_state_check": "governance.current_state verifies the registry of authorized subsequent tags",
+    "status": "historical: written when only the specification tag existed; it fails by design after later registered tags and is preserved unchanged"
+  },
+  "amendment_note": "no substantive contradiction was found; no amendment 003 is proposed",
+  "amendment_required": false,
+  "date": "2026-12-06",
+  "decisions": [
+    {
+      "amendment_required": false,
+      "contradiction": false,
+      "id": "R1",
+      "resolution": "lower empirical quantile (Hyndman-Fan type 1), x_(ceil(0.95 n)), on the full development set in constant 2024 dollars; events are y >= threshold; the interpolated value is recorded as a diagnostic only",
+      "sources": {
+        "numpy_default": "linear interpolation (NOT the frozen convention)",
+        "predictive_uncertainty_protocol_v1": "training percentile threshold (Phase 5 convention)",
+        "research_specification_v1": "development 95th percentile, lower empirical quantile; >= convention; training-fold-only inside CV"
+      },
+      "topic": "development percentile threshold convention",
+      "values": {
+        "convention": "lower empirical quantile (Hyndman-Fan type 1), x_(ceil(0.95 n)) of full-development TOTEXPY2 in constant 2024 dollars; event is y >= threshold",
+        "development_p95_lower_empirical_constant_2024_usd": 38334.608810404876,
+        "estimated_on_holdout": false,
+        "exploratory_attachment": 250000.0,
+        "fixed_thresholds": [
+          25000.0,
+          50000.0,
+          100000.0
+        ],
+        "level": 0.95,
+        "linear_interpolation_p95_constant_2024_usd_phase5_convention": 38318.39967348714,
+        "n_at_or_above_lower_empirical": 735,
+        "n_development_persons": 14688,
+        "order_statistic_rank": 13954,
+        "order_statistic_value": 38334.608810404876
+      }
+    },
+    {
+      "amendment_required": false,
+      "contradiction": false,
+      "id": "R2",
+      "resolution": "the effect is the RMSE difference (point estimate); the formal interval is on the squared-loss scale and is never called a dollar-RMSE interval; the descriptive household bootstrap gives an RMSE interval, labelled descriptive",
+      "sources": {
+        "amendment_001": "linearized t interval on the squared-loss difference theta = MSE_b - MSE_c",
+        "model_development_protocol": "effects are RMSE differences"
+      },
+      "topic": "scale of the confidence interval"
+    },
+    {
+      "amendment_required": false,
+      "contradiction": false,
+      "id": "R3",
+      "resolution": "H1 compares the two accepted full-development OLS fits (35-variable baseline, 54-variable candidate); this is the fixed translation of the nested procedure to its full-development selection and is not a new hypothesis",
+      "sources": {
+        "amendment_002_U4": "independent nested selection of the same traditional procedure under the 54-variable and 35-variable policies",
+        "full_development_selection": "OLS selected under both policies"
+      },
+      "topic": "H1 feature policies and procedures"
+    },
+    {
+      "amendment_required": false,
+      "contradiction": false,
+      "id": "R4",
+      "resolution": "no replacement was approved; the amendment-001 four-slot Holm is retained unchanged",
+      "sources": {
+        "amendment_001": "four-slot Holm over H1-H4 with the H4 placeholder p = 1",
+        "proposed_checklist": "Holm m = 4 with the placeholder, or a human-approved replacement"
+      },
+      "topic": "multiplicity"
+    },
+    {
+      "amendment_required": false,
+      "contradiction": false,
+      "id": "R5",
+      "resolution": "observed events are y >= t (frozen); predicted exceedance probabilities are those of the frozen distribution objects; expected-excess uses max(y - t, 0), which is unaffected by inclusivity",
+      "sources": {
+        "financial_risk_protocol_v1": "exceedance P(Y > t) of the distribution is continuous-part based; observed events use >=",
+        "research_specification_v1": ">= convention for high-cost events"
+      },
+      "topic": "event inclusivity"
+    },
+    {
+      "amendment_required": false,
+      "contradiction": false,
+      "id": "R6",
+      "resolution": "primary inference on estimand A; B/C primary and R7 sensitivity are descriptive weighted summaries",
+      "sources": {
+        "cohort_amendment": "R7 expanded B/C is a sensitivity only",
+        "research_specification_v1 / amendment 001": "A: YEARIND = 1, LONGWT > 0, applicable expenditures; primary B/C = A and ALL5RDS = 1"
+      },
+      "topic": "population (estimand A) and the B/C cohort"
+    },
+    {
+      "amendment_required": false,
+      "contradiction": false,
+      "id": "R7",
+      "resolution": "excluded from Phase 7; documented as a rejected sensitivity",
+      "sources": {
+        "phase6": "the frozen AC4 criterion failed; no anchored construction was promoted",
+        "proposed_checklist": "decide whether any anchored construction may appear in Phase 7"
+      },
+      "topic": "mean anchoring"
+    },
+    {
+      "amendment_required": false,
+      "contradiction": false,
+      "id": "R8",
+      "resolution": "HC-257 is a single panel: LONGWT as written, the two-panel pooling factor is not applied, weighted summaries are descriptive",
+      "sources": {
+        "research_specification_v1": "two-panel equal-weight pooling for the development panels"
+      },
+      "topic": "weights for a single confirmation panel"
+    },
+    {
+      "amendment_required": false,
+      "contradiction": false,
+      "id": "R9",
+      "resolution": "household bootstrap and Rao-Wu are descriptive only with the frozen replicate count; the formal method is never switched",
+      "sources": {
+        "amendment_001": "linearized t is the formal method; bootstraps are descriptive robustness",
+        "research_specification_v1": "bootstrap-based inference (replaced)"
+      },
+      "topic": "bootstrap procedures"
+    },
+    {
+      "amendment_required": false,
+      "contradiction": false,
+      "id": "R10",
+      "resolution": "frozen floor retained; raw predictions kept for diagnostics",
+      "sources": {
+        "model_development_protocol": "predictions floored at zero; raw retained"
+      },
+      "topic": "nonnegative prediction rule"
+    },
+    {
+      "amendment_required": false,
+      "contradiction": false,
+      "id": "R11",
+      "resolution": "only observed-versus-expected aggregate and individual-excess accounting is reported on the holdout; no simulation scenario, aggregate VaR or ES is computed on a single realization",
+      "sources": {
+        "phase6": "simulation scenarios with attachment multiples of 110-150 percent and 95/99 percent levels",
+        "proposed_checklist": "decide whether Phase 6 quantities are reported on the holdout"
+      },
+      "topic": "aggregate-excess scenarios and VaR/ES levels"
+    },
+    {
+      "amendment_required": false,
+      "contradiction": false,
+      "id": "R12",
+      "resolution": "no private-payment model exists; only observed descriptive quantities for the frozen secondary cohort are reported",
+      "sources": {
+        "research_specification_v1 (D3)": "exploratory; first-year private insurance eligibility; never conditioned on second-year coverage"
+      },
+      "topic": "secondary private-payment estimand"
+    },
+    {
+      "amendment_required": false,
+      "contradiction": false,
+      "id": "R13",
+      "resolution": "the development evidence made no claim; the holdout is the first confirmatory evaluation; no direction was chosen from development results",
+      "sources": {
+        "model_development_protocol": "no confirmatory claim from development cross-validation",
+        "phase7a_instruction": "H1-H3 retain the approved directional confirmatory interpretation"
+      },
+      "topic": "H3 confirmatory status after development evidence"
+    }
+  ],
+  "document": "phase7a_reconciliation",
+  "hypothesis_definitions": {
+    "H1": {
+      "contrast_text_agrees": true,
+      "final_baseline": "traditional_reduced",
+      "final_candidate": "primary_ols",
+      "protocol4_contrast": "MSE(reduced) - MSE(primary) on identical outer evaluation rows",
+      "roles_agree": true
+    },
+    "H2": {
+      "contrast_text_agrees": true,
+      "final_baseline": "primary_ols",
+      "final_candidate": "actuarial",
+      "protocol4_contrast": "MSE(OLS) - MSE(actuarial)",
+      "roles_agree": true
+    },
+    "H3": {
+      "contrast_text_agrees": true,
+      "final_baseline": "actuarial",
+      "final_candidate": "nonlinear",
+      "protocol4_contrast": "MSE(actuarial) - MSE(nonlinear)",
+      "roles_agree": true
+    },
+    "H4": {
+      "final": {
+        "baseline": "prior_year_ranking",
+        "candidate": "primary_ols",
+        "status": "descriptive (placeholder p = 1 in the Holm family; never tested)"
+      },
+      "protocol4": "descriptive; candidate = overall procedure ranking; comparator = prior-year expenditure ranking"
+    },
+    "H5": {
+      "final_status": {
+        "baseline": null,
+        "candidate": "primary_ols",
+        "question": "aggregate expenditure forecasting accuracy (aggregate relative error and observed/expected)",
+        "status": "descriptive"
+      },
+      "protocol4": "descriptive aggregate relative error and observed/expected ratio per panel; no test"
+    },
+    "all_agree": true
+  },
+  "local_tag_inventory": [
+    {
+      "commit": "26a74c577800db6ed5adf3ec91af849f195df906",
+      "commit_short": "26a74c5",
+      "object_type": "tag",
+      "subject": "Phase 6 financial-risk protocol v1 (frozen; digest 724a3996dad739b1d5645158b33e643f66f2b709d5b9221eb8abe9632a8ac37e); unsigned local tag",
+      "tag": "financial-risk-protocol-v1"
+    },
+    {
+      "commit": "57c47c379ce61c24c71350928ba4786a2c4d6ef1",
+      "commit_short": "57c47c3",
+      "object_type": "tag",
+      "subject": "model-development-protocol-v1 (FROZEN; unsigned, local only) protocol_digest_sha256: fe5f63cdd1f806501cd3edbffc92066608a0eed0bbc015f003cef6028db30f2e amendment ",
+      "tag": "model-development-protocol-v1"
+    },
+    {
+      "commit": "94d1d174f26e226b9543d6ed071b7b48747a5bd7",
+      "commit_short": "94d1d17",
+      "object_type": "tag",
+      "subject": "Frozen predictive-uncertainty protocol v1 (unsigned local tag)",
+      "tag": "predictive-uncertainty-protocol-v1"
+    },
+    {
+      "commit": "7c0f3eb3188be33224992a7d5b60c6b1728d52ee",
+      "commit_short": "7c0f3eb",
+      "object_type": "tag",
+      "subject": "Research specification v1 (initial research-design freeze), Phase 2C",
+      "tag": "research-spec-v1"
+    },
+    {
+      "commit": "35b7cadde49edb9be98be439e51ffc2e209e86ef",
+      "commit_short": "35b7cad",
+      "object_type": "tag",
+      "subject": "Approved specification amendment 001 (unsigned annotated tag) amendment_digest_sha256: d47fe154ec96d8183c930a66d6a163d1751785b063f170ac47fb6b8fd1d8d74f proposal",
+      "tag": "research-spec-v1-amendment-001"
+    },
+    {
+      "commit": "4568279ff0a05d385d54377255608c3e9ebb7bcf",
+      "commit_short": "4568279",
+      "object_type": "tag",
+      "subject": "research-spec-v1 amendment 002 (APPROVED; unsigned, local only) amendment_digest_sha256: c5edc7fb6bcf71009a84f496eee7c27691b1cb66894399a188a3753f90365f2a amends",
+      "tag": "research-spec-v1-amendment-002"
+    }
+  ],
+  "schema_version": 1,
+  "selected_procedures": {
+    "hgb_vs_rf": {
+      "nonlinear_procedure_roster": [
+        "hgb",
+        "rf"
+      ],
+      "selected": "hgb",
+      "statement": "the full-development nonlinear selection is HGB; random forest was the other roster member and the outer-fold selections were not uniform; the instability is disclosed and RF is not substituted"
+    },
+    "locked_in_final_protocol": {
+      "actuarial": "tweedie|alpha=1.0,power=1.1",
+      "nonlinear": "hgb|loss=poisson,max_leaf_nodes=8,learning_rate=0.03,max_iter=300",
+      "primary_ols": "ols|",
+      "ridge": "ridge|alpha=1000.0",
+      "traditional_full": "ols|",
+      "traditional_reduced": "ols|"
+    },
+    "match": true,
+    "observed_in_model_development_report": {
+      "actuarial": "tweedie|alpha=1.0,power=1.1",
+      "nonlinear": "hgb|loss=poisson,max_leaf_nodes=8,learning_rate=0.03,max_iter=300",
+      "primary_ols": "ols|",
+      "ridge": "ridge|alpha=1000.0",
+      "traditional_full": "ols|",
+      "traditional_reduced": "ols|"
+    },
+    "random_forest_family_selection": "rf|max_depth=16,min_samples_leaf=10,max_features=0.5"
+  },
+  "unresolved_items": []
+}

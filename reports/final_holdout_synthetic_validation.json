@@ -1,0 +1,466 @@
+{
+ "checks": [
+  {
+   "detail": "refused",
+   "name": "default_deny_without_authorization_file",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "template_is_inactive",
+   "passed": true
+  },
+  {
+   "detail": "refused: HoldoutDeniedError",
+   "name": "template_cannot_authorize",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "a_complete_authorization_document_validates_structurally",
+   "passed": true
+  },
+  {
+   "detail": "refused: HoldoutDeniedError",
+   "name": "authorization_refused_inactive",
+   "passed": true
+  },
+  {
+   "detail": "refused: HoldoutDeniedError",
+   "name": "authorization_refused_wrong_protocol_digest",
+   "passed": true
+  },
+  {
+   "detail": "refused: HoldoutDeniedError",
+   "name": "authorization_refused_wrong_archive_digest",
+   "passed": true
+  },
+  {
+   "detail": "refused: HoldoutDeniedError",
+   "name": "authorization_refused_wrong_member",
+   "passed": true
+  },
+  {
+   "detail": "refused: HoldoutDeniedError",
+   "name": "authorization_refused_wrong_source",
+   "passed": true
+  },
+  {
+   "detail": "refused: HoldoutDeniedError",
+   "name": "authorization_refused_placeholder_approver",
+   "passed": true
+  },
+  {
+   "detail": "refused: HoldoutDeniedError",
+   "name": "authorization_refused_missing_statement",
+   "passed": true
+  },
+  {
+   "detail": "refused: HoldoutDeniedError",
+   "name": "authorization_refused_placeholder_operator",
+   "passed": true
+  },
+  {
+   "detail": "refused: HoldoutDeniedError",
+   "name": "authorization_refused_not_single_use",
+   "passed": true
+  },
+  {
+   "detail": "refused: HoldoutDeniedError",
+   "name": "authorization_refused_extra_permitted_operation",
+   "passed": true
+  },
+  {
+   "detail": "refused: HoldoutDeniedError",
+   "name": "authorization_refused_dropped_prohibition",
+   "passed": true
+  },
+  {
+   "detail": "refused: HoldoutDeniedError",
+   "name": "authorization_refused_no_recovery_restrictions",
+   "passed": true
+  },
+  {
+   "detail": "refused: HoldoutDeniedError",
+   "name": "authorization_refused_digest_mismatch",
+   "passed": true
+  },
+  {
+   "detail": "refused: HoldoutDeniedError",
+   "name": "authorization_refused_wrong_executor_identity",
+   "passed": true
+  },
+  {
+   "detail": "refused: HoldoutDeniedError",
+   "name": "forged_authorization_token_refused",
+   "passed": true
+  },
+  {
+   "detail": "refused: HoldoutDeniedError",
+   "name": "synthetic_authorization_cannot_open_hc257",
+   "passed": true
+  },
+  {
+   "detail": "refused: HoldoutDeniedError",
+   "name": "gate_refuses_non_authorization",
+   "passed": true
+  },
+  {
+   "detail": "refused: SealedHoldoutError",
+   "name": "frozen_access_policy_never_grants_the_holdout",
+   "passed": true
+  },
+  {
+   "detail": "refused: SealedHoldoutError",
+   "name": "frozen_access_policy_denies_holdout_parse",
+   "passed": true
+  },
+  {
+   "detail": "k=20",
+   "name": "capture_capacity_is_ceil",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "capture_perfect_model_equals_hindsight",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "capture_random_expectation_uses_actual_k_over_n",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "capture_improvement_zero_when_equal_rankings",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "high_cost_event_is_inclusive",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "sparse_high_cost_events_suppressed",
+   "passed": true
+  },
+  {
+   "detail": "value=95.0",
+   "name": "development_percentile_is_lower_empirical_order_statistic",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "holm_family_has_four_slots",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "low_design_df_downgrades_to_descriptive",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "h4_slot_is_inactive_placeholder_never_tested",
+   "passed": true
+  },
+  {
+   "detail": "C3_variance_finite_and_positive,C9_p_value_computed_in_unit_interval",
+   "name": "identical_predictions_are_descriptive_not_rejected",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "better_candidate_has_positive_effect_and_statistic",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "squared_loss_interval_is_labeled_not_dollar_rmse",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "condition_policy_matches_amendment_001",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "disclosure_audit_rejects_identifier_like_digits",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "disclosure_audit_accepts_aggregate_report",
+   "passed": true
+  },
+  {
+   "detail": "hidden=['b', 'c']",
+   "name": "small_group_suppressed_with_complement",
+   "passed": true
+  },
+  {
+   "detail": "refused: OutcomeAccessError",
+   "name": "predictor_allowlist_refuses_an_outcome_field",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "predictor_allowlist_contains_no_outcome_field",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "predictor_stage_is_independent_of_outcomes",
+   "passed": true
+  },
+  {
+   "detail": "refused: OutcomeAccessError",
+   "name": "projected_record_refuses_outcome_field",
+   "passed": true
+  },
+  {
+   "detail": "refused: DevPipelineError",
+   "name": "frame_refuses_holdout_source_outside_allowlist",
+   "passed": true
+  },
+  {
+   "detail": "refused: FrameError",
+   "name": "outcome_stage_refuses_record_count_mismatch",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "frame_features_equal_development_pipeline",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "frame_reserved_codes_equal_development_pipeline",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "frame_outcomes_equal_development_pipeline",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "frame_cohorts_equal_development_pipeline",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "frame_candidates_are_an_outcome_independent_superset_of_cohort_a",
+   "passed": true
+  },
+  {
+   "detail": "refused: ExecutionError",
+   "name": "dev_digest_mismatch_refused_before_any_receipt",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "no_receipt_after_pre_access_refusal",
+   "passed": true
+  },
+  {
+   "detail": "refused: ExecutionError",
+   "name": "archive_checksum_mismatch_stops_before_extraction",
+   "passed": true
+  },
+  {
+   "detail": "AUTHORIZED,FAILED_FOR_REVIEW",
+   "name": "archive_failure_recorded_and_no_extraction",
+   "passed": true
+  },
+  {
+   "detail": "refused: ExecutionError",
+   "name": "member_crc_mismatch_refused",
+   "passed": true
+  },
+  {
+   "detail": "refused: LifecycleError",
+   "name": "second_start_after_failure_refused",
+   "passed": true
+  },
+  {
+   "detail": "refused: RecordFormatError",
+   "name": "malformed_record_stops_the_run",
+   "passed": true
+  },
+  {
+   "detail": "AUTHORIZED,ARCHIVE_VERIFIED,EXTRACTED,FAILED_FOR_REVIEW",
+   "name": "malformed_record_run_never_reaches_predictions",
+   "passed": true
+  },
+  {
+   "detail": "refused: ExecutionError",
+   "name": "nonfinite_prediction_stops_execution",
+   "passed": true
+  },
+  {
+   "detail": "refused: ExecutionError",
+   "name": "negative_prediction_after_floor_stops_execution",
+   "passed": true
+  },
+  {
+   "detail": "refused: ExecutionError",
+   "name": "manifest_parameter_digest_mismatch_blocks_release",
+   "passed": true
+  },
+  {
+   "detail": "refused: OSError",
+   "name": "interrupted_run_marks_failure_for_review",
+   "passed": true
+  },
+  {
+   "detail": "AUTHORIZED,ARCHIVE_VERIFIED,EXTRACTED,PREDICTORS_READ,PREDICTIONS_SEALED,FAILED_FOR_REVIEW",
+   "name": "interruption_after_sealing_keeps_the_seal",
+   "passed": true
+  },
+  {
+   "detail": "refused: LifecycleError",
+   "name": "start_after_interruption_refused",
+   "passed": true
+  },
+  {
+   "detail": "REPORTED",
+   "name": "resume_completes",
+   "passed": true
+  },
+  {
+   "detail": "refits=0",
+   "name": "resume_does_not_refit",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "resume_preserves_sealed_predictions",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "receipt_chain_verifies_after_resume",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "sealed_before_outcomes_in_receipts",
+   "passed": true
+  },
+  {
+   "detail": "refused: LifecycleError",
+   "name": "second_start_after_completion_refused",
+   "passed": true
+  },
+  {
+   "detail": "refused: LifecycleError",
+   "name": "resume_after_completion_refused",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "deterministic_verification_rerun_reproduces_result",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "report_regeneration_allowed_after_completion",
+   "passed": true
+  },
+  {
+   "detail": "refused: LifecycleError",
+   "name": "protocol_digest_change_on_resume_refused",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "results_are_aggregate_and_disclosure_clean",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "end_to_end_four_slot_holm",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "end_to_end_h4_placeholder_not_tested",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "end_to_end_distribution_roles_recorded",
+   "passed": true
+  },
+  {
+   "detail": "reported",
+   "name": "end_to_end_secondary_private_payment_is_descriptive_only",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "end_to_end_holdout_threshold_not_estimated_on_holdout",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "receipts_are_read_only",
+   "passed": true
+  },
+  {
+   "detail": "2 problem(s)",
+   "name": "tampered_receipt_detected",
+   "passed": true
+  },
+  {
+   "detail": "refused: ReceiptError",
+   "name": "execution_refused_on_tampered_receipts",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "restored_receipt_verifies_again",
+   "passed": true
+  },
+  {
+   "detail": "refused: ExecutionError",
+   "name": "tampered_result_file_refused_on_rerun",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "tampered_sealed_predictions_detected",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "restored_seal_verifies_again",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "sealed_predictions_identical_when_every_outcome_is_changed",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "evaluation_does_depend_on_outcomes",
+   "passed": true
+  }
+ ],
+ "document": "final_holdout_synthetic_validation",
+ "n_failed": 0,
+ "passed": true,
+ "schema_version": 1,
+ "statement": "synthetic validation checks mechanics against known answers; it says nothing about validity for the MEPS population",
+ "synthetic_world": {
+  "n_development_persons": 2243,
+  "n_holdout_like_records": 5054,
+  "note": "all records are seeded synthetic text; no real record was used",
+  "seed": 20260101,
+  "source_key": "HC-244"
+ }
+}

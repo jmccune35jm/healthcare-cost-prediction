@@ -1,0 +1,176 @@
+{
+  "current_state_verifier": {
+    "failures": [],
+    "n_checks": 26,
+    "ok": true
+  },
+  "document": "phase7a_preflight",
+  "financial_risk_protocol_problems": [],
+  "git": {
+    "head": "3930552",
+    "no_remote": true,
+    "phase6_checkpoint": "3930552",
+    "phase6_checkpoint_is_ancestor": true,
+    "phase6_checkpoint_tree": "8df21b1",
+    "phase6_tree_matches": true,
+    "uncommitted_entries": 7,
+    "uncommitted_entries_outside_phase7_paths": 0
+  },
+  "holdout_state": {
+    "archive_sha256_matches": true,
+    "archive_size_matches": true,
+    "authorization_file_exists": false,
+    "extracted_holdout_paths": [],
+    "holdout_default_deny": true,
+    "layout_file_sha256_matches": true,
+    "layout_registry_normalized_hash_matches": true,
+    "no_extracted_holdout_records": true
+  },
+  "ok": true,
+  "phase6_artifacts": {
+    "manifest_chain": {
+      "head_sha256": "10491dfc1be2b874f6e6b685c5332e410262484f1123cb1760701f4edd6a073f",
+      "interrupted_invocations": [
+        "e23593ae"
+      ],
+      "n_records": 5,
+      "ok": true,
+      "problems": []
+    },
+    "run_id": "phase6_run1",
+    "units_verified": 83
+  },
+  "phase6_preflight_base": {
+    "consumer_credit_risk": {
+      "head": "8927b85",
+      "present": true,
+      "unchanged_at_expected_commit": true
+    },
+    "current_state_verifier": {
+      "n_checks": 26,
+      "ok": true
+    },
+    "data_preflight": {
+      "artifacts_checked": 15,
+      "extracted_development_files": {
+        "HC-244": {
+          "crc32_matches": true,
+          "size_matches": true
+        },
+        "HC-252": {
+          "crc32_matches": true,
+          "size_matches": true
+        }
+      },
+      "holdout": {
+        "access_probes": {
+          "authorize_holdout": "denied: SealedHoldoutError",
+          "grant_extract": "denied: SealedHoldoutError",
+          "grant_parse": "denied: SealedHoldoutError"
+        },
+        "archive_sha256_matches_pin": true,
+        "extracted_data_like_files": [],
+        "extracted_directories": []
+      },
+      "ok": true,
+      "pin_mismatches": []
+    },
+    "development_dataset_digest": "3bfe243858028f1bf4939e3512aa63d630447d6f260e11b3eecc1bb65356fa9e",
+    "historical_checkpoint_verifier": {
+      "checkpoint_assertion_failed": [],
+      "historical_verifier_failures": [
+        {
+          "check": "no_additional_freeze_tag",
+          "detail": "financial-risk-protocol-v1, model-development-protocol-v1, predictive-uncertainty-protocol-v1, research-spec-v1-amendment-001, research-spec-v1-amendment-002"
+        }
+      ]
+    },
+    "historical_lock_hashes_match": {
+      "requirements-phase3.lock": true,
+      "requirements-phase4.lock": true,
+      "requirements.lock": true
+    },
+    "ok": true,
+    "phase4_artifacts": {
+      "ok": true,
+      "run_id": "phase4b_run1",
+      "units_expected": 160,
+      "units_verified": 160
+    },
+    "phase5_artifacts": {
+      "dataset_digest": "3bfe243858028f1bf4939e3512aa63d630447d6f260e11b3eecc1bb65356fa9e",
+      "manifest_chain": {
+        "head_sha256": "e05307015cfbda49b522a17cac55b8574bcae87844cf4e20744b8890700ed0c1",
+        "interrupted_invocations": [
+          "9b1246e6"
+        ],
+        "n_records": 3,
+        "ok": true,
+        "problems": []
+      },
+      "run_id": "phase5_run1",
+      "units_by_scenario": {
+        "full_development": 10,
+        "panel26_to_panel27": 10,
+        "primary": 50,
+        "psu_grouped": 40
+      },
+      "units_verified": 110
+    },
+    "verifiers": {
+      "amendment_001_current": true,
+      "amendment_002_current": true,
+      "model_development_protocol": true,
+      "phase3_protocol_and_addendum": true,
+      "predictive_uncertainty_protocol": true,
+      "research_specification_with_tag": true
+    }
+  },
+  "problems": [],
+  "pytest_full_suite": "1179 passed (pre-Phase-7A baseline at checkpoint 3930552, before any Phase 7A test was added)",
+  "tag_inventory": [
+    {
+      "commit": "26a74c577800db6ed5adf3ec91af849f195df906",
+      "commit_short": "26a74c5",
+      "object_type": "tag",
+      "subject": "Phase 6 financial-risk protocol v1 (frozen; digest 724a3996dad739b1d5645158b33e643f66f2b709d5b9221eb8abe9632a8ac37e); unsigned local tag",
+      "tag": "financial-risk-protocol-v1"
+    },
+    {
+      "commit": "57c47c379ce61c24c71350928ba4786a2c4d6ef1",
+      "commit_short": "57c47c3",
+      "object_type": "tag",
+      "subject": "model-development-protocol-v1 (FROZEN; unsigned, local only) protocol_digest_sha256: fe5f63cdd1f806501cd3edbffc92066608a0eed0bbc015f003cef6028db30f2e amendment ",
+      "tag": "model-development-protocol-v1"
+    },
+    {
+      "commit": "94d1d174f26e226b9543d6ed071b7b48747a5bd7",
+      "commit_short": "94d1d17",
+      "object_type": "tag",
+      "subject": "Frozen predictive-uncertainty protocol v1 (unsigned local tag)",
+      "tag": "predictive-uncertainty-protocol-v1"
+    },
+    {
+      "commit": "7c0f3eb3188be33224992a7d5b60c6b1728d52ee",
+      "commit_short": "7c0f3eb",
+      "object_type": "tag",
+      "subject": "Research specification v1 (initial research-design freeze), Phase 2C",
+      "tag": "research-spec-v1"
+    },
+    {
+      "commit": "35b7cadde49edb9be98be439e51ffc2e209e86ef",
+      "commit_short": "35b7cad",
+      "object_type": "tag",
+      "subject": "Approved specification amendment 001 (unsigned annotated tag) amendment_digest_sha256: d47fe154ec96d8183c930a66d6a163d1751785b063f170ac47fb6b8fd1d8d74f proposal",
+      "tag": "research-spec-v1-amendment-001"
+    },
+    {
+      "commit": "4568279ff0a05d385d54377255608c3e9ebb7bcf",
+      "commit_short": "4568279",
+      "object_type": "tag",
+      "subject": "research-spec-v1 amendment 002 (APPROVED; unsigned, local only) amendment_digest_sha256: c5edc7fb6bcf71009a84f496eee7c27691b1cb66894399a188a3753f90365f2a amends",
+      "tag": "research-spec-v1-amendment-002"
+    }
+  ],
+  "tag_inventory_note": "the actual local annotated tags; prior reports listed the research-spec, amendment, Phase 4, 5 and 6 tags as recorded here"
+}

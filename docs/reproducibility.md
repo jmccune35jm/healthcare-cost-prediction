@@ -130,8 +130,8 @@ CPython 3.12 resolved all 40 pins on macOS arm64 (`macosx_11_0` to `macosx_12_0`
 on Linux x86-64 (`manylinux_2_17` to `manylinux_2_28`, compatible with Ubuntu 24.04);
 a clean venv on CPython 3.12.6 / macOS arm64 installed from the lock with
 `--require-hashes`, `pip check` reported no broken requirements, and the full test
-suite passed there. Installing and running the tests on Linux x86-64 and hosted CI
-were **not** run.
+suite passed there. (That Phase 4A verification did not run the tests on Linux x86-64;
+the later hosted Linux runs are described under "Cross-platform status" below.)
 
 ## Phase 4A commands (synthetic data and aggregates only)
 
@@ -177,8 +177,14 @@ export them in the shell, as the CI workflow does.
 
 ## Continuous integration (`.github/workflows/ci.yml`)
 
-Prepared locally; **it has not been run on GitHub-hosted runners, and no remote,
-push or hosted execution exists.**
+Prepared in Phase 8A and first executed on GitHub-hosted runners in Phase 8B, after the
+public repository was created. The first hosted runs exposed seven Linux-only test
+failures, all in test infrastructure (see "Cross-platform status" below); Phase 8B-R1
+remediated them. The job timeout is 30 minutes (the suite takes 12 to 15 minutes on the
+hosted runner; one run was cancelled by the earlier 15-minute limit). The tests step runs
+under `bash -e -o pipefail`, so it fails exactly when pytest fails, and a final step
+(`if: always()`) independently fails the job unless the pytest step succeeded; the
+diagnostic summary and annotation step cannot change the job outcome.
 
 | Setting | Value | Basis |
 |---|---|---|
@@ -384,9 +390,107 @@ no `data/` or `artifacts/` content, an `origin` remote present as on a hosted ru
 ### Hosted CI
 
 `.github/workflows/ci.yml` pins `ubuntu-24.04`, CPython 3.12.6, SHA-pinned actions, `fetch-depth: 0`,
-read-only permissions and the hash-locked install; it downloads no data and has **never run
-on a hosted runner**. Phase 8A verified its steps in an isolated local clone and virtual
-environment, which is not equivalent to a hosted run. The two pinned action commits were
+read-only permissions and the hash-locked install; it downloads no data. It has run on
+GitHub-hosted runners since Phase 8B (results below). Phase 8A had verified its steps only in
+an isolated local clone and virtual environment, which is not equivalent to a hosted run. The two pinned action commits were
 checked against the upstream release tags (`actions/checkout` v7.0.1, `actions/setup-python`
 v7.1.0), and the wheel built from the clone installed into a fresh environment with all 171
 package modules importing.
+
+## Cross-platform status (Phase 8B-R1)
+
+This section separates what is reproduced exactly, what is validated for engineering
+correctness on more than one platform, and what is not claimed.
+
+### Environments
+
+| Label | Environment | Role |
+|---|---|---|
+| **Reference** | macOS 12.5.1 arm64, CPython 3.12.6, the locked dependency set | the original scientific environment: all frozen artifacts, fitted-model digests, the holdout evaluation and the committed figures were produced here |
+| **Hosted Linux** | GitHub-hosted `ubuntu-24.04` x86-64, CPython 3.12.6, `requirements-phase4.lock`, two threads | data-free engineering validation (synthetic data, protocol and tag integrity, reports and figures from committed aggregates) |
+
+### What is reproduced exactly, and where
+
+* **Frozen artifacts** (protocols, authorizations, manifests, locks, executor identities,
+  the 14-receipt chain head, the seven annotated tags, the accepted result and its digest):
+  these are verified by hash and by Git objects, which do not depend on the platform. They
+  verify identically on the reference environment and in a hosted checkout, apart from the
+  items that need git-ignored local artifacts (below).
+* **Committed figures:** regenerated **byte for byte** on the reference environment
+  (`sha256` equality). On other platforms see "Figure comparison policy".
+* **Empirical results.** Only the reference environment re-fits the empirical models and
+  re-verifies the holdout evidence against private local artifacts. **No cross-platform
+  empirical reproducibility is claimed or demonstrated**: the empirical models were not
+  refit on Linux and the MEPS data are not in the repository.
+
+### Why seven tests failed on the first hosted Linux runs
+
+Each failure was diagnosed separately from hosted diagnostics (a throw-away branch, since
+deleted, ran the failing tests with instrumentation; run ids 47929381591, 47930317772,
+47932090319 and 47935757281). None involved frozen scientific or executor code.
+
+| # | Test | Cause | Classification |
+|---|---|---|---|
+| 1 | `test_phase4b_executor` (run id) | the synthetic test builds its run id from random hex; with probability about 2% the id contains nine or more consecutive decimal digits and the disclosure audit rejects it | a defect in the test fixture; platform independent and intermittent |
+| 2 | `test_phase5d_report` figure comparison | regenerated PNGs have the same decoded pixels as the committed ones but a different DEFLATE byte stream (a different zlib build) | platform difference in encoding only |
+| 3 | `test_phase7b_final_results` figure comparison | same cause (`fig15_01`, hash mismatch; all seven rasters pixel-identical) | platform difference in encoding only |
+| 4 | `test_phase7b_r1_fingerprint` end to end | the synthetic manifest was built from a fit whose evaluation set is empty; the executor refits with evaluation rows. On x86 Linux OpenBLAS the last `n mod 4` rows of a matrix-vector product use a different arithmetic path, so `X[:n] @ b` can differ in the last bit from `(X @ b)[:n]`; a bytewise digest of the development predictions then differs | shape-dependent floating-point difference (deterministic per shape and CPU); not seen on arm64 |
+| 5 | `test_phase7b_r1_recovery` end to end | the same digest comparison, in process | same as 4 |
+| 6 | `test_phase7b_r2_review` interruption | cascade of 4: the executor stopped on the digest check, so the expected state sequence and `sealed_meta.json` did not appear | cascade, not independent |
+| 7 | `test_phase7b_r3_resume` interruption | cascade of 4 in the worker subprocess; whether it occurs depends on the runner CPU, hence it was intermittent | cascade, not independent |
+
+Process lifecycle, timing, fonts and thread state were examined and were not implicated.
+The hosted runner CPU model varies between runs (Xeon 8370C, EPYC 9V74, Xeon 6975P-C), and
+the OpenBLAS kernel behaviour with it, which is why failures 6 and 7 were not stable.
+Two earlier "successful" hosted runs on `main` (`7a7c964`, `bca1018`) were **false greens**:
+the tests step piped pytest through `tee` without `pipefail`. That is fixed and guarded
+(see the CI section).
+
+### Figure comparison policy
+
+* **Reference environment (macOS arm64):** the regenerated PNG must equal the committed file
+  byte for byte.
+* **Any other platform:** the regenerated file must be a valid PNG that decodes, has the
+  **same dimensions and colour mode** as the committed file, and has **identical decoded
+  RGBA pixels** (maximum per-channel difference **0** and differing-pixel fraction **0.0**).
+  Only the compressed byte stream may differ.
+* **Justification.** The hosted diagnostics showed that every regenerated figure was
+  pixel-identical to the committed one, so no pixel tolerance is needed; allowing one would
+  hide real rendering changes. The tests in `tests/test_phase8b_r1_crossplatform.py` verify
+  that a one-level change in a single pixel, a changed plot element, different dimensions,
+  truncated or corrupt data and a non-PNG file are all rejected.
+* **No committed reference figure was replaced.** Same-platform regeneration (the
+  renderer's own output compared with itself) remains exact everywhere.
+
+### Frozen fingerprint and recovery tests on Linux
+
+The synthetic engineering tests build their manifest from a zero-holdout fit and then
+compare the executor's refit (which includes evaluation rows) with it. On the reference
+environment this is exact. On other platforms the test infrastructure
+(`tests/platform_fixtures.py`) keeps every other manifest field exactly as built and
+regenerates **only the development-prediction digests** from a fit with the executor's
+evaluation shape, on the machine under test. Consequences:
+
+* no test is skipped; fitted-state fingerprint integrity, evaluation-row invariance,
+  mechanical recovery, authorization consumption, receipt-chain integrity, prediction
+  sealing, interruption and resume, and completed-state refusal are all exercised on Linux;
+* the cryptographic comparisons are unchanged and exact, and are shown to reject tampering;
+* evaluation-row invariance is checked separately as a numerical statement
+  (relative tolerance `1e-12`, zero absolute tolerance) off the reference environment and
+  exactly on it;
+* none of this alters frozen code; `tests/` and the executor are untouched in the frozen
+  set, and the acceptance manifest digest is unchanged.
+
+### Test coverage by environment
+
+| Group | Reference (macOS arm64) | Hosted Linux |
+|---|---|---|
+| Frozen artifact, protocol, tag and acceptance integrity (data-free) | runs | runs |
+| Synthetic engineering validation (executor, recovery, resume, review) | runs, bytewise manifest | runs, platform-local development digests, nothing skipped |
+| Committed figures | byte-exact | decoded-pixel-exact |
+| 16 tests that re-hash the private development run outputs and the HC-257 archive | run | skipped by `tests/conftest.py` (artifacts absent) |
+| 12 tests guarded by git-ignored receipts and outputs | run | skipped by their own guards |
+| 1 test of an unfrozen protocol ("frozen by a human reviewer") | skipped | skipped |
+
+Local counts and hosted counts are recorded in the release notes for the accepted commit;
+this document does not repeat run-specific counts that change with the suite.

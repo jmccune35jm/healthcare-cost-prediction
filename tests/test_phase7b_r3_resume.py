@@ -18,6 +18,7 @@ import pytest
 
 from healthcare_cost.final_holdout import (
     guard,
+    pipeline_fixtures,
     protocol,
     r1_executor,
     r3_executor,
@@ -28,6 +29,7 @@ from healthcare_cost.final_holdout import (
     receipts,
     spec,
 )
+from platform_fixtures import make_platform_fixture
 
 ROOT = Path(__file__).resolve().parents[1]
 RUN_DIR = ROOT / spec.RUNS_DIR / "final_run"
@@ -648,8 +650,11 @@ def test_the_tools_verify_command_passes_on_the_committed_state():
 
 
 # ------------------------------------------------------- end-to-end scenarios
-def test_synthetic_interruption_scenarios_all_pass(tmp_path):
+def test_synthetic_interruption_scenarios_all_pass(tmp_path, monkeypatch):
     """Actual subprocess termination at every checkpoint, concurrency and refusals."""
+    # platform-local manifest digests off the macOS arm64 reference (tests/platform_fixtures.py):
+    # the parent builds the assets, the worker subprocesses refit on the same machine
+    monkeypatch.setattr(pipeline_fixtures, "make_fixture", make_platform_fixture)
     rep = r3_validation.run_scenarios(tmp_path)
     failed = [c["name"] for c in rep["checks"] if not c["passed"]]
     assert failed == [] and rep["passed"] is True

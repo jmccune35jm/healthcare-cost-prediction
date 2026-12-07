@@ -11,6 +11,8 @@ from pathlib import Path
 
 import pytest
 
+from ci_support import is_reference_environment
+from figure_compare import assert_matches_committed_figure
 from healthcare_cost.analysis import disclosure
 from healthcare_cost.final_holdout import (
     r3_executor,
@@ -123,8 +125,13 @@ def test_reports_figures_and_notebook_regenerate_deterministically(tmp_path):
         (root / sub).mkdir(parents=True, exist_ok=True)
     out = render.render_all(root)
     for rel, digest in out.items():
+        if rel.endswith(".png") and not is_reference_environment():
+            # decoded-pixel identity off the reference environment (the PNG byte stream
+            # depends on the platform's zlib); byte identity stays required on macOS arm64
+            assert_matches_committed_figure(ROOT / rel, root / rel)
+            continue
         assert render.sha256_bytes((ROOT / rel).read_bytes()) == digest, rel
-    assert out == render.render_all(root)
+    assert out == render.render_all(root)  # same-platform regeneration is always exact
     assert len([k for k in out if k.startswith(render.FIGURE_DIR)]) == len(
         render.FIGURES
     )

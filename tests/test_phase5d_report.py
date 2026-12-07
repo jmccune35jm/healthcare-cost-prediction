@@ -10,6 +10,7 @@ from pathlib import Path
 
 import pytest
 
+from figure_compare import assert_matches_committed_figure
 from healthcare_cost.analysis import disclosure
 from healthcare_cost.uncertainty import render, spec
 
@@ -88,10 +89,13 @@ def test_figures_are_regenerated_byte_identically(doc, tmp_path: Path) -> None: 
             hashlib.sha256(fa.read_bytes()).digest()
             == hashlib.sha256(fb.read_bytes()).digest()
         )
+    # Same-platform regeneration above is exact everywhere.  Against the committed files:
+    # byte-for-byte on the macOS arm64 reference environment, identical decoded pixels
+    # elsewhere (tests/figure_compare.py states and justifies the policy).
     for n, _ in render.FIGURES:
         committed = ROOT / render.FIGURE_DIR / f"{n}.png"
         if committed.is_file():
-            assert committed.read_bytes() == (tmp_path / "a" / f"{n}.png").read_bytes()
+            assert_matches_committed_figure(committed, tmp_path / "a" / f"{n}.png")
 
 
 def test_notebook_is_a_presentation_layer_without_outputs() -> None:

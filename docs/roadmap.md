@@ -30,8 +30,7 @@ begins without approval. Phase 1 was approved at checkpoint `acccb36`; Phase 2A 
 * Pure mathematical utilities with synthetic-input tests: prediction metrics,
   two-part aggregation, expenditure concentration, VaR/ES/excess of loss,
   predictive-interval metrics.
-* Governance documents; provisional protocol; local CI definition (not run
-  hosted).
+* Governance documents; provisional protocol; CI definition (first run hosted in Phase 8B).
 * **Out of scope:** any data download or inspection, empirical estimators,
   simulation, underwriting or pricing.
 
@@ -133,9 +132,10 @@ original Phase 4/5 theme names) are kept for history.
 
 ## Not done, and open for a later decision
 
-* **Phase 8B:** create the remote repository, push history and tags (required for the
-  tag-and-ancestry tests to pass on a hosted runner), observe the first hosted CI run,
-  create a release. None of this was started.
+* **Phase 8B / 8B-R1:** the repository, history and tags were published and the first
+  hosted CI runs observed; the Linux-only test failures were remediated in 8B-R1
+  (`reproducibility.md`). The `v1.0.0` release follows a passing hosted run of the final
+  commit.
 * **Possible research extensions (not planned or approved):** an independent
   replication on a later MEPS panel; insurer-claims-based data for liability
   questions; a complete distribution for the quantile-only D4; a design-robust

@@ -99,7 +99,14 @@ Do not describe the work as production-ready, as validated for insurers or any
 business use, or as statistically confirmed; do not describe the holdout as untouched;
 do not describe aggregate scenarios as forecasts.
 
-## Phase 8B checklist (not started)
+## Phase 8B checklist (repository published; first hosted runs required remediation)
+
+Status update (Phase 8B-R1): the repository, history and tags were published in Phase 8B.
+The first hosted runs exposed Linux-only test-infrastructure failures that were diagnosed
+and remediated in Phase 8B-R1 (`reproducibility.md`, "Cross-platform status"). The release
+is created only after a hosted run on the final commit passes. The list below is the
+original plan.
+
 
 1. Human review of the Phase 8A commit, of this file and of the items in
    `reports/phase8a_publication_audit.json` marked for human review.

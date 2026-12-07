@@ -20,6 +20,7 @@ import pytest
 from healthcare_cost.final_holdout import (
     fit,
     guard,
+    pipeline_fixtures,
     protocol,
     r1_evidence,
     r1_executor,
@@ -29,6 +30,7 @@ from healthcare_cost.final_holdout import (
     receipts,
     spec,
 )
+from platform_fixtures import make_platform_fixture
 
 ROOT = Path(__file__).resolve().parents[1]
 RUN_DIR = ROOT / spec.RUNS_DIR / "final_run"
@@ -530,7 +532,11 @@ def test_corrected_continuation_operations_are_a_subset_of_frozen_operations():
 
 
 # ---------------------------------------------------------- end to end (synthetic)
-def test_synthetic_recovery_validation_end_to_end(tmp_path):
+def test_synthetic_recovery_validation_end_to_end(tmp_path, monkeypatch):
+    # The harness builds its synthetic manifest with ``pipeline_fixtures.make_fixture``;
+    # off the macOS arm64 reference the manifest's development-prediction digests are
+    # regenerated platform-locally (tests/platform_fixtures.py); identical on the reference.
+    monkeypatch.setattr(pipeline_fixtures, "make_fixture", make_platform_fixture)
     rep = r1_validation.run(
         ROOT,
         n_replicates=30,

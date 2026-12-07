@@ -26,6 +26,7 @@ from healthcare_cost.final_holdout import (
 )
 from healthcare_cost.modeling import spec as m4
 from healthcare_cost.modeling.preprocess import FoldPreprocessor
+from platform_fixtures import assert_dev_predictions_invariant, make_platform_fixture
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -323,7 +324,8 @@ def test_original_check_fails_and_corrected_passes_end_to_end(tmp_path):
         reg, prices, n_dev_households=300, n_hold_households=400
     )
     cols = pipeline_fixtures.policy_columns(reg)
-    fx = pipeline_fixtures.make_fixture(world)
+    # platform-local manifest digests off the macOS arm64 reference (identical there)
+    fx = make_platform_fixture(world, distributions=False)
     sup = r1_validation.synthetic_supplement(fx)
     unseen = r1_validation.unseen_level_records(world, cols["primary"], stride=41)
     comb, n_dev = r1_synthetic.combined_for(world, unseen)
@@ -348,5 +350,8 @@ def test_original_check_fails_and_corrected_passes_end_to_end(tmp_path):
         for v in inc.values()
     )
     # invariance: predictions of the development rows equal the zero-holdout fit
+    # (exact on the reference environment, to a stated tolerance elsewhere)
     for role, f in preds.mean.items():
-        assert np.array_equal(preds.dev_part(f.pred), fx.zero_preds.mean[role].pred)
+        assert_dev_predictions_invariant(
+            fx.zero_preds.mean[role].pred, preds.dev_part(f.pred), what=role
+        )

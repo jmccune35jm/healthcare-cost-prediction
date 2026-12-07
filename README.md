@@ -271,6 +271,15 @@ python3.12 -m venv .venv
   environment only one test is skipped (a test that applies only before a human freezes a
   recovery protocol). Hosted CI cannot verify those local artifacts; see
   [`docs/reproducibility.md`](docs/reproducibility.md).
+* **Platforms.** The original scientific environment is macOS arm64 (CPython 3.12.6); frozen
+  artifacts, fitted-model digests and the committed figures reproduce there exactly (figures
+  byte for byte). GitHub-hosted CI (`ubuntu-24.04`, x86-64) is a data-free *engineering*
+  validation on synthetic data and committed aggregates: figures are compared by identical
+  decoded pixels rather than bytes, and the synthetic fingerprint and recovery tests use
+  manifests generated on the machine under test. **No cross-platform empirical
+  reproducibility is claimed**; the empirical models were not refit on Linux. Details,
+  including how the first hosted failures were diagnosed, are in
+  [`docs/reproducibility.md`](docs/reproducibility.md#cross-platform-status-phase-8b-r1).
 * **Scientific record:** `python -m healthcare_cost.publication.acceptance verify`
   rebuilds [`reports/final_scientific_acceptance_manifest.json`](reports/final_scientific_acceptance_manifest.json)
   and compares results, protocols, recovery protocols, model manifests, the receipt-chain

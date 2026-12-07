@@ -128,10 +128,14 @@ persons). Negative results are listed alongside the others, not set aside.
 27. **Receipt chain, advisory lock, missing HGB parameter fingerprint and recovery
     mechanism limitations** are listed in `execution_governance_and_recovery.md`
     section 8. *(governance)*
-28. **No hosted CI run.** The workflow has never executed on a hosted runner; a clean
-    local clone and isolated environment were used instead (the action commit hashes were
-    checked against the upstream release tags). Tests that need git tags require the tags
-    to be pushed. *(engineering)*
+28. **Hosted CI is Linux, data-free engineering validation only.** The workflow has run
+    on GitHub-hosted `ubuntu-24.04` since Phase 8B. Its first runs exposed platform
+    differences in test infrastructure (PNG byte streams; a last-bit difference in a
+    matrix-vector product in the synthetic manifests; a random test identifier), remediated
+    in Phase 8B-R1 without altering any frozen code (see `reproducibility.md`). The empirical
+    models were never refit on Linux, so cross-platform empirical reproducibility is **not**
+    demonstrated; the scientific environment is macOS arm64. Tests that need git tags
+    require the tags to be pushed. *(engineering)*
 29. **Local empirical artifacts cannot be verified in a clean checkout.** Sixteen
     historical tests re-hash git-ignored development run outputs or the HC-257 archive, and
     twelve more guard on the local receipts or run outputs; they are skipped there with an explicit reason

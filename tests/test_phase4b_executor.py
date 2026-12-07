@@ -9,13 +9,13 @@ from __future__ import annotations
 import builtins
 import json
 import shutil
-import uuid
 from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
 import pytest
 
+from ci_support import identifier_safe_run_id
 from healthcare_cost.data.specification import canonical_digest
 from healthcare_cost.modeling import (
     artifacts,
@@ -39,7 +39,7 @@ TINY = (110, 130)
 
 @pytest.fixture
 def run_id():  # type: ignore[no-untyped-def]
-    rid = f"_test_{uuid.uuid4().hex[:10]}"
+    rid = identifier_safe_run_id()  # a hex suffix could look like a 9-digit identifier
     yield rid
     shutil.rmtree(execute.run_directory(ROOT, rid), ignore_errors=True)
 

@@ -32,6 +32,7 @@ from healthcare_cost.final_holdout import (
 )
 from healthcare_cost.modeling import preprocess as pp
 from healthcare_cost.modeling import spec as m4
+from platform_fixtures import make_platform_fixture
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGINAL_AUTH_DIGEST = (
@@ -272,7 +273,7 @@ def test_interruption_after_consumption_requires_human_review(tmp_path):
     world = synthetic.make_world(
         reg, prices, n_dev_households=600, n_hold_households=1500
     )
-    fx = pipeline_fixtures.make_fixture(world)
+    fx = make_platform_fixture(world)
     sup = r1_validation.synthetic_supplement(fx)
     unseen = r1_validation.unseen_level_records(world, fx.columns_by_policy["primary"])
     ctx = pipeline_fixtures.make_context(

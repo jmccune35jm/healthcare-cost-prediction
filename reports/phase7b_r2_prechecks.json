@@ -1,0 +1,32 @@
+{
+  "document": "phase7b_r2_pre_authorization_checks",
+  "date": "2026-12-06",
+  "holdout_records_accessed_by_these_checks": false,
+  "replacement_authorization_template_digest_sha256": "ba9fec7b9bfb997cc950bb1f7b14b54660712901ba34f79874a562c8ab4899cc",
+  "replacement_authorization_digest_sha256": "f6d17560ac66a5545110f870ac56c9bf089d5e5f7884f44623638f395e17f1d4",
+  "recovery_protocol_digest_sha256_before_freeze": "29241bdbdfc65ba588bb827809cfd8b1641660a1b57c830405c97d6c48ba1894",
+  "recovery_protocol_digest_sha256_after_freeze": "29241bdbdfc65ba588bb827809cfd8b1641660a1b57c830405c97d6c48ba1894",
+  "explicit_manifest_bindings": {
+    "original_model_artifact_manifest_digest_sha256": "e09e8bbcfad3fefe35e4ee9ef50a4a10fba34c1cd6810842c090a40dd40bd3fe",
+    "supplemental_manifest_path": "configs/final_model_artifact_manifest_supplement_r1.json",
+    "supplemental_manifest_digest_sha256": "a9f823c714ef09629e02b8d112faa673573ef07033937ae9a723322fe8f4151d",
+    "supplemental_manifest_file_sha256": "be477affac2865a1286546e6f87e39e2ca484b06d17c6223b6baf8f95ed7f4b6",
+    "verified_equal_in_template_authorization_and_frozen_protocol": true
+  },
+  "ahrq_hc257_reconciliation": {
+    "source": "https://meps.ahrq.gov/mepsweb/data_stats/download_data/pufs/h257/h257doc.shtml and codebook variable ALL5RDS",
+    "total_records": 8872,
+    "all5rds_1_records": 8389,
+    "all5rds_0_records": 483,
+    "all5rds_1_weighted_population": 321415177,
+    "all5rds_1_population_millions_rounded": 321.4,
+    "interpretation": "8,389 and 321.4 million refer to ALL5RDS=1 only; the total raw record count is 8,872 (343,531,710 weighted).",
+    "authorization_fields": "documented_all5rds_cases=8389, documented_all5rds_population_millions=321.4 (match)",
+    "caveat": "the executor compares the documented value with its primary B/C case count (estimand A intersected with ALL5RDS=1); this has not been exercised on the real file because the original run stopped before structural validation"
+  },
+  "documented_limitations_preserved": [
+    "receipt-chain tail truncation is not detectable by the chain alone",
+    "recovery authorization consumption: no resume path after the RECOVERY_AUTHORIZED marker is written",
+    "HGB parameter_digest_sha256 is None; its integrity rests on the development-prediction digest and configuration"
+  ]
+}

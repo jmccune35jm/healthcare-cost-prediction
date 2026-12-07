@@ -184,10 +184,35 @@ def cmd_freeze(
     return 0
 
 
+def cmd_authorize(
+    root: Path, approved_by: str, approved_on: str, statement: str, operator: str
+) -> int:
+    """Complete the replacement authorization from the frozen protocol's template."""
+    from healthcare_cost.final_holdout import receipts
+
+    ledger = receipts.Ledger(root / spec.RUNS_DIR / "final_run")
+    doc = r1_protocol.complete_recovery_authorization(
+        root,
+        ledger,
+        approved_by=approved_by,
+        approved_on=approved_on,
+        statement=statement,
+        operator_identity=operator,
+    )
+    _write(root, r1_executor.RECOVERY_AUTH_PATH, _dump(doc))
+    print(doc["integrity"]["authorization_digest_sha256"])
+    return 0
+
+
 def cmd_verify(root: Path) -> int:
+    from healthcare_cost.final_holdout import receipts
+
     problems = r1_protocol.verify_recovery_protocol(
         root
     ) + r1_manifest.verify_supplement(root)
+    problems += r1_protocol.authorization_problems(
+        root, receipts.Ledger(root / spec.RUNS_DIR / "final_run")
+    )
     print(json.dumps({"problems": problems}, sort_keys=True))
     return 0 if not problems else 1
 
@@ -200,6 +225,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     e.add_argument("--write", action="store_true")
     e.add_argument("--error-log", type=Path, required=True)
     sub.add_parser("verify")
+    au = sub.add_parser("authorize")
+    for flag in ("approved-by", "approved-on", "statement", "operator"):
+        au.add_argument(f"--{flag}", required=True)
     fz = sub.add_parser("freeze")
     for flag in ("digest", "approved-by", "approved-on", "statement"):
         fz.add_argument(f"--{flag}", required=True)
@@ -225,6 +253,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         return cmd_protocol(args.root, args.write)
     if args.command == "template":
         return cmd_template(args.root, args.write)
+    if args.command == "authorize":
+        return cmd_authorize(
+            args.root,
+            args.approved_by,
+            args.approved_on,
+            args.statement,
+            args.operator,
+        )
     if args.command == "freeze":
         return cmd_freeze(
             args.root,

@@ -17,7 +17,7 @@
  "failed_execution_digest_sha256": "a8860cee8477a743cdb651d532f81c87a88788d2bd1e166b5a9dad10be3b9441",
  "inactive_notice": "TEMPLATE ONLY. It authorizes nothing: 'active' is false, no human approval is recorded, the original authorization cannot be used for any continuation and no approval was fabricated.  To use it a human reviewer must freeze the recovery protocol (the digest named here is unaffected by freezing), copy this template to configs/phase7b_r1_authorization.json, complete every REQUIRED_FROM_HUMAN_REVIEWER field, set 'active' to true and recompute the digest.",
  "integrity": {
-  "authorization_digest_sha256": "e4ec4b563cf5b6080a10d0635c32250cb1eb0a225bb388de5bfc562fbc60915e",
+  "authorization_digest_sha256": "ba9fec7b9bfb997cc950bb1f7b14b54660712901ba34f79874a562c8ab4899cc",
   "digest_convention": "sha256 of canonical JSON of every top-level field except 'integrity'"
  },
  "is_new_independent_evaluation": false,
@@ -25,6 +25,7 @@
  "opens_holdout_when_active": true,
  "original_authorization_digest_sha256": "50323c5eb0f2d1cd6da65b2d3141fc76179ceafec5458749e6adc2f9321e32d8",
  "original_executor_modules_digest_sha256": "1c3a3b8dd7b744914d05409dcbfad2f3c1fa5ac87a301458053eefba074274ce",
+ "original_model_artifact_manifest_digest_sha256": "e09e8bbcfad3fefe35e4ee9ef50a4a10fba34c1cd6810842c090a40dd40bd3fe",
  "original_protocol_digest_sha256": "0a9da030537c1df9d2748b49d6429fbccfc563bb9923230728117f1d327af3c0",
  "original_protocol_id": "final-holdout-protocol-v1",
  "permitted_operations": [
@@ -82,5 +83,8 @@
   "documented_all5rds_cases": 8389,
   "documented_all5rds_population_millions": 321.4,
   "note": "carried over from the original human-completed authorization; the reviewer must re-confirm them against the official documentation"
- }
+ },
+ "supplemental_manifest_digest_sha256": "a9f823c714ef09629e02b8d112faa673573ef07033937ae9a723322fe8f4151d",
+ "supplemental_manifest_file_sha256": "be477affac2865a1286546e6f87e39e2ca484b06d17c6223b6baf8f95ed7f4b6",
+ "supplemental_manifest_path": "configs/final_model_artifact_manifest_supplement_r1.json"
 }

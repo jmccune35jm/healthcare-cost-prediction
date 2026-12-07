@@ -320,6 +320,14 @@ def build_recovery_template(root: Path) -> dict[str, Any]:
             "executor_modules_digest_sha256"
         ],
         "corrected_executor_modules_digest_sha256": digest,
+        "original_model_artifact_manifest_digest_sha256": rdoc["supplement"][
+            "original_manifest_digest_sha256"
+        ],
+        "supplemental_manifest_path": rdoc["supplement"]["path"],
+        "supplemental_manifest_digest_sha256": rdoc["supplement"][
+            "supplement_digest_sha256"
+        ],
+        "supplemental_manifest_file_sha256": rdoc["supplement"]["file_sha256"],
         "source_id": spec.HOLDOUT_SOURCE,
         "archive_sha256": ev["archive"]["sha256"],
         "archive_size_bytes": ev["archive"]["size_bytes"],
@@ -417,9 +425,106 @@ def verify_recovery_protocol(root: Path) -> list[str]:
             != doc["integrity"]["protocol_digest_sha256"]
         ):
             problems.append("template names a different recovery protocol digest")
-    if (root / r1_executor.RECOVERY_AUTH_PATH).exists():
-        problems.append("a recovery authorization file exists (none may before review)")
     return problems
+
+
+EXPLICIT_BINDINGS: Final = (
+    "original_model_artifact_manifest_digest_sha256",
+    "supplemental_manifest_path",
+    "supplemental_manifest_digest_sha256",
+    "supplemental_manifest_file_sha256",
+)
+
+
+def explicit_binding_problems(root: Path, doc: dict[str, Any]) -> list[str]:
+    """The manifest identities a replacement authorization names explicitly.
+
+    The runtime enforcer binds them transitively (authorization -> frozen recovery
+    protocol digest -> supplement, which is re-verified against the original manifest);
+    this check makes the explicit fields match too, before and after activation.
+    """
+    rdoc = json.loads((root / r1_executor.RECOVERY_PROTOCOL_PATH).read_text("utf-8"))
+    sup = rdoc["supplement"]
+    want = {
+        "original_model_artifact_manifest_digest_sha256": sup[
+            "original_manifest_digest_sha256"
+        ],
+        "supplemental_manifest_path": sup["path"],
+        "supplemental_manifest_digest_sha256": sup["supplement_digest_sha256"],
+        "supplemental_manifest_file_sha256": sup["file_sha256"],
+    }
+    return [
+        f"{k} does not name the exact value" for k, v in want.items() if doc.get(k) != v
+    ]
+
+
+def authorization_problems(root: Path, ledger: Any) -> list[str]:
+    """Verify an existing replacement authorization file without accessing HC-257."""
+    path = root / r1_executor.RECOVERY_AUTH_PATH
+    if not path.is_file():
+        return []
+    doc = json.loads(path.read_text("utf-8"))
+    problems = explicit_binding_problems(root, doc)
+    try:
+        digest = protocol.executor_modules_digest(root)[0]
+        rdoc = r1_executor.verify_recovery_binding(root, executor_digest=digest)
+        expected = r1_executor.expected_bindings(
+            root,
+            ledger,
+            executor_digest=digest,
+            recovery_protocol_digest=rdoc["integrity"]["protocol_digest_sha256"],
+        )
+        r1_executor.validate_recovery_authorization(doc, expected)
+    except r1_executor.RecoveryDeniedError as exc:
+        problems.append(str(exc))
+    return problems
+
+
+def complete_recovery_authorization(
+    root: Path,
+    ledger: Any,
+    *,
+    approved_by: str,
+    approved_on: str,
+    statement: str,
+    operator_identity: str,
+) -> dict[str, Any]:
+    """Complete the inactive template with a human reviewer's explicit approval.
+
+    Nothing is invented: every human field is required, the recovery protocol must be
+    FROZEN, and the completed document is validated before it is returned.
+    """
+    for v in (approved_by, approved_on, statement, operator_identity):
+        if not v.strip() or v == PLACEHOLDER:
+            raise ValueError("every human field is required")
+    rdoc = json.loads((root / r1_executor.RECOVERY_PROTOCOL_PATH).read_text("utf-8"))
+    if rdoc.get("status") != "FROZEN":
+        raise ValueError("the recovery protocol must be frozen first")
+    doc = build_recovery_template(root)
+    doc["document"] = "phase7b_r1_authorization"
+    doc["active"] = True
+    doc["opens_holdout"] = True
+    doc.pop("inactive_notice", None)
+    doc.pop("opens_holdout_when_active", None)
+    doc["authorized_executor"]["operator_identity"] = operator_identity
+    doc["required_human_approval"].update(
+        approved_by=approved_by, approved_on=approved_on, statement=statement
+    )
+    doc["integrity"]["authorization_digest_sha256"] = (
+        r1_executor.recovery_authorization_digest(doc)
+    )
+    bad = explicit_binding_problems(root, doc)
+    digest = protocol.executor_modules_digest(root)[0]
+    expected = r1_executor.expected_bindings(
+        root,
+        ledger,
+        executor_digest=digest,
+        recovery_protocol_digest=rdoc["integrity"]["protocol_digest_sha256"],
+    )
+    r1_executor.validate_recovery_authorization(doc, expected)
+    if bad:
+        raise ValueError("; ".join(bad))
+    return doc
 
 
 def freeze_recovery_protocol(

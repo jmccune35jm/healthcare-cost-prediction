@@ -318,3 +318,35 @@ def test_the_original_authorization_is_pinned():
     doc = json.loads((ROOT / spec.AUTHORIZATION_PATH).read_text("utf-8"))
     assert doc["integrity"]["authorization_digest_sha256"] == ORIGINAL_AUTH_DIGEST
     assert guard.authorization_digest(doc) == ORIGINAL_AUTH_DIGEST
+
+
+# ------------------------------------------- replacement-authorization explicit bindings
+def test_the_template_names_the_manifests_explicitly_and_they_match_the_protocol():
+    from healthcare_cost.final_holdout import r1_protocol
+
+    tpl = json.loads((ROOT / r1_executor.RECOVERY_TEMPLATE_PATH).read_text("utf-8"))
+    assert r1_protocol.explicit_binding_problems(ROOT, tpl) == []
+    assert tpl["original_model_artifact_manifest_digest_sha256"] == (
+        "e09e8bbcfad3fefe35e4ee9ef50a4a10fba34c1cd6810842c090a40dd40bd3fe"
+    )
+    tpl["supplemental_manifest_digest_sha256"] = "0" * 64
+    assert r1_protocol.explicit_binding_problems(ROOT, tpl)
+
+
+def test_completing_the_authorization_requires_every_human_field_and_a_frozen_protocol(
+    tmp_path,
+):
+    from healthcare_cost.final_holdout import r1_protocol
+
+    full = dict(approved_by="x", approved_on="y", statement="z", operator_identity="o")
+    for field in full:
+        bad = {**full, field: r1_protocol.PLACEHOLDER}
+        with pytest.raises(ValueError, match="every human field"):
+            r1_protocol.complete_recovery_authorization(ROOT, None, **bad)
+    proto = json.loads((ROOT / r1_executor.RECOVERY_PROTOCOL_PATH).read_text("utf-8"))
+    proto["status"] = "PROPOSED"
+    dest = tmp_path / r1_executor.RECOVERY_PROTOCOL_PATH
+    dest.parent.mkdir(parents=True)
+    dest.write_text(json.dumps(proto), "utf-8")
+    with pytest.raises(ValueError, match="frozen"):
+        r1_protocol.complete_recovery_authorization(tmp_path, None, **full)

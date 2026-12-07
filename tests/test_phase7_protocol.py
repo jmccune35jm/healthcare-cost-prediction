@@ -207,6 +207,8 @@ def test_holdout_archive_is_unchanged_and_never_extracted():
     # Phase 7B performed the single authorized extraction; nothing else may exist
     hits = [p for p in ROOT.rglob("h257.dat") if ".git" not in p.parts]
     assert set(hits) <= {dest / spec.HOLDOUT_ARCHIVE["member"]}
+    for hit in hits:  # metadata only: the extracted member has its documented size
+        assert hit.stat().st_size == spec.HOLDOUT_ARCHIVE["member_size_bytes"]
     runs = ROOT / spec.RUNS_DIR
     assert not runs.exists() or {p.name for p in runs.iterdir()} <= {"final_run"}
 

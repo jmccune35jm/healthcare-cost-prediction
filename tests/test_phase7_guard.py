@@ -52,6 +52,14 @@ def test_committed_authorization_is_the_phase7b_document_not_a_template():
     doc = json.loads((ROOT / spec.AUTHORIZATION_PATH).read_text("utf-8"))
     assert doc["document"] == "phase7_authorization"
     assert doc["single_use"] is True
+    # pinned: the original authorization is the approved one and is unmodified
+    assert doc["integrity"]["authorization_digest_sha256"] == (
+        "50323c5eb0f2d1cd6da65b2d3141fc76179ceafec5458749e6adc2f9321e32d8"
+    )
+    assert (
+        guard.authorization_digest(doc)
+        == doc["integrity"]["authorization_digest_sha256"]
+    )
 
 
 def test_default_deny_without_authorization_file(tmp_path):

@@ -83,10 +83,10 @@
   }
  },
  "freeze": {
-  "approved_by": "REQUIRED_FROM_HUMAN_REVIEWER",
-  "approved_on": "REQUIRED_FROM_HUMAN_REVIEWER",
-  "approved_protocol_digest_sha256": "REQUIRED_FROM_HUMAN_REVIEWER",
-  "statement": "REQUIRED_FROM_HUMAN_REVIEWER"
+  "approved_by": "Joseph McCune",
+  "approved_on": "2026-12-06",
+  "approved_protocol_digest_sha256": "29241bdbdfc65ba588bb827809cfd8b1641660a1b57c830405c97d6c48ba1894",
+  "statement": "I approve the supplemental recovery protocol phase7b-r1-mechanical-recovery, canonical digest 29241bdbdfc65ba588bb827809cfd8b1641660a1b57c830405c97d6c48ba1894, as a supplemental execution-governance correction. It separates evaluation-dependent diagnostics from invariant fitted-state verification while preserving the original development-reproduction requirements and prediction behavior. It amends no scientific specification and does not restore the holdout to an untouched state. I accept the documented recovery-consumption and receipt-chain limitations as non-blocking for this research project."
  },
  "governance": {
   "formal_amendment_required": false,
@@ -269,7 +269,7 @@
   "why_all_five_roles_failed": "all five roles share the nominal one-hot plans that count levels outside the fitted vocabulary in unseen_level_rows_transformed, and each role's fingerprint included that counter"
  },
  "schema_version": 1,
- "status": "PROPOSED",
+ "status": "FROZEN",
  "supplement": {
   "file_sha256": "be477affac2865a1286546e6f87e39e2ca484b06d17c6223b6baf8f95ed7f4b6",
   "original_manifest_digest_sha256": "e09e8bbcfad3fefe35e4ee9ef50a4a10fba34c1cd6810842c090a40dd40bd3fe",

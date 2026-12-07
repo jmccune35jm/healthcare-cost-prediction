@@ -58,4 +58,21 @@ jobs:
         run: ruff format --check .
 
       - name: Tests
-        run: pytest
+        run: pytest -rfE --tb=short 2>&1 | tee "$RUNNER_TEMP/pytest.log"
+
+      # Diagnostics only: surfaces the failure summary as a public check
+      # annotation (job logs require sign-in). Runs only when tests fail.
+      - name: Summarize test failures
+        if: failure()
+        run: |
+          {
+            grep -E '^(FAILED|ERROR) ' "$RUNNER_TEMP/pytest.log" | cut -c1-400 | head -n 40
+            echo "---"
+            tail -n 40 "$RUNNER_TEMP/pytest.log" | cut -c1-300
+          } > "$RUNNER_TEMP/summary.txt" || true
+          python - <<'PY'
+          import os, pathlib
+          t = pathlib.Path(os.environ["RUNNER_TEMP"], "summary.txt").read_text()
+          t = t.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+          print("::error title=pytest failure summary::" + t[:30000])
+          PY

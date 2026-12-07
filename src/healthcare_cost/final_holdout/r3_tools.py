@@ -291,6 +291,7 @@ def cmd_authorize(root: Path, args: argparse.Namespace) -> int:
         statement=args.statement,
         operator_identity=args.operator,
         structural_assertion_mode=args.structural_mode,
+        weighted_population_gate=args.weighted_gate,
     )
     _write(root, r3_executor.AUTH_PATH, doc)
     print("R3 authorization written")
@@ -309,6 +310,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     au = sub.add_parser("authorize")
     for arg in ("approved-by", "approved-on", "statement", "operator"):
         au.add_argument(f"--{arg}", required=True)
+    au.add_argument("--weighted-gate", required=True, choices=("integer", "millions"))
     au.add_argument(
         "--structural-mode", required=True, choices=r3_executor.STRUCTURAL_MODES
     )

@@ -248,8 +248,32 @@ def test_the_template_is_inactive_and_cannot_authorize():
         r3_executor.validate_authorization(t, _expected())
 
 
-def test_no_r3_authorization_exists_before_human_review():
-    assert not (ROOT / r3_executor.AUTH_PATH).exists()
+def test_the_r3_authorization_is_the_human_approved_clarified_single_use_document():
+    """Completed in R4 from the inactive template (2026-12-07, Joseph McCune)."""
+    doc = _json(r3_executor.AUTH_PATH)
+    assert doc["document"] == "phase7b_r3_authorization" and doc["active"] is True
+    assert doc["integrity"]["authorization_digest_sha256"] == (
+        "932afb0789a09b0fd6a7dd72c3753ab15bcae35af81cf0d636acddc93d86a2e2"
+    )
+    assert doc["integrity"]["authorization_digest_sha256"] == (
+        r3_executor.authorization_digest(doc)
+    )
+    assert doc["structural_assertion_mode"] == r3_executor.STRUCTURAL_CLARIFIED
+    assert doc["single_use"] is True
+    assert doc["is_new_independent_evaluation"] is False
+    assert doc["is_bound_resume_of_same_evaluation"] is True
+    ap = doc["required_human_approval"]
+    assert (ap["approved_by"], ap["approved_on"]) == ("Joseph McCune", "2026-12-07")
+    assert doc["authorized_executor"]["operator_identity"] == "Joseph McCune"
+    exp = doc["structural_expectations"]
+    assert "documented_all5rds_weighted_population" not in exp
+    assert exp["documented_all5rds_population_millions"] == 321.4
+    assert exp["documented_all5rds_weighted_population_integer_nongating"] == (
+        321_415_177
+    )
+    t = _json(r3_executor.TEMPLATE_PATH)
+    for k in r3_executor.BINDING_KEYS:
+        assert doc[k] == t[k]
 
 
 def test_completing_an_authorization_requires_a_frozen_protocol_and_every_field():

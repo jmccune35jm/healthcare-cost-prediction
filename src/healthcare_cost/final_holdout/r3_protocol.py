@@ -753,6 +753,7 @@ def complete_authorization(
     statement: str,
     operator_identity: str,
     structural_assertion_mode: str,
+    weighted_population_gate: str = "integer",
 ) -> dict[str, Any]:
     """Complete the inactive template with a human reviewer's explicit approval.
 
@@ -775,6 +776,18 @@ def complete_authorization(
     doc.pop("opens_holdout_when_active", None)
     doc.pop("structural_assertion_mode_choices", None)
     doc["structural_assertion_mode"] = structural_assertion_mode
+    if weighted_population_gate not in ("integer", "millions"):
+        raise ValueError("the weighted-population gate must be chosen explicitly")
+    if weighted_population_gate == "millions":
+        # the frozen tolerance (millions rounded to 0.1) gates; the integer total is
+        # still reported by the raw check and is recorded here as non-gating
+        exp = doc["structural_expectations"]
+        exp["documented_all5rds_weighted_population_integer_nongating"] = exp.pop(
+            "documented_all5rds_weighted_population"
+        )
+        exp["weighted_population_gate"] = (
+            "frozen tolerance: documented millions rounded to 0.1 (difference < 0.05)"
+        )
     doc["authorized_executor"]["operator_identity"] = operator_identity
     doc["required_human_approval"].update(
         approved_by=approved_by, approved_on=approved_on, statement=statement

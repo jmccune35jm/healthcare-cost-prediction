@@ -342,7 +342,10 @@ def test_an_unfrozen_protocol_cannot_authorize_an_execution():
 # ---------------------------------------------- history, classification, state
 def _copy_run(tmp_path):
     dest = tmp_path / "run"
-    shutil.copytree(RUN_DIR / "receipts", dest / "receipts")
+    (dest / "receipts").mkdir(parents=True)
+    # the six-receipt history only (the real run has since been completed in R4)
+    for f in sorted((RUN_DIR / "receipts").glob("receipt_*.json"))[:6]:
+        shutil.copy2(f, dest / "receipts" / f.name)
     return dest
 
 

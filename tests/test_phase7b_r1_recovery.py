@@ -391,8 +391,9 @@ def test_16_evidence_module_only_stats_the_extracted_file():
 
 @pytest.mark.skipif(not RUN_DIR.is_dir(), reason="local execution receipts not present")
 def test_16_no_outcome_artifact_exists():
-    assert sorted(p.name for p in RUN_DIR.iterdir()) == ["receipts"]
-    states = [r["state"] for r in receipts.Ledger(RUN_DIR).receipts()]
+    # the preserved R1-era history is the first six receipts; the run was later
+    # completed (R4), so only that history is asserted outcome-free here
+    states = [r["state"] for r in receipts.Ledger(RUN_DIR).receipts()[:6]]
     assert "OUTCOMES_READ" not in states and "PREDICTIONS_SEALED" not in states
     ev = _json(r1_evidence.EVIDENCE_PATH)
     assert ev["extracted_file"]["content_read_or_hashed_in_r1"] is False

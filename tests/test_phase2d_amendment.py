@@ -270,7 +270,9 @@ def test_holdout_access_is_still_denied() -> None:
 
 
 def test_no_holdout_records_are_extracted() -> None:
-    assert not list((ROOT / "data").rglob("h257*.dat"))
+    # Phase 7B performed the single authorized extraction; nothing else may exist
+    found = {str(p.relative_to(ROOT)) for p in (ROOT / "data").rglob("h257*.dat")}
+    assert found <= {"data/processed/meps_holdout/h257/h257.dat"}
     assert not list((ROOT / "data").rglob("h257*.ssp"))
     spec = json.loads((ROOT / si.SPEC_PATH).read_text())
     holdout = spec["governance"]["holdout"]

@@ -1,0 +1,86 @@
+{
+ "active": false,
+ "archive_sha256": "07727bb87e8400cbf735ee539b738e5eee668ebe010668f3eb3031561b526cb8",
+ "archive_size_bytes": 4593805,
+ "authorized_executor": {
+  "command": "execute",
+  "executor_modules_digest_sha256": "231130120abec76475b6dc070bedc9fd81450dd75160071dfdaf8fd4e9d2a3de",
+  "module": "healthcare_cost.final_holdout.r1_run",
+  "operator_identity": "REQUIRED_FROM_HUMAN_REVIEWER"
+ },
+ "authorized_member": "h257.dat",
+ "authorized_member_crc32": "6e3d8b39",
+ "authorized_scope": "phase7b_r1_controlled_continuation",
+ "corrected_executor_modules_digest_sha256": "231130120abec76475b6dc070bedc9fd81450dd75160071dfdaf8fd4e9d2a3de",
+ "document": "phase7b_r1_authorization_template",
+ "extracted_file_sha256": "6cbdb5e8939d8cbe78acfb0bd01a263fd0f1974682178f088548ee9a9a3b6676",
+ "failed_execution_digest_sha256": "a8860cee8477a743cdb651d532f81c87a88788d2bd1e166b5a9dad10be3b9441",
+ "inactive_notice": "TEMPLATE ONLY. It authorizes nothing: 'active' is false, no human approval is recorded, the original authorization cannot be used for any continuation and no approval was fabricated.  To use it a human reviewer must freeze the recovery protocol (the digest named here is unaffected by freezing), copy this template to configs/phase7b_r1_authorization.json, complete every REQUIRED_FROM_HUMAN_REVIEWER field, set 'active' to true and recompute the digest.",
+ "integrity": {
+  "authorization_digest_sha256": "e4ec4b563cf5b6080a10d0635c32250cb1eb0a225bb388de5bfc562fbc60915e",
+  "digest_convention": "sha256 of canonical JSON of every top-level field except 'integrity'"
+ },
+ "is_new_independent_evaluation": false,
+ "opens_holdout": false,
+ "opens_holdout_when_active": true,
+ "original_authorization_digest_sha256": "50323c5eb0f2d1cd6da65b2d3141fc76179ceafec5458749e6adc2f9321e32d8",
+ "original_executor_modules_digest_sha256": "1c3a3b8dd7b744914d05409dcbfad2f3c1fa5ac87a301458053eefba074274ce",
+ "original_protocol_digest_sha256": "0a9da030537c1df9d2748b49d6429fbccfc563bb9923230728117f1d327af3c0",
+ "original_protocol_id": "final-holdout-protocol-v1",
+ "permitted_operations": [
+  "verify_original_and_recovery_protocol_identities",
+  "verify_original_receipt_chain_and_failure_marker",
+  "reverify_extracted_member_digest",
+  "repeat_predictor_stage_and_match_receipt_digest",
+  "record_recovery_note_receipt",
+  "structural_validation",
+  "generate_and_seal_predictions_before_outcome_scoring",
+  "evaluate_frozen_metrics_and_hypotheses",
+  "disclosure_reviewed_aggregate_reports"
+ ],
+ "predictor_stage_digest_sha256": "0722d11c52d96829f05428d129dbe8e491c074226ba8fc3d5806e363135ce0ed",
+ "prohibited_operations": [
+  "start a second or independent holdout evaluation",
+  "reset, delete, overwrite or reorder any original receipt",
+  "reset the holdout state to SEALED",
+  "use the original authorization for any continuation",
+  "refit, retune, recalibrate or reselect any model, preprocessing object or threshold",
+  "change any transformation or unknown-category handling",
+  "use holdout characteristics or outcomes to choose or modify the correction",
+  "describe the holdout as sealed or untouched",
+  "evaluate any metric not listed in the original protocol",
+  "publish the repository, add a remote or push",
+  "refit_or_retune_any_model_using_holdout_records",
+  "learn_preprocessing_from_holdout_records",
+  "select_models_thresholds_calibrators_or_capacities_using_holdout_outcomes",
+  "evaluate_any_unlisted_metric_as_confirmatory",
+  "open_any_other_source",
+  "publish_or_push",
+  "report_person_level_values"
+ ],
+ "receipt_chain_head_sha256": "edca34d4114ae3665ef7ac954c9f4a799061431a37451f236c6cf55823385967",
+ "recovery_protocol_digest_sha256": "29241bdbdfc65ba588bb827809cfd8b1641660a1b57c830405c97d6c48ba1894",
+ "recovery_protocol_id": "phase7b-r1-mechanical-recovery",
+ "recovery_restrictions": [
+  "the holdout is accessed and its predictors were read; it is never sealed or untouched again",
+  "the receipt chain is only appended to and never reset",
+  "no second or independent start is permitted",
+  "the predictor stage is repeated deterministically and must match the receipt",
+  "a further post-access defect stops execution for human review"
+ ],
+ "replaces_for_continuation_only": true,
+ "required_human_approval": {
+  "approved_by": "REQUIRED_FROM_HUMAN_REVIEWER",
+  "approved_on": "REQUIRED_FROM_HUMAN_REVIEWER",
+  "identity_verification": "not cryptographically verified; no signature is configured or claimed",
+  "statement": "REQUIRED_FROM_HUMAN_REVIEWER"
+ },
+ "schema_version": 1,
+ "single_use": true,
+ "source_id": "HC-257",
+ "structural_expectations": {
+  "documented_all5rds_cases": 8389,
+  "documented_all5rds_population_millions": 321.4,
+  "note": "carried over from the original human-completed authorization; the reviewer must re-confirm them against the official documentation"
+ }
+}

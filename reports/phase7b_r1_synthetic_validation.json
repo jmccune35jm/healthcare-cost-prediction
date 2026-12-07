@@ -1,0 +1,234 @@
+{
+ "checks": [
+  {
+   "detail": "refit does not reproduce the frozen artifacts: actuarial: preprocessing_digest_sha256 differs from the manifest; nonline",
+   "name": "original_check_fails_with_unseen_levels",
+   "passed": true
+  },
+  {
+   "detail": "5 roles",
+   "name": "original_failure_is_only_preprocessing_fingerprints",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "corrected_check_passes_with_unseen_levels",
+   "passed": true
+  },
+  {
+   "detail": "{\"actuarial\": {\"unseen_level_rows_transformed\": 145}, \"nonlinear\": {\"unseen_level_rows_transformed\": 145}, \"primary_ols\": {\"unseen_level_rows_transformed\": 145}, \"ridge\": {\"unseen_level_rows_transformed\": 145}, \"traditional_reduced\": {\"unseen_level_rows_transformed\": 145}}",
+   "name": "diagnostics_recorded_and_attributable_to_evaluation_rows",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "both_checks_pass_on_a_clean_population",
+   "passed": true
+  },
+  {
+   "detail": "refused: ExecutionError",
+   "name": "corrected_check_detects_a_changed_fitted_state",
+   "passed": true
+  },
+  {
+   "detail": "refused: ExecutionError",
+   "name": "corrected_check_detects_a_changed_model_parameter",
+   "passed": true
+  },
+  {
+   "detail": "refused: ExecutionError",
+   "name": "original_execution_fails_for_review",
+   "passed": true
+  },
+  {
+   "detail": "AUTHORIZED,ARCHIVE_VERIFIED,EXTRACTED,PREDICTORS_READ,FAILED_FOR_REVIEW",
+   "name": "failed_state_matches_the_real_failure",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "complete_synthetic_replacement_authorization_validates",
+   "passed": true
+  },
+  {
+   "detail": "refused: RecoveryDeniedError",
+   "name": "replacement_authorization_with_wrong_original_protocol_digest_sha256_refused",
+   "passed": true
+  },
+  {
+   "detail": "refused: RecoveryDeniedError",
+   "name": "replacement_authorization_with_wrong_recovery_protocol_digest_sha256_refused",
+   "passed": true
+  },
+  {
+   "detail": "refused: RecoveryDeniedError",
+   "name": "replacement_authorization_with_wrong_original_authorization_digest_sha256_refused",
+   "passed": true
+  },
+  {
+   "detail": "refused: RecoveryDeniedError",
+   "name": "replacement_authorization_with_wrong_corrected_executor_modules_digest_sha256_refused",
+   "passed": true
+  },
+  {
+   "detail": "refused: RecoveryDeniedError",
+   "name": "replacement_authorization_with_wrong_archive_sha256_refused",
+   "passed": true
+  },
+  {
+   "detail": "refused: RecoveryDeniedError",
+   "name": "replacement_authorization_with_wrong_extracted_file_sha256_refused",
+   "passed": true
+  },
+  {
+   "detail": "refused: RecoveryDeniedError",
+   "name": "replacement_authorization_with_wrong_failed_execution_digest_sha256_refused",
+   "passed": true
+  },
+  {
+   "detail": "refused: RecoveryDeniedError",
+   "name": "replacement_authorization_with_wrong_receipt_chain_head_sha256_refused",
+   "passed": true
+  },
+  {
+   "detail": "refused: RecoveryDeniedError",
+   "name": "replacement_authorization_with_wrong_predictor_stage_digest_sha256_refused",
+   "passed": true
+  },
+  {
+   "detail": "refused: RecoveryDeniedError",
+   "name": "replacement_authorization_inactive_refused",
+   "passed": true
+  },
+  {
+   "detail": "refused: RecoveryDeniedError",
+   "name": "replacement_authorization_template_document_refused",
+   "passed": true
+  },
+  {
+   "detail": "refused: RecoveryDeniedError",
+   "name": "replacement_authorization_not_single_use_refused",
+   "passed": true
+  },
+  {
+   "detail": "refused: RecoveryDeniedError",
+   "name": "replacement_authorization_new_independent_evaluation_refused",
+   "passed": true
+  },
+  {
+   "detail": "refused: RecoveryDeniedError",
+   "name": "replacement_authorization_operations_changed_refused",
+   "passed": true
+  },
+  {
+   "detail": "refused: RecoveryDeniedError",
+   "name": "replacement_authorization_placeholder_approval_refused",
+   "passed": true
+  },
+  {
+   "detail": "refused: RecoveryDeniedError",
+   "name": "replacement_authorization_digest_must_recompute",
+   "passed": true
+  },
+  {
+   "detail": "refused: RecoveryDeniedError",
+   "name": "authorization_equal_to_the_original_refused",
+   "passed": true
+  },
+  {
+   "detail": "refused: LifecycleError",
+   "name": "second_start_refused",
+   "passed": true
+  },
+  {
+   "detail": "refused: LifecycleError",
+   "name": "reset_to_authorized_refused",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "receipts_are_read_only",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "continuation_reaches_reported",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "receipt_chain_verifies_after_continuation",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "original_five_receipts_unchanged",
+   "passed": true
+  },
+  {
+   "detail": "AUTHORIZED,ARCHIVE_VERIFIED,EXTRACTED,PREDICTORS_READ,FAILED_FOR_REVIEW,NOTE,PREDICTIONS_SEALED,OUTCOMES_READ,EVALUATED,REPORTED",
+   "name": "note_receipt_follows_the_failure_marker_and_state_never_reset",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "sealed_before_outcomes",
+   "passed": true
+  },
+  {
+   "detail": "refused: RecoveryDeniedError",
+   "name": "second_continuation_with_the_same_authorization_refused",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "diagnostics_recorded_in_the_sealing_receipt",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "sealed_predictions_equal_the_original_machinery",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "results_equal_the_original_machinery",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "sealed_predictions_equal_a_direct_original_fit",
+   "passed": true
+  }
+ ],
+ "data_scope": "synthetic records only; no HC-257 record was used",
+ "document": "phase7b_r1_synthetic_validation",
+ "n_failed": 0,
+ "passed": true,
+ "scenario": {
+  "evaluation_only_increment": {
+   "actuarial": {
+    "unseen_level_rows_transformed": 145
+   },
+   "nonlinear": {
+    "unseen_level_rows_transformed": 145
+   },
+   "primary_ols": {
+    "unseen_level_rows_transformed": 145
+   },
+   "ridge": {
+    "unseen_level_rows_transformed": 145
+   },
+   "traditional_reduced": {
+    "unseen_level_rows_transformed": 145
+   }
+  },
+  "evaluation_population": "synthetic development rows plus holdout-like rows with nominal levels outside the development support",
+  "manifest_population": "synthetic development rows only",
+  "n_development_persons": 2243,
+  "n_holdout_like_records": 5054,
+  "synthetic_source_key": "HC-244",
+  "unseen_level_value": 9
+ },
+ "schema_version": 1
+}

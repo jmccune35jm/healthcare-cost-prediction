@@ -1,0 +1,334 @@
+{
+ "data_scope": "development panels HC-244 and HC-252 only",
+ "development": {
+  "directions": {
+   "train_HC-244_evaluate_HC-252": {
+    "n_train": 6579,
+    "variants": {
+     "all_evaluation_rows": {
+      "calibrated_digest_equal": true,
+      "development_part_arrays_bitwise_equal": true,
+      "distribution_dev_digests_equal": {
+       "D1_two_part_gamma": true,
+       "D2_two_part_lognormal": true,
+       "D3_tweedie_cpg": true,
+       "D4_hgb_quantile": true
+      },
+      "evaluation_rows_arrays_bitwise_equal_to_all_rows_variant_after_reorder": null,
+      "mean_roles": {
+       "actuarial": {
+        "configuration": true,
+        "development_prediction_digest_sha256": true,
+        "original_preprocessing_digest_equal": false,
+        "parameter_digest_sha256": true
+       },
+       "nonlinear": {
+        "configuration": true,
+        "development_prediction_digest_sha256": true,
+        "original_preprocessing_digest_equal": false,
+        "parameter_digest_sha256": true
+       },
+       "primary_ols": {
+        "configuration": true,
+        "development_prediction_digest_sha256": true,
+        "original_preprocessing_digest_equal": false,
+        "parameter_digest_sha256": true
+       },
+       "ridge": {
+        "configuration": true,
+        "development_prediction_digest_sha256": true,
+        "original_preprocessing_digest_equal": false,
+        "parameter_digest_sha256": true
+       },
+       "traditional_reduced": {
+        "configuration": true,
+        "development_prediction_digest_sha256": true,
+        "original_preprocessing_digest_equal": false,
+        "parameter_digest_sha256": true
+       }
+      },
+      "n_arrays_compared": 17,
+      "n_evaluation_rows": 8109
+     },
+     "all_evaluation_rows_reversed": {
+      "calibrated_digest_equal": true,
+      "development_part_arrays_bitwise_equal": true,
+      "distribution_dev_digests_equal": {
+       "D1_two_part_gamma": true,
+       "D2_two_part_lognormal": true,
+       "D3_tweedie_cpg": true,
+       "D4_hgb_quantile": true
+      },
+      "evaluation_rows_arrays_bitwise_equal_to_all_rows_variant_after_reorder": true,
+      "mean_roles": {
+       "actuarial": {
+        "configuration": true,
+        "development_prediction_digest_sha256": true,
+        "original_preprocessing_digest_equal": false,
+        "parameter_digest_sha256": true
+       },
+       "nonlinear": {
+        "configuration": true,
+        "development_prediction_digest_sha256": true,
+        "original_preprocessing_digest_equal": false,
+        "parameter_digest_sha256": true
+       },
+       "primary_ols": {
+        "configuration": true,
+        "development_prediction_digest_sha256": true,
+        "original_preprocessing_digest_equal": false,
+        "parameter_digest_sha256": true
+       },
+       "ridge": {
+        "configuration": true,
+        "development_prediction_digest_sha256": true,
+        "original_preprocessing_digest_equal": false,
+        "parameter_digest_sha256": true
+       },
+       "traditional_reduced": {
+        "configuration": true,
+        "development_prediction_digest_sha256": true,
+        "original_preprocessing_digest_equal": false,
+        "parameter_digest_sha256": true
+       }
+      },
+      "n_arrays_compared": 17,
+      "n_evaluation_rows": 8109
+     },
+     "all_evaluation_rows_shuffled": {
+      "calibrated_digest_equal": true,
+      "development_part_arrays_bitwise_equal": true,
+      "distribution_dev_digests_equal": {
+       "D1_two_part_gamma": true,
+       "D2_two_part_lognormal": true,
+       "D3_tweedie_cpg": true,
+       "D4_hgb_quantile": true
+      },
+      "evaluation_rows_arrays_bitwise_equal_to_all_rows_variant_after_reorder": true,
+      "mean_roles": {
+       "actuarial": {
+        "configuration": true,
+        "development_prediction_digest_sha256": true,
+        "original_preprocessing_digest_equal": false,
+        "parameter_digest_sha256": true
+       },
+       "nonlinear": {
+        "configuration": true,
+        "development_prediction_digest_sha256": true,
+        "original_preprocessing_digest_equal": false,
+        "parameter_digest_sha256": true
+       },
+       "primary_ols": {
+        "configuration": true,
+        "development_prediction_digest_sha256": true,
+        "original_preprocessing_digest_equal": false,
+        "parameter_digest_sha256": true
+       },
+       "ridge": {
+        "configuration": true,
+        "development_prediction_digest_sha256": true,
+        "original_preprocessing_digest_equal": false,
+        "parameter_digest_sha256": true
+       },
+       "traditional_reduced": {
+        "configuration": true,
+        "development_prediction_digest_sha256": true,
+        "original_preprocessing_digest_equal": false,
+        "parameter_digest_sha256": true
+       }
+      },
+      "n_arrays_compared": 17,
+      "n_evaluation_rows": 8109
+     },
+     "half_of_the_evaluation_rows": {
+      "calibrated_digest_equal": true,
+      "development_part_arrays_bitwise_equal": true,
+      "distribution_dev_digests_equal": {
+       "D1_two_part_gamma": true,
+       "D2_two_part_lognormal": true,
+       "D3_tweedie_cpg": true,
+       "D4_hgb_quantile": true
+      },
+      "evaluation_rows_arrays_bitwise_equal_to_all_rows_variant_after_reorder": true,
+      "mean_roles": {
+       "actuarial": {
+        "configuration": true,
+        "development_prediction_digest_sha256": true,
+        "original_preprocessing_digest_equal": false,
+        "parameter_digest_sha256": true
+       },
+       "nonlinear": {
+        "configuration": true,
+        "development_prediction_digest_sha256": true,
+        "original_preprocessing_digest_equal": false,
+        "parameter_digest_sha256": true
+       },
+       "primary_ols": {
+        "configuration": true,
+        "development_prediction_digest_sha256": true,
+        "original_preprocessing_digest_equal": false,
+        "parameter_digest_sha256": true
+       },
+       "ridge": {
+        "configuration": true,
+        "development_prediction_digest_sha256": true,
+        "original_preprocessing_digest_equal": false,
+        "parameter_digest_sha256": true
+       },
+       "traditional_reduced": {
+        "configuration": true,
+        "development_prediction_digest_sha256": true,
+        "original_preprocessing_digest_equal": false,
+        "parameter_digest_sha256": true
+       }
+      },
+      "n_arrays_compared": 17,
+      "n_evaluation_rows": 4054
+     },
+     "no_evaluation_rows": {
+      "calibrated_digest_equal": true,
+      "development_part_arrays_bitwise_equal": true,
+      "distribution_dev_digests_equal": {
+       "D1_two_part_gamma": true,
+       "D2_two_part_lognormal": true,
+       "D3_tweedie_cpg": true,
+       "D4_hgb_quantile": true
+      },
+      "evaluation_rows_arrays_bitwise_equal_to_all_rows_variant_after_reorder": null,
+      "mean_roles": {
+       "actuarial": {
+        "configuration": true,
+        "development_prediction_digest_sha256": true,
+        "original_preprocessing_digest_equal": true,
+        "parameter_digest_sha256": true
+       },
+       "nonlinear": {
+        "configuration": true,
+        "development_prediction_digest_sha256": true,
+        "original_preprocessing_digest_equal": true,
+        "parameter_digest_sha256": true
+       },
+       "primary_ols": {
+        "configuration": true,
+        "development_prediction_digest_sha256": true,
+        "original_preprocessing_digest_equal": true,
+        "parameter_digest_sha256": true
+       },
+       "ridge": {
+        "configuration": true,
+        "development_prediction_digest_sha256": true,
+        "original_preprocessing_digest_equal": true,
+        "parameter_digest_sha256": true
+       },
+       "traditional_reduced": {
+        "configuration": true,
+        "development_prediction_digest_sha256": true,
+        "original_preprocessing_digest_equal": true,
+        "parameter_digest_sha256": true
+       }
+      },
+      "n_arrays_compared": 17,
+      "n_evaluation_rows": 0
+     }
+    }
+   },
+   "train_HC-252_evaluate_HC-244": {
+    "n_train": 8109,
+    "variants": {
+     "all_evaluation_rows": {
+      "calibrated_digest_equal": true,
+      "development_part_arrays_bitwise_equal": true,
+      "distribution_dev_digests_equal": {
+       "D1_two_part_gamma": true,
+       "D2_two_part_lognormal": true,
+       "D3_tweedie_cpg": true,
+       "D4_hgb_quantile": true
+      },
+      "evaluation_rows_arrays_bitwise_equal_to_all_rows_variant_after_reorder": null,
+      "mean_roles": {
+       "actuarial": {
+        "configuration": true,
+        "development_prediction_digest_sha256": true,
+        "original_preprocessing_digest_equal": false,
+        "parameter_digest_sha256": true
+       },
+       "nonlinear": {
+        "configuration": true,
+        "development_prediction_digest_sha256": true,
+        "original_preprocessing_digest_equal": true,
+        "parameter_digest_sha256": true
+       },
+       "primary_ols": {
+        "configuration": true,
+        "development_prediction_digest_sha256": true,
+        "original_preprocessing_digest_equal": false,
+        "parameter_digest_sha256": true
+       },
+       "ridge": {
+        "configuration": true,
+        "development_prediction_digest_sha256": true,
+        "original_preprocessing_digest_equal": false,
+        "parameter_digest_sha256": true
+       },
+       "traditional_reduced": {
+        "configuration": true,
+        "development_prediction_digest_sha256": true,
+        "original_preprocessing_digest_equal": false,
+        "parameter_digest_sha256": true
+       }
+      },
+      "n_arrays_compared": 17,
+      "n_evaluation_rows": 6579
+     },
+     "no_evaluation_rows": {
+      "calibrated_digest_equal": true,
+      "development_part_arrays_bitwise_equal": true,
+      "distribution_dev_digests_equal": {
+       "D1_two_part_gamma": true,
+       "D2_two_part_lognormal": true,
+       "D3_tweedie_cpg": true,
+       "D4_hgb_quantile": true
+      },
+      "evaluation_rows_arrays_bitwise_equal_to_all_rows_variant_after_reorder": null,
+      "mean_roles": {
+       "actuarial": {
+        "configuration": true,
+        "development_prediction_digest_sha256": true,
+        "original_preprocessing_digest_equal": true,
+        "parameter_digest_sha256": true
+       },
+       "nonlinear": {
+        "configuration": true,
+        "development_prediction_digest_sha256": true,
+        "original_preprocessing_digest_equal": true,
+        "parameter_digest_sha256": true
+       },
+       "primary_ols": {
+        "configuration": true,
+        "development_prediction_digest_sha256": true,
+        "original_preprocessing_digest_equal": true,
+        "parameter_digest_sha256": true
+       },
+       "ridge": {
+        "configuration": true,
+        "development_prediction_digest_sha256": true,
+        "original_preprocessing_digest_equal": true,
+        "parameter_digest_sha256": true
+       },
+       "traditional_reduced": {
+        "configuration": true,
+        "development_prediction_digest_sha256": true,
+        "original_preprocessing_digest_equal": true,
+        "parameter_digest_sha256": true
+       }
+      },
+      "n_arrays_compared": 17,
+      "n_evaluation_rows": 0
+     }
+    }
+   }
+  }
+ },
+ "document": "phase7b_r1_invariance",
+ "schema_version": 1
+}

@@ -243,11 +243,18 @@ def test_holdout_is_default_deny_and_dev_data_requires_dev_sources() -> None:
 
 
 def test_no_holdout_extraction_and_no_modeling_code_reads_it() -> None:
-    # only the sealed archive and its documentation exist; no extracted records
-    assert not list((ROOT / "data/processed").glob("**/*257*"))
-    assert not list((ROOT / "data").glob("**/h257.dat")) and not list(
-        (ROOT / "data").glob("**/h257*.dat")
-    )
+    # the archive, its documentation and (since Phase 7B) the single authorized
+    # extraction recorded in the receipts; nothing else
+    allowed = {
+        "data/processed/meps_holdout/h257",
+        "data/processed/meps_holdout/h257/h257.dat",
+    }
+    found = {
+        str(p.relative_to(ROOT)) for p in (ROOT / "data/processed").glob("**/*257*")
+    }
+    assert found <= allowed
+    dats = {str(p.relative_to(ROOT)) for p in (ROOT / "data").glob("**/h257*.dat")}
+    assert dats <= {"data/processed/meps_holdout/h257/h257.dat"}
     for path in (ROOT / "src/healthcare_cost/modeling").glob("*.py"):
         text = path.read_text()
         if path.name in (

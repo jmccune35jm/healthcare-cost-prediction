@@ -1,0 +1,116 @@
+{
+ "archive": {
+  "member": "h257.dat",
+  "member_crc32": "6e3d8b39",
+  "member_size_bytes": 72244696,
+  "sha256": "07727bb87e8400cbf735ee539b738e5eee668ebe010668f3eb3031561b526cb8",
+  "size_bytes": 4593805
+ },
+ "checkpoints": {
+  "phase7a_checkpoint": "fb2882fd1cdd58328f9e89f18d48c1a42f6cd9c5",
+  "phase7b_authorization_checkpoint": "59698f9a80167d091feb122c866d1d228b3514ab"
+ },
+ "document": "phase7b_r1_original_execution_evidence",
+ "extracted_file": {
+  "content_read_or_hashed_in_r1": false,
+  "location_note": "git-ignored data/processed directory; unchanged",
+  "sha256_from_extracted_receipt": "6cbdb5e8939d8cbe78acfb0bd01a263fd0f1974682178f088548ee9a9a3b6676",
+  "size_bytes_from_extracted_receipt": 72244696,
+  "size_bytes_from_os_stat_now": 72244696,
+  "size_matches_receipt": true
+ },
+ "original_error": {
+  "exception": "ExecutionError",
+  "failed_check": "preprocessing_digest_sha256 differs from the manifest",
+  "full_message": "refit does not reproduce the frozen artifacts: actuarial: preprocessing_digest_sha256 differs from the manifest; nonlinear: preprocessing_digest_sha256 differs from the manifest; primary_ols: preprocessing_digest_sha256 differs from the manifest; ridge: preprocessing_digest_sha256 differs from the manifest; traditional_reduced: preprocessing_digest_sha256 differs from the manifest",
+  "other_check_messages_present": false,
+  "receipt_message_truncated_to_300_characters": "refit does not reproduce the frozen artifacts: actuarial: preprocessing_digest_sha256 differs from the manifest; nonlinear: preprocessing_digest_sha256 differs from the manifest; primary_ols: preprocessing_digest_sha256 differs from the manifest; ridge: preprocessing_digest_sha256 differs from the m",
+  "roles_failing": [
+   "actuarial",
+   "nonlinear",
+   "primary_ols",
+   "ridge",
+   "traditional_reduced"
+  ]
+ },
+ "original_identities": {
+  "artifact_manifest_digest_sha256": "e09e8bbcfad3fefe35e4ee9ef50a4a10fba34c1cd6810842c090a40dd40bd3fe",
+  "artifact_manifest_file_sha256": "c1b4e2f6dc95667e87abece8d6556aa110c6d11a317f551d9b9826ed750a1f4a",
+  "authorization_digest_sha256": "50323c5eb0f2d1cd6da65b2d3141fc76179ceafec5458749e6adc2f9321e32d8",
+  "authorization_file_sha256": "305c15aeeb430110998cea216b858a2a6e5b3bb6df8c8c94159fb8c3e5c01488",
+  "authorization_template_digest_sha256": "dbe246aefadb8574f0e76f8f2d04a899ba31e225ab757448e909340e2cc2567f",
+  "executor_identity_unchanged": true,
+  "executor_module_sha256": {
+   "artifacts.py": "bc1be754a925baf2a611cd0e8ffcd414feee9b1c7538d42857b91856bc9971ae",
+   "evaluate.py": "78fe0c422055c153488c2eb9f0ef1e01785fc2f74dbe51a47d420db75758b1db",
+   "executor.py": "c9f6fc263ca91c2ebfd7a586fa9692039329d76d513aadeed4bb5cb5188dd5bd",
+   "fit.py": "49f77785eff7f00cfc3f3e00c27969442396b5630b0b2b2632876ec190624835",
+   "frame.py": "ada5e99e51856a292c24b97261669ca647ca11eae7f8cc7aa3f9aae77ab3841e",
+   "guard.py": "8557cc86ea3304d7cb98801b8a9bf2134f5aa2e9f3c9175bbfc02636c0c51b2c",
+   "receipts.py": "9b3fc3c3fb9574af5adf412cc779ccf880466782992866a356d1d9e50f0ec19a",
+   "run.py": "008d77015e3ee4fa0f7394b14c4a8a7b11419fd4291d8699023a48e1c5919508",
+   "spec.py": "b1984675cc8bf6e8da48d92928a941da23b25143608bfea8b499f0cf2175a647"
+  },
+  "executor_modules_digest_recomputed_from_current_files": "1c3a3b8dd7b744914d05409dcbfad2f3c1fa5ac87a301458053eefba074274ce",
+  "executor_modules_digest_sha256": "1c3a3b8dd7b744914d05409dcbfad2f3c1fa5ac87a301458053eefba074274ce",
+  "protocol_digest_sha256": "0a9da030537c1df9d2748b49d6429fbccfc563bb9923230728117f1d327af3c0",
+  "protocol_file_sha256": "0fa62b310e5809785030da4a2791888b39dcb31dcc65237bf4aa072bcd2c0319",
+  "protocol_tag": "final-holdout-protocol-v1"
+ },
+ "outcome_unread_evidence": {
+  "failure_occurred_before_sealing_and_before_the_outcome_stage": true,
+  "limitation": "evidence is receipt- and file-based; the absence of a persisted outcome artifact does not by itself prove that no outcome value was ever held in memory, but the frozen code path does not reach the outcome reader before sealed predictions exist",
+  "no_OUTCOMES_READ_receipt": true,
+  "no_PREDICTIONS_SEALED_receipt": true,
+  "no_final_outputs_directory": true,
+  "no_sealed_directory": true,
+  "outcome_stage_reader_runs_only_after_prediction_sealing": true,
+  "run_directory_entries": [
+   "receipts"
+  ]
+ },
+ "phase": "7B-R1",
+ "predictor_stage_digest_sha256": "0722d11c52d96829f05428d129dbe8e491c074226ba8fc3d5806e363135ce0ed",
+ "purpose": "preservation record of the original, failed Phase 7B execution",
+ "receipt_chain": {
+  "all_files_read_only": true,
+  "chain_head_sha256": "edca34d4114ae3665ef7ac954c9f4a799061431a37451f236c6cf55823385967",
+  "chain_verifies": true,
+  "failed_execution_digest_sha256": "a8860cee8477a743cdb651d532f81c87a88788d2bd1e166b5a9dad10be3b9441",
+  "n_receipts": 5,
+  "payload_digest_sha256": {
+   "0001_AUTHORIZED": "414cdfe2eed4b2badf4e08b2bc6ccf6f25a2d411601b52d35304755cfe3cf9ad",
+   "0002_ARCHIVE_VERIFIED": "bc6caf7ea9e4ebce147fbef0751ef16ea95c555f02824d37a956d842a3dfddb4",
+   "0003_EXTRACTED": "b13cb39b70e1bc90374edaf1ee9996faf31c6d07a5f6b5a83cc129675c5dbaf8",
+   "0004_PREDICTORS_READ": "a2d3aca5828b8ea4f3585a97c4c76511b5325e024f1d25040f8c5e8d644fc7de",
+   "0005_FAILED_FOR_REVIEW": "0d90c5e0524aacb588fafe00275e92495415078ffd725925e9c63a2202e499bd"
+  },
+  "receipt_file_sha256": {
+   "receipt_0001_AUTHORIZED.json": "60b22090f752991b56c870dc381cc0a06357649fc9a23daa0faebcb0a795cd25",
+   "receipt_0002_ARCHIVE_VERIFIED.json": "63c803399dded6102ce104fb2e3bf54ba27cf4d67f6932aeff2d8c676dd61f30",
+   "receipt_0003_EXTRACTED.json": "e01659160d329bbc3300429fcc3ea27dc84685441e27cebfff0cb029014734c0",
+   "receipt_0004_PREDICTORS_READ.json": "27d93365336a81c7290a1fd720dc263acc4a64414f8d2120e44729c8f42f23f5",
+   "receipt_0005_FAILED_FOR_REVIEW.json": "edca34d4114ae3665ef7ac954c9f4a799061431a37451f236c6cf55823385967"
+  },
+  "state_at_failure": "PREDICTORS_READ",
+  "states_in_order": [
+   "AUTHORIZED",
+   "ARCHIVE_VERIFIED",
+   "EXTRACTED",
+   "PREDICTORS_READ",
+   "FAILED_FOR_REVIEW"
+  ]
+ },
+ "recovery_boundary": "no HC-257 record was opened, parsed, inspected or summarized during Phase 7B-R1",
+ "schema_version": 1,
+ "statement": "The original execution is preserved unmodified.  HC-257 is classified as ACCESSED: the archive was verified, the authorized member was extracted and the predictor stage (identifiers, eligibility, predictors, weights, design variables and the prior-year expenditure) was read.  Outcomes were reportedly NOT read.  The holdout is not sealed and not untouched.",
+ "tags": {
+  "final-holdout-protocol-v1": "fb2882fd1cdd58328f9e89f18d48c1a42f6cd9c5",
+  "financial-risk-protocol-v1": "26a74c577800db6ed5adf3ec91af849f195df906",
+  "model-development-protocol-v1": "57c47c379ce61c24c71350928ba4786a2c4d6ef1",
+  "predictive-uncertainty-protocol-v1": "94d1d174f26e226b9543d6ed071b7b48747a5bd7",
+  "research-spec-v1": "7c0f3eb3188be33224992a7d5b60c6b1728d52ee",
+  "research-spec-v1-amendment-001": "35b7cadde49edb9be98be439e51ffc2e209e86ef",
+  "research-spec-v1-amendment-002": "4568279ff0a05d385d54377255608c3e9ebb7bcf"
+ }
+}

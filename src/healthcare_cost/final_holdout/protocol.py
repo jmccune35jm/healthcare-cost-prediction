@@ -42,7 +42,8 @@ from healthcare_cost.uncertainty import protocol as protocol5
 PROTOCOL_PATH: Final = spec.PROTOCOL_PATH
 DOC_PATH: Final = spec.DOC_PATH
 CODE_DIR: Final = "src/healthcare_cost/final_holdout"
-#: modules whose bytes define the authorized executor identity (named by the authorization)
+#: modules whose bytes define the ORIGINAL authorized executor identity (Phase 7A/7B).  The
+#: frozen protocol, its template and its verifier are bound to exactly this list.
 EXECUTOR_MODULES: Final = (
     "spec",
     "frame",
@@ -54,6 +55,17 @@ EXECUTOR_MODULES: Final = (
     "artifacts",
     "run",
 )
+ORIGINAL_EXECUTOR_MODULES: Final = EXECUTOR_MODULES
+#: Phase 7B-R1 additions that define the corrected executor identity (the original modules
+#: are unchanged).  The default executor identity is original + corrected modules, so an
+#: authorization that names only the original identity can no longer start any code path.
+R1_EXECUTOR_MODULES: Final = (
+    "r1_fingerprint",
+    "r1_manifest",
+    "r1_executor",
+    "r1_run",
+)
+CORRECTED_EXECUTOR_MODULES: Final = (*ORIGINAL_EXECUTOR_MODULES, *R1_EXECUTOR_MODULES)
 #: frozen earlier code the final executor reuses unchanged (hashed file by file)
 DEPENDENCY_DIRS: Final = (
     "src/healthcare_cost/modeling",
@@ -97,8 +109,13 @@ def _digest_of(hashes: dict[str, str]) -> str:
     return hashlib.sha256(blob).hexdigest()
 
 
-def executor_modules_digest(root: Path) -> tuple[str, dict[str, str]]:
-    hashes = {f"{m}.py": _sha(root / CODE_DIR / f"{m}.py") for m in EXECUTOR_MODULES}
+def executor_modules_digest(
+    root: Path, modules: Sequence[str] = CORRECTED_EXECUTOR_MODULES
+) -> tuple[str, dict[str, str]]:
+    """Executor identity.  The default is the CORRECTED identity (Phase 7B-R1); pass
+    ``ORIGINAL_EXECUTOR_MODULES`` to obtain the identity named by the original protocol
+    and authorization."""
+    hashes = {f"{m}.py": _sha(root / CODE_DIR / f"{m}.py") for m in modules}
     return _digest_of(hashes), hashes
 
 
@@ -424,7 +441,7 @@ def _recovery_section() -> dict[str, Any]:
 
 
 def _code_section(root: Path) -> dict[str, Any]:
-    digest, hashes = executor_modules_digest(root)
+    digest, hashes = executor_modules_digest(root, ORIGINAL_EXECUTOR_MODULES)
     return {
         "executor_modules_digest_sha256": digest,
         "files": hashes,
@@ -572,7 +589,7 @@ def build_authorization_template(root: Path) -> dict[str, Any]:
     proto = _read(root, PROTOCOL_PATH)
     return guard.build_template(
         protocol_digest=proto["integrity"]["protocol_digest_sha256"],
-        executor_digest=executor_modules_digest(root)[0],
+        executor_digest=executor_modules_digest(root, ORIGINAL_EXECUTOR_MODULES)[0],
     )
 
 

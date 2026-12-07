@@ -268,7 +268,9 @@ def test_dev_sources_are_exactly_the_two_development_panels() -> None:
 
 
 def test_no_holdout_data_file_exists() -> None:
-    assert not list((ROOT / "data").rglob("h257*.dat"))
+    # Phase 7B performed the single authorized extraction; nothing else may exist
+    found = {str(p.relative_to(ROOT)) for p in (ROOT / "data").rglob("h257*.dat")}
+    assert found <= {"data/processed/meps_holdout/h257/h257.dat"}
 
 
 # ---------------------------------------------------------------------- cohorts

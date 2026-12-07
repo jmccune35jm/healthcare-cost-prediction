@@ -1,0 +1,799 @@
+{
+ "data_scope": "synthetic records and development panels HC-244 and HC-252 only",
+ "development": {
+  "conclusion": {
+   "fitted_state_fingerprint_independent_of_evaluation_rows": true,
+   "original_fingerprint_changed_in_some_population": true,
+   "training_metadata_independent_of_evaluation_rows": true
+  },
+  "directions": {
+   "train_HC-244_evaluate_HC-252": {
+    "comparisons_against_train_only": {
+     "train_plus_half_other": {
+      "diagnostics": {
+       "actuarial": {
+        "unseen_level_rows_transformed": 205
+       },
+       "nonlinear": {
+        "unseen_level_rows_transformed": 16
+       },
+       "primary_ols": {
+        "unseen_level_rows_transformed": 205
+       },
+       "ridge": {
+        "unseen_level_rows_transformed": 205
+       },
+       "traditional_reduced": {
+        "unseen_level_rows_transformed": 205
+       }
+      },
+      "fitted_state_fingerprint_changed_roles": [],
+      "original_fingerprint_changed_roles": [
+       "actuarial",
+       "nonlinear",
+       "primary_ols",
+       "ridge",
+       "traditional_reduced"
+      ],
+      "per_role": {
+       "actuarial": {
+        "diagnostic_counter_changed": true,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": true,
+        "training_metadata_changed": false
+       },
+       "nonlinear": {
+        "diagnostic_counter_changed": true,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": true,
+        "training_metadata_changed": false
+       },
+       "primary_ols": {
+        "diagnostic_counter_changed": true,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": true,
+        "training_metadata_changed": false
+       },
+       "ridge": {
+        "diagnostic_counter_changed": true,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": true,
+        "training_metadata_changed": false
+       },
+       "traditional_reduced": {
+        "diagnostic_counter_changed": true,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": true,
+        "training_metadata_changed": false
+       }
+      },
+      "training_metadata_changed_roles": []
+     },
+     "train_plus_other": {
+      "diagnostics": {
+       "actuarial": {
+        "unseen_level_rows_transformed": 286
+       },
+       "nonlinear": {
+        "unseen_level_rows_transformed": 23
+       },
+       "primary_ols": {
+        "unseen_level_rows_transformed": 286
+       },
+       "ridge": {
+        "unseen_level_rows_transformed": 286
+       },
+       "traditional_reduced": {
+        "unseen_level_rows_transformed": 286
+       }
+      },
+      "fitted_state_fingerprint_changed_roles": [],
+      "original_fingerprint_changed_roles": [
+       "actuarial",
+       "nonlinear",
+       "primary_ols",
+       "ridge",
+       "traditional_reduced"
+      ],
+      "per_role": {
+       "actuarial": {
+        "diagnostic_counter_changed": true,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": true,
+        "training_metadata_changed": false
+       },
+       "nonlinear": {
+        "diagnostic_counter_changed": true,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": true,
+        "training_metadata_changed": false
+       },
+       "primary_ols": {
+        "diagnostic_counter_changed": true,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": true,
+        "training_metadata_changed": false
+       },
+       "ridge": {
+        "diagnostic_counter_changed": true,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": true,
+        "training_metadata_changed": false
+       },
+       "traditional_reduced": {
+        "diagnostic_counter_changed": true,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": true,
+        "training_metadata_changed": false
+       }
+      },
+      "training_metadata_changed_roles": []
+     },
+     "train_plus_other_reversed": {
+      "diagnostics": {
+       "actuarial": {
+        "unseen_level_rows_transformed": 286
+       },
+       "nonlinear": {
+        "unseen_level_rows_transformed": 23
+       },
+       "primary_ols": {
+        "unseen_level_rows_transformed": 286
+       },
+       "ridge": {
+        "unseen_level_rows_transformed": 286
+       },
+       "traditional_reduced": {
+        "unseen_level_rows_transformed": 286
+       }
+      },
+      "fitted_state_fingerprint_changed_roles": [],
+      "original_fingerprint_changed_roles": [
+       "actuarial",
+       "nonlinear",
+       "primary_ols",
+       "ridge",
+       "traditional_reduced"
+      ],
+      "per_role": {
+       "actuarial": {
+        "diagnostic_counter_changed": true,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": true,
+        "training_metadata_changed": false
+       },
+       "nonlinear": {
+        "diagnostic_counter_changed": true,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": true,
+        "training_metadata_changed": false
+       },
+       "primary_ols": {
+        "diagnostic_counter_changed": true,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": true,
+        "training_metadata_changed": false
+       },
+       "ridge": {
+        "diagnostic_counter_changed": true,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": true,
+        "training_metadata_changed": false
+       },
+       "traditional_reduced": {
+        "diagnostic_counter_changed": true,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": true,
+        "training_metadata_changed": false
+       }
+      },
+      "training_metadata_changed_roles": []
+     },
+     "train_plus_other_shuffled": {
+      "diagnostics": {
+       "actuarial": {
+        "unseen_level_rows_transformed": 286
+       },
+       "nonlinear": {
+        "unseen_level_rows_transformed": 23
+       },
+       "primary_ols": {
+        "unseen_level_rows_transformed": 286
+       },
+       "ridge": {
+        "unseen_level_rows_transformed": 286
+       },
+       "traditional_reduced": {
+        "unseen_level_rows_transformed": 286
+       }
+      },
+      "fitted_state_fingerprint_changed_roles": [],
+      "original_fingerprint_changed_roles": [
+       "actuarial",
+       "nonlinear",
+       "primary_ols",
+       "ridge",
+       "traditional_reduced"
+      ],
+      "per_role": {
+       "actuarial": {
+        "diagnostic_counter_changed": true,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": true,
+        "training_metadata_changed": false
+       },
+       "nonlinear": {
+        "diagnostic_counter_changed": true,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": true,
+        "training_metadata_changed": false
+       },
+       "primary_ols": {
+        "diagnostic_counter_changed": true,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": true,
+        "training_metadata_changed": false
+       },
+       "ridge": {
+        "diagnostic_counter_changed": true,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": true,
+        "training_metadata_changed": false
+       },
+       "traditional_reduced": {
+        "diagnostic_counter_changed": true,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": true,
+        "training_metadata_changed": false
+       }
+      },
+      "training_metadata_changed_roles": []
+     }
+    },
+    "n_other": 8109,
+    "n_train": 6579,
+    "original_digest_reconstructed_from_training_metadata_and_diagnostics": {
+     "actuarial": true,
+     "nonlinear": true,
+     "primary_ols": true,
+     "ridge": true,
+     "traditional_reduced": true
+    }
+   },
+   "train_HC-252_evaluate_HC-244": {
+    "comparisons_against_train_only": {
+     "train_plus_half_other": {
+      "diagnostics": {
+       "actuarial": {
+        "unseen_level_rows_transformed": 38
+       },
+       "nonlinear": {
+        "unseen_level_rows_transformed": 0
+       },
+       "primary_ols": {
+        "unseen_level_rows_transformed": 38
+       },
+       "ridge": {
+        "unseen_level_rows_transformed": 38
+       },
+       "traditional_reduced": {
+        "unseen_level_rows_transformed": 38
+       }
+      },
+      "fitted_state_fingerprint_changed_roles": [],
+      "original_fingerprint_changed_roles": [
+       "actuarial",
+       "primary_ols",
+       "ridge",
+       "traditional_reduced"
+      ],
+      "per_role": {
+       "actuarial": {
+        "diagnostic_counter_changed": true,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": true,
+        "training_metadata_changed": false
+       },
+       "nonlinear": {
+        "diagnostic_counter_changed": false,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": false,
+        "training_metadata_changed": false
+       },
+       "primary_ols": {
+        "diagnostic_counter_changed": true,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": true,
+        "training_metadata_changed": false
+       },
+       "ridge": {
+        "diagnostic_counter_changed": true,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": true,
+        "training_metadata_changed": false
+       },
+       "traditional_reduced": {
+        "diagnostic_counter_changed": true,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": true,
+        "training_metadata_changed": false
+       }
+      },
+      "training_metadata_changed_roles": []
+     },
+     "train_plus_other": {
+      "diagnostics": {
+       "actuarial": {
+        "unseen_level_rows_transformed": 45
+       },
+       "nonlinear": {
+        "unseen_level_rows_transformed": 0
+       },
+       "primary_ols": {
+        "unseen_level_rows_transformed": 45
+       },
+       "ridge": {
+        "unseen_level_rows_transformed": 45
+       },
+       "traditional_reduced": {
+        "unseen_level_rows_transformed": 45
+       }
+      },
+      "fitted_state_fingerprint_changed_roles": [],
+      "original_fingerprint_changed_roles": [
+       "actuarial",
+       "primary_ols",
+       "ridge",
+       "traditional_reduced"
+      ],
+      "per_role": {
+       "actuarial": {
+        "diagnostic_counter_changed": true,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": true,
+        "training_metadata_changed": false
+       },
+       "nonlinear": {
+        "diagnostic_counter_changed": false,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": false,
+        "training_metadata_changed": false
+       },
+       "primary_ols": {
+        "diagnostic_counter_changed": true,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": true,
+        "training_metadata_changed": false
+       },
+       "ridge": {
+        "diagnostic_counter_changed": true,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": true,
+        "training_metadata_changed": false
+       },
+       "traditional_reduced": {
+        "diagnostic_counter_changed": true,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": true,
+        "training_metadata_changed": false
+       }
+      },
+      "training_metadata_changed_roles": []
+     },
+     "train_plus_other_reversed": {
+      "diagnostics": {
+       "actuarial": {
+        "unseen_level_rows_transformed": 45
+       },
+       "nonlinear": {
+        "unseen_level_rows_transformed": 0
+       },
+       "primary_ols": {
+        "unseen_level_rows_transformed": 45
+       },
+       "ridge": {
+        "unseen_level_rows_transformed": 45
+       },
+       "traditional_reduced": {
+        "unseen_level_rows_transformed": 45
+       }
+      },
+      "fitted_state_fingerprint_changed_roles": [],
+      "original_fingerprint_changed_roles": [
+       "actuarial",
+       "primary_ols",
+       "ridge",
+       "traditional_reduced"
+      ],
+      "per_role": {
+       "actuarial": {
+        "diagnostic_counter_changed": true,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": true,
+        "training_metadata_changed": false
+       },
+       "nonlinear": {
+        "diagnostic_counter_changed": false,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": false,
+        "training_metadata_changed": false
+       },
+       "primary_ols": {
+        "diagnostic_counter_changed": true,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": true,
+        "training_metadata_changed": false
+       },
+       "ridge": {
+        "diagnostic_counter_changed": true,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": true,
+        "training_metadata_changed": false
+       },
+       "traditional_reduced": {
+        "diagnostic_counter_changed": true,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": true,
+        "training_metadata_changed": false
+       }
+      },
+      "training_metadata_changed_roles": []
+     },
+     "train_plus_other_shuffled": {
+      "diagnostics": {
+       "actuarial": {
+        "unseen_level_rows_transformed": 45
+       },
+       "nonlinear": {
+        "unseen_level_rows_transformed": 0
+       },
+       "primary_ols": {
+        "unseen_level_rows_transformed": 45
+       },
+       "ridge": {
+        "unseen_level_rows_transformed": 45
+       },
+       "traditional_reduced": {
+        "unseen_level_rows_transformed": 45
+       }
+      },
+      "fitted_state_fingerprint_changed_roles": [],
+      "original_fingerprint_changed_roles": [
+       "actuarial",
+       "primary_ols",
+       "ridge",
+       "traditional_reduced"
+      ],
+      "per_role": {
+       "actuarial": {
+        "diagnostic_counter_changed": true,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": true,
+        "training_metadata_changed": false
+       },
+       "nonlinear": {
+        "diagnostic_counter_changed": false,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": false,
+        "training_metadata_changed": false
+       },
+       "primary_ols": {
+        "diagnostic_counter_changed": true,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": true,
+        "training_metadata_changed": false
+       },
+       "ridge": {
+        "diagnostic_counter_changed": true,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": true,
+        "training_metadata_changed": false
+       },
+       "traditional_reduced": {
+        "diagnostic_counter_changed": true,
+        "fitted_state_fingerprint_changed": false,
+        "original_fingerprint_changed": true,
+        "training_metadata_changed": false
+       }
+      },
+      "training_metadata_changed_roles": []
+     }
+    },
+    "n_other": 6579,
+    "n_train": 8109,
+    "original_digest_reconstructed_from_training_metadata_and_diagnostics": {
+     "actuarial": true,
+     "nonlinear": true,
+     "primary_ols": true,
+     "ridge": true,
+     "traditional_reduced": true
+    }
+   }
+  }
+ },
+ "document": "phase7b_r1_reproduction",
+ "field_classification": {
+  "dropped_constant": "A",
+  "dropped_redundant": "A",
+  "final_column_names": "A",
+  "kind": "A",
+  "n_final_columns": "B",
+  "n_input_columns": "B",
+  "n_raw_columns": "B",
+  "n_train_rows": "B",
+  "negative_dollar_values": "B",
+  "ordinary_missing_counts": "B",
+  "rare_level_columns": "A",
+  "reference_levels": "A",
+  "structural_state_counts": "B",
+  "unseen_level_rows_transformed": "C"
+ },
+ "schema_version": 1,
+ "synthetic": {
+  "comparisons_against_clean_population": {
+   "unseen_levels_first_half": {
+    "diagnostics": {
+     "actuarial": {
+      "unseen_level_rows_transformed": 75
+     },
+     "nonlinear": {
+      "unseen_level_rows_transformed": 75
+     },
+     "primary_ols": {
+      "unseen_level_rows_transformed": 75
+     },
+     "ridge": {
+      "unseen_level_rows_transformed": 75
+     },
+     "traditional_reduced": {
+      "unseen_level_rows_transformed": 75
+     }
+    },
+    "fitted_state_fingerprint_changed_roles": [],
+    "original_fingerprint_changed_roles": [
+     "actuarial",
+     "nonlinear",
+     "primary_ols",
+     "ridge",
+     "traditional_reduced"
+    ],
+    "per_role": {
+     "actuarial": {
+      "diagnostic_counter_changed": true,
+      "fitted_state_fingerprint_changed": false,
+      "original_fingerprint_changed": true,
+      "training_metadata_changed": false
+     },
+     "nonlinear": {
+      "diagnostic_counter_changed": true,
+      "fitted_state_fingerprint_changed": false,
+      "original_fingerprint_changed": true,
+      "training_metadata_changed": false
+     },
+     "primary_ols": {
+      "diagnostic_counter_changed": true,
+      "fitted_state_fingerprint_changed": false,
+      "original_fingerprint_changed": true,
+      "training_metadata_changed": false
+     },
+     "ridge": {
+      "diagnostic_counter_changed": true,
+      "fitted_state_fingerprint_changed": false,
+      "original_fingerprint_changed": true,
+      "training_metadata_changed": false
+     },
+     "traditional_reduced": {
+      "diagnostic_counter_changed": true,
+      "fitted_state_fingerprint_changed": false,
+      "original_fingerprint_changed": true,
+      "training_metadata_changed": false
+     }
+    },
+    "training_metadata_changed_roles": []
+   },
+   "unseen_levels_reversed_order": {
+    "diagnostics": {
+     "actuarial": {
+      "unseen_level_rows_transformed": 145
+     },
+     "nonlinear": {
+      "unseen_level_rows_transformed": 145
+     },
+     "primary_ols": {
+      "unseen_level_rows_transformed": 145
+     },
+     "ridge": {
+      "unseen_level_rows_transformed": 145
+     },
+     "traditional_reduced": {
+      "unseen_level_rows_transformed": 145
+     }
+    },
+    "fitted_state_fingerprint_changed_roles": [],
+    "original_fingerprint_changed_roles": [
+     "actuarial",
+     "nonlinear",
+     "primary_ols",
+     "ridge",
+     "traditional_reduced"
+    ],
+    "per_role": {
+     "actuarial": {
+      "diagnostic_counter_changed": true,
+      "fitted_state_fingerprint_changed": false,
+      "original_fingerprint_changed": true,
+      "training_metadata_changed": false
+     },
+     "nonlinear": {
+      "diagnostic_counter_changed": true,
+      "fitted_state_fingerprint_changed": false,
+      "original_fingerprint_changed": true,
+      "training_metadata_changed": false
+     },
+     "primary_ols": {
+      "diagnostic_counter_changed": true,
+      "fitted_state_fingerprint_changed": false,
+      "original_fingerprint_changed": true,
+      "training_metadata_changed": false
+     },
+     "ridge": {
+      "diagnostic_counter_changed": true,
+      "fitted_state_fingerprint_changed": false,
+      "original_fingerprint_changed": true,
+      "training_metadata_changed": false
+     },
+     "traditional_reduced": {
+      "diagnostic_counter_changed": true,
+      "fitted_state_fingerprint_changed": false,
+      "original_fingerprint_changed": true,
+      "training_metadata_changed": false
+     }
+    },
+    "training_metadata_changed_roles": []
+   },
+   "unseen_levels_shuffled": {
+    "diagnostics": {
+     "actuarial": {
+      "unseen_level_rows_transformed": 145
+     },
+     "nonlinear": {
+      "unseen_level_rows_transformed": 145
+     },
+     "primary_ols": {
+      "unseen_level_rows_transformed": 145
+     },
+     "ridge": {
+      "unseen_level_rows_transformed": 145
+     },
+     "traditional_reduced": {
+      "unseen_level_rows_transformed": 145
+     }
+    },
+    "fitted_state_fingerprint_changed_roles": [],
+    "original_fingerprint_changed_roles": [
+     "actuarial",
+     "nonlinear",
+     "primary_ols",
+     "ridge",
+     "traditional_reduced"
+    ],
+    "per_role": {
+     "actuarial": {
+      "diagnostic_counter_changed": true,
+      "fitted_state_fingerprint_changed": false,
+      "original_fingerprint_changed": true,
+      "training_metadata_changed": false
+     },
+     "nonlinear": {
+      "diagnostic_counter_changed": true,
+      "fitted_state_fingerprint_changed": false,
+      "original_fingerprint_changed": true,
+      "training_metadata_changed": false
+     },
+     "primary_ols": {
+      "diagnostic_counter_changed": true,
+      "fitted_state_fingerprint_changed": false,
+      "original_fingerprint_changed": true,
+      "training_metadata_changed": false
+     },
+     "ridge": {
+      "diagnostic_counter_changed": true,
+      "fitted_state_fingerprint_changed": false,
+      "original_fingerprint_changed": true,
+      "training_metadata_changed": false
+     },
+     "traditional_reduced": {
+      "diagnostic_counter_changed": true,
+      "fitted_state_fingerprint_changed": false,
+      "original_fingerprint_changed": true,
+      "training_metadata_changed": false
+     }
+    },
+    "training_metadata_changed_roles": []
+   },
+   "unseen_nominal_levels": {
+    "diagnostics": {
+     "actuarial": {
+      "unseen_level_rows_transformed": 145
+     },
+     "nonlinear": {
+      "unseen_level_rows_transformed": 145
+     },
+     "primary_ols": {
+      "unseen_level_rows_transformed": 145
+     },
+     "ridge": {
+      "unseen_level_rows_transformed": 145
+     },
+     "traditional_reduced": {
+      "unseen_level_rows_transformed": 145
+     }
+    },
+    "fitted_state_fingerprint_changed_roles": [],
+    "original_fingerprint_changed_roles": [
+     "actuarial",
+     "nonlinear",
+     "primary_ols",
+     "ridge",
+     "traditional_reduced"
+    ],
+    "per_role": {
+     "actuarial": {
+      "diagnostic_counter_changed": true,
+      "fitted_state_fingerprint_changed": false,
+      "original_fingerprint_changed": true,
+      "training_metadata_changed": false
+     },
+     "nonlinear": {
+      "diagnostic_counter_changed": true,
+      "fitted_state_fingerprint_changed": false,
+      "original_fingerprint_changed": true,
+      "training_metadata_changed": false
+     },
+     "primary_ols": {
+      "diagnostic_counter_changed": true,
+      "fitted_state_fingerprint_changed": false,
+      "original_fingerprint_changed": true,
+      "training_metadata_changed": false
+     },
+     "ridge": {
+      "diagnostic_counter_changed": true,
+      "fitted_state_fingerprint_changed": false,
+      "original_fingerprint_changed": true,
+      "training_metadata_changed": false
+     },
+     "traditional_reduced": {
+      "diagnostic_counter_changed": true,
+      "fitted_state_fingerprint_changed": false,
+      "original_fingerprint_changed": true,
+      "training_metadata_changed": false
+     }
+    },
+    "training_metadata_changed_roles": []
+   }
+  },
+  "conclusion": {
+   "fitted_state_fingerprint_independent_of_evaluation_rows": true,
+   "original_fingerprint_depends_on_evaluation_rows": true,
+   "training_metadata_independent_of_evaluation_rows": true
+  },
+  "n_development_persons": 2243,
+  "n_holdout_like_records": {
+   "clean_holdout_like": 5054,
+   "unseen_levels_first_half": 2527,
+   "unseen_levels_reversed_order": 5054,
+   "unseen_levels_shuffled": 5054,
+   "unseen_nominal_levels": 5054
+  },
+  "nominal_fields_modified": [
+   "CHBRON1",
+   "INSCOVY1",
+   "INSURCY1"
+  ],
+  "row_ordering": {
+   "reversed_equals_original_order": true,
+   "shuffled_equals_original_order": true
+  },
+  "unseen_level_value": 9
+ }
+}

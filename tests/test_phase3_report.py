@@ -285,7 +285,9 @@ def test_runner_refuses_the_holdout_and_unknown_sources(
     for source in ("HC-257", "HC-225", "BOGUS"):
         assert run.main(["--root", str(ROOT), "--authorize", source]) == 2
         assert "refused" in capsys.readouterr().err
-    assert not list((ROOT / "data").rglob("h257*.dat"))
+    # Phase 7B performed the single authorized extraction; nothing else may exist
+    found = {str(p.relative_to(ROOT)) for p in (ROOT / "data").rglob("h257*.dat")}
+    assert found <= {"data/processed/meps_holdout/h257/h257.dat"}
 
 
 def test_written_outputs_pass_the_audit_and_are_stable(

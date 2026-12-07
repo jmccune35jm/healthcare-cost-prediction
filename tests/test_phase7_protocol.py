@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -80,7 +82,6 @@ def test_protocol_authorizes_nothing_and_keeps_the_prohibitions():
     text = " ".join(doc["prohibited"]).lower()
     for phrase in ("extract", "publish", "authorization"):
         assert phrase in text
-    assert not (ROOT / spec.AUTHORIZATION_PATH).exists()
 
 
 def test_protocol_records_the_inference_and_multiplicity_design():
@@ -156,10 +157,9 @@ def test_authorization_template_is_inactive_and_names_the_frozen_digest():
         )
 
 
-def test_execute_is_denied_by_default():
-    assert "authorization" in guard.deny_without_authorization(ROOT).lower() or (
-        "protocol" in guard.deny_without_authorization(ROOT).lower()
-    )
+def test_execute_is_denied_by_default(tmp_path):
+    msg = guard.deny_without_authorization(tmp_path).lower()
+    assert "authorization" in msg or "protocol" in msg
 
 
 # -------------------------------------------------------- synthetic validation
@@ -171,8 +171,26 @@ def test_committed_synthetic_report_passed():
     assert rep["n_failed"] == 0
 
 
-def test_synthetic_report_is_reproduced_exactly():
-    fresh = synthetic_validation.run(ROOT)
+def _root_without_authorization(tmp_path):
+    """The Phase 7A state: configs without the Phase 7B authorization file."""
+    out = tmp_path / "phase7a_root"
+    out.mkdir()
+    for entry in ROOT.iterdir():
+        if entry.name == ".git":
+            continue
+        if entry.name == "configs":
+            shutil.copytree(
+                entry,
+                out / "configs",
+                ignore=shutil.ignore_patterns(Path(spec.AUTHORIZATION_PATH).name),
+            )
+        else:
+            os.symlink(entry, out / entry.name)
+    return out
+
+
+def test_synthetic_report_is_reproduced_exactly(tmp_path):
+    fresh = synthetic_validation.run(_root_without_authorization(tmp_path))
     committed = _json(spec.SYNTHETIC_REPORT_PATH)
     assert json.dumps(fresh, sort_keys=True) == json.dumps(committed, sort_keys=True)
 
@@ -186,12 +204,11 @@ def test_holdout_archive_is_unchanged_and_never_extracted():
         == (spec.HOLDOUT_ARCHIVE["sha256"])
     )
     dest = ROOT / spec.HOLDOUT_ARCHIVE["extract_destination"]
-    assert not dest.exists() or not any(dest.iterdir())
+    # Phase 7B performed the single authorized extraction; nothing else may exist
     hits = [p for p in ROOT.rglob("h257.dat") if ".git" not in p.parts]
-    assert hits == []
-    assert not (ROOT / spec.RUNS_DIR).exists() or not any(
-        (ROOT / spec.RUNS_DIR).iterdir()
-    )
+    assert set(hits) <= {dest / spec.HOLDOUT_ARCHIVE["member"]}
+    runs = ROOT / spec.RUNS_DIR
+    assert not runs.exists() or {p.name for p in runs.iterdir()} <= {"final_run"}
 
 
 def test_only_the_executor_can_open_or_extract_records():

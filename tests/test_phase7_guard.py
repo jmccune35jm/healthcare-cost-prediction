@@ -47,12 +47,15 @@ def template() -> dict:
     return guard.build_template(protocol_digest=PROTO, executor_digest=EXEC)
 
 
-def test_no_authorization_file_exists_in_phase7a():
-    assert not (ROOT / spec.AUTHORIZATION_PATH).exists()
+def test_committed_authorization_is_the_phase7b_document_not_a_template():
+    # Phase 7A shipped no authorization; Phase 7B added the human-completed one.
+    doc = json.loads((ROOT / spec.AUTHORIZATION_PATH).read_text("utf-8"))
+    assert doc["document"] == "phase7_authorization"
+    assert doc["single_use"] is True
 
 
-def test_default_deny_without_authorization_file():
-    msg = guard.deny_without_authorization(ROOT)
+def test_default_deny_without_authorization_file(tmp_path):
+    msg = guard.deny_without_authorization(tmp_path)
     assert "protocol" in msg or "authorization" in msg
 
 

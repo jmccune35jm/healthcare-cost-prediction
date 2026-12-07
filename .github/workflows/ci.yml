@@ -1,7 +1,7 @@
 # CI: static checks and synthetic-input unit tests only.
 # This workflow downloads no empirical data, fits no research model, scores no
-# holdout and uploads no artifacts. It has NOT been executed on GitHub-hosted
-# runners; it has only been prepared locally (see docs/reproducibility.md).
+# holdout and uploads no artifacts. See docs/reproducibility.md and
+# docs/release_preparation.md for the hosted-run record.
 name: ci
 
 on:
@@ -60,10 +60,10 @@ jobs:
       - name: Tests
         run: pytest -rfE --tb=short 2>&1 | tee "$RUNNER_TEMP/pytest.log"
 
-      # Diagnostics only: surfaces the failure summary as a public check
-      # annotation (job logs require sign-in). Runs only when tests fail.
-      - name: Summarize test failures
-        if: failure()
+      # Diagnostics only: surfaces the pytest result line (and any failure
+      # summary) as a public check annotation, because job logs require sign-in.
+      - name: Summarize test result
+        if: always()
         run: |
           {
             grep -E '^(FAILED|ERROR) ' "$RUNNER_TEMP/pytest.log" | cut -c1-400 | head -n 40
@@ -73,6 +73,8 @@ jobs:
           python - <<'PY'
           import os, pathlib
           t = pathlib.Path(os.environ["RUNNER_TEMP"], "summary.txt").read_text()
+          last = t.strip().splitlines()[-1] if t.strip() else ""
+          level = "error" if ("failed" in last or "error" in last or not last) else "notice"
           t = t.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
-          print("::error title=pytest failure summary::" + t[:30000])
+          print(f"::{level} title=pytest summary::" + t[:30000])
           PY

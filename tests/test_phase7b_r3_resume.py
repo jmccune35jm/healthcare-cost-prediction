@@ -444,10 +444,15 @@ def test_the_preserved_run_state_is_unchanged_and_never_reset():
 
 
 # --------------------------------------------------- committed governance files
-def test_the_r3_protocol_is_proposed_unfrozen_and_verifies():
+def test_the_r3_protocol_is_frozen_by_the_recorded_human_approval_and_verifies():
+    """Frozen in R4 (2026-12-07); the canonical digest is unchanged by freezing."""
     doc = _json(r3_executor.RECOVERY_PROTOCOL_PATH)
-    assert doc["status"] == "PROPOSED"
-    assert set(doc["freeze"].values()) == {r3_executor.PLACEHOLDER}
+    assert doc["status"] == "FROZEN"
+    assert doc["freeze"]["approved_by"] == "Joseph McCune"
+    assert doc["freeze"]["approved_on"] == "2026-12-07"
+    assert doc["freeze"]["approved_protocol_digest_sha256"] == (
+        "2e99e763bb59e4bc50e5f261fdef98930aec485f00e41d3d22b98d4437cdc1fe"
+    )
     assert doc["integrity"]["protocol_digest_sha256"] == (
         r3_protocol.protocol_digest(doc)
     )

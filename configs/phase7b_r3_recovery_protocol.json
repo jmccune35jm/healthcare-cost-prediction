@@ -34,10 +34,10 @@
   "synthetic_validation_sha256": "64f9a8ba28f89fa73eacdf98ce3054f6048903835465f8914bf26bbbf71038cf"
  },
  "freeze": {
-  "approved_by": "REQUIRED_FROM_HUMAN_REVIEWER",
-  "approved_on": "REQUIRED_FROM_HUMAN_REVIEWER",
-  "approved_protocol_digest_sha256": "REQUIRED_FROM_HUMAN_REVIEWER",
-  "statement": "REQUIRED_FROM_HUMAN_REVIEWER"
+  "approved_by": "Joseph McCune",
+  "approved_on": "2026-12-07",
+  "approved_protocol_digest_sha256": "2e99e763bb59e4bc50e5f261fdef98930aec485f00e41d3d22b98d4437cdc1fe",
+  "statement": "I approve the R3 supplemental execution-governance protocol phase7b-r3-durable-bound-resume, canonical digest 2e99e763bb59e4bc50e5f261fdef98930aec485f00e41d3d22b98d4437cdc1fe, for freezing. It separates authorization consumption from process invocation so the same one-time evaluation can be resumed after verified process interruptions. It changes no hypothesis, estimand, model, threshold, inference rule or disclosure rule. It is not a new independent evaluation, and it does not make HC-257 untouched. I also approve the clarified structural assertion as an explicit execution-governance clarification, not a change to the scientific estimand. I accept the documented limitations: receipt-chain tail truncation, the local advisory lock, and a receipt store that is not tamper-proof."
  },
  "governance": {
   "formal_amendment_required": false,
@@ -321,7 +321,7 @@
   "template": "configs/phase7b_r3_authorization_template.json"
  },
  "schema_version": 1,
- "status": "PROPOSED",
+ "status": "FROZEN",
  "structural_assertion": {
   "default_mode": "frozen_original",
   "finding": "the frozen assertion conflates two populations; if any ALL5RDS=1 record fails an unchanged eligibility rule it would stop the run for human review after the outcomes were read, which no automatic resume can undo",

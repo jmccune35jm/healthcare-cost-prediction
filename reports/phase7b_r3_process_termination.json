@@ -1,0 +1,36 @@
+{
+ "classification": {
+  "executor_exception": "NOT SUPPORTED: an exception would have printed a traceback to the (empty) log and written a FAILED_FOR_REVIEW marker",
+  "explicit_process_termination": "NOT SUPPORTED: no kill was issued",
+  "operating_system_resource_termination": "NO EVIDENCE: no memory or crash record was found; not excluded because ordinary exits are not logged",
+  "shell_lifecycle_termination": "PROBABLE: consistent with every observation and reproduced by probe A; not proven for the R2 process (no signal record)",
+  "tool_timeout": "NOT SUPPORTED: the call returned in about 7 s, before its 20 s limit",
+  "unknown": "the exact signal and sender are unknown"
+ },
+ "conclusion": "a process interruption, not a material execution failure; the recommended cause is the shell lifecycle, with the stated uncertainty",
+ "document": "phase7b_r3_process_termination_investigation",
+ "no_holdout_record_accessed": true,
+ "observations": {
+  "later_state": "six receipts, chain verifies, no FAILED_FOR_REVIEW marker, no sealed or output artifact, no lock or temporary file",
+  "launch": "a detached background job (a subshell running nohup) started inside a foreground tool call; the call returned after about 7 seconds, well inside its 20-second limit",
+  "log_file": "created 22:33:21 local, size 0 bytes: no stdout, no traceback",
+  "marker_utc": "2026-12-07T03:33:26Z (22:33:26 local)",
+  "no_kill_issued": "no kill command was issued by the session for this process",
+  "os_resource_records": "no memory-pressure, jetsam or crash record for the process was found in the investigation",
+  "process_absent": "no process was running afterwards and no further receipt was ever written; the original run took 52 seconds from receipt 1 to receipt 5, so a live process would have progressed"
+ },
+ "probe_experiment": {
+  "A_same_launch_style": "subshell + nohup inside a foreground call: the process was dead shortly after the call returned",
+  "B_block_until_ms_0": "background call (block_until_ms 0): the process stayed alive across polls; stopped deliberately afterwards",
+  "limitation": "the probes show the launch style loses its process; they cannot identify the signal that ended the R2 process",
+  "purpose": "reproduce the launch mechanism with a benign sleep process; no HC-257 access"
+ },
+ "proposed_execution_mechanism": {
+  "command": "OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python -m healthcare_cost.final_holdout.r3_run execute",
+  "handled_signals": "SIGTERM, SIGHUP and SIGINT are converted into a recorded R3_INVOCATION_ENDED interruption note, which also documents the cause of any future interruption",
+  "if_interrupted": "run the same command again: it resumes the same durable execution without consuming anything",
+  "launch": "run it as a background tool call with block_until_ms: 0 and poll with AwaitShell; never as a detached subshell inside a foreground call"
+ },
+ "schema_version": 1,
+ "subject": "the R2 controlled-continuation process that wrote the R1 RECOVERY_AUTHORIZED marker (receipt 6) and then produced no further receipt"
+}

@@ -66,6 +66,18 @@ R1_EXECUTOR_MODULES: Final = (
     "r1_run",
 )
 CORRECTED_EXECUTOR_MODULES: Final = (*ORIGINAL_EXECUTOR_MODULES, *R1_EXECUTOR_MODULES)
+#: Phase 7B-R3 additions (durable bound resume).  The R1 identity above is unchanged and
+#: stays the identity of the consumed R1 authorization; the R3 identity is the corrected
+#: identity plus these modules.  No earlier module is modified.
+R3_EXECUTOR_MODULES: Final = (
+    "r3_ownership",
+    "r3_executor",
+    "r3_run",
+)
+R3_CORRECTED_EXECUTOR_MODULES: Final = (
+    *CORRECTED_EXECUTOR_MODULES,
+    *R3_EXECUTOR_MODULES,
+)
 #: frozen earlier code the final executor reuses unchanged (hashed file by file)
 DEPENDENCY_DIRS: Final = (
     "src/healthcare_cost/modeling",

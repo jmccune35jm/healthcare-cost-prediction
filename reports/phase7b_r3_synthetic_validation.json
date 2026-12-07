@@ -1,0 +1,323 @@
+{
+ "checks": [
+  {
+   "detail": "",
+   "name": "synthetic_history_has_the_six_receipts",
+   "passed": true
+  },
+  {
+   "detail": "{\"ok\": true, \"state\": \"REPORTED\"}\n",
+   "name": "uninterrupted_resume_completes",
+   "passed": true
+  },
+  {
+   "detail": "AUTHORIZED,ARCHIVE_VERIFIED,EXTRACTED,PREDICTORS_READ,FAILED_FOR_REVIEW,RECOVERY_AUTHORIZED,R3_AUTHORIZATION_CONSUMED,R3_INVOCATION_STARTED,R3_CHECKPOINT,PREDICTIONS_SEALED,OUTCOMES_READ,EVALUATED,REPORTED,R3_INVOCATION_ENDED",
+   "name": "consumption_and_invocation_are_separate_records",
+   "passed": true
+  },
+  {
+   "detail": "returncode -9",
+   "name": "1_interruption_immediately_after_consumption_process_ended",
+   "passed": true
+  },
+  {
+   "detail": "NOTE",
+   "name": "1_interruption_immediately_after_consumption_chain_verifies_and_no_failure_marker",
+   "passed": true
+  },
+  {
+   "detail": "returncode -9",
+   "name": "2_interruption_during_predictor_processing_process_ended",
+   "passed": true
+  },
+  {
+   "detail": "NOTE,NOTE",
+   "name": "2_interruption_during_predictor_processing_chain_verifies_and_no_failure_marker",
+   "passed": true
+  },
+  {
+   "detail": "returncode -9",
+   "name": "3_interruption_during_prediction_generation_process_ended",
+   "passed": true
+  },
+  {
+   "detail": "NOTE,NOTE,NOTE,NOTE",
+   "name": "3_interruption_during_prediction_generation_chain_verifies_and_no_failure_marker",
+   "passed": true
+  },
+  {
+   "detail": "returncode -9",
+   "name": "3b_interruption_while_writing_the_seal_orphan_artifacts_process_ended",
+   "passed": true
+  },
+  {
+   "detail": "NOTE,NOTE,NOTE,NOTE,NOTE,NOTE",
+   "name": "3b_interruption_while_writing_the_seal_orphan_artifacts_chain_verifies_and_no_failure_marker",
+   "passed": true
+  },
+  {
+   "detail": "returncode -9",
+   "name": "4_interruption_after_prediction_sealing_process_ended",
+   "passed": true
+  },
+  {
+   "detail": "NOTE,NOTE,NOTE,NOTE,NOTE,NOTE,NOTE,NOTE,PREDICTIONS_SEALED",
+   "name": "4_interruption_after_prediction_sealing_chain_verifies_and_no_failure_marker",
+   "passed": true
+  },
+  {
+   "detail": "returncode 143",
+   "name": "4b_handled_sigterm_before_outcome_access_process_ended",
+   "passed": true
+  },
+  {
+   "detail": "NOTE,NOTE,NOTE,NOTE,NOTE,NOTE,NOTE,NOTE,PREDICTIONS_SEALED,NOTE,NOTE,NOTE",
+   "name": "4b_handled_sigterm_before_outcome_access_chain_verifies_and_no_failure_marker",
+   "passed": true
+  },
+  {
+   "detail": "returncode -9",
+   "name": "5_interruption_after_outcome_access_process_ended",
+   "passed": true
+  },
+  {
+   "detail": "NOTE,NOTE,NOTE,NOTE,NOTE,NOTE,NOTE,NOTE,PREDICTIONS_SEALED,NOTE,NOTE,NOTE,NOTE,NOTE,OUTCOMES_READ",
+   "name": "5_interruption_after_outcome_access_chain_verifies_and_no_failure_marker",
+   "passed": true
+  },
+  {
+   "detail": "returncode -9",
+   "name": "5b_interruption_with_unreceipted_results_artifact_process_ended",
+   "passed": true
+  },
+  {
+   "detail": "NOTE,NOTE,NOTE,NOTE,NOTE,NOTE,NOTE,NOTE,PREDICTIONS_SEALED,NOTE,NOTE,NOTE,NOTE,NOTE,OUTCOMES_READ,NOTE,NOTE",
+   "name": "5b_interruption_with_unreceipted_results_artifact_chain_verifies_and_no_failure_marker",
+   "passed": true
+  },
+  {
+   "detail": "returncode -9",
+   "name": "6_interruption_during_report_generation_process_ended",
+   "passed": true
+  },
+  {
+   "detail": "NOTE,NOTE,NOTE,NOTE,NOTE,NOTE,NOTE,NOTE,PREDICTIONS_SEALED,NOTE,NOTE,NOTE,NOTE,NOTE,OUTCOMES_READ,NOTE,NOTE,NOTE,NOTE,EVALUATED",
+   "name": "6_interruption_during_report_generation_chain_verifies_and_no_failure_marker",
+   "passed": true
+  },
+  {
+   "detail": "{\"ok\": true, \"state\": \"REPORTED\"}\n",
+   "name": "chained_resume_completes",
+   "passed": true
+  },
+  {
+   "detail": "9 invocations",
+   "name": "authorization_consumed_exactly_once_across_all_invocations",
+   "passed": true
+  },
+  {
+   "detail": "{\"seal_digest_sha256\": \"e8b0de0f5f4d\", \"result_sha256\": \"443193addc92\"}",
+   "name": "resumed_results_equal_the_uninterrupted_results",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "original_six_receipts_preserved_byte_for_byte",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "state_never_reset_and_single_authorization_receipt",
+   "passed": true
+  },
+  {
+   "detail": "stale=[True, True, True, True, True, False, True, True, True]",
+   "name": "stale_owners_and_interruptions_are_recorded",
+   "passed": true
+  },
+  {
+   "detail": "results.before_receipt_0024.json,sealed.before_receipt_0013",
+   "name": "unreceipted_artifacts_were_quarantined_not_deleted",
+   "passed": true
+  },
+  {
+   "detail": " \"OwnershipError\", \"message\": \"another invocation currently owns this execution (exclusive lock held); concurrent invocations are refused\"}\n",
+   "name": "7_concurrent_invocation_refused",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "7_refused_invocation_wrote_no_receipt",
+   "passed": true
+  },
+  {
+   "detail": "{\"ok\": true, \"state\": \"REPORTED\"}\n",
+   "name": "7_stale_owner_detected_and_execution_resumed",
+   "passed": true
+  },
+  {
+   "detail": "refused: ResumeDeniedError",
+   "name": "8_incorrect_authorization_digest_refused",
+   "passed": true
+  },
+  {
+   "detail": "refused: ResumeDeniedError",
+   "name": "8_authorization_digest_that_does_not_recompute_refused",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "8_refusals_changed_no_receipt",
+   "passed": true
+  },
+  {
+   "detail": "refused: ResumeDeniedError",
+   "name": "9_incorrect_durable_execution_identity_refused",
+   "passed": true
+  },
+  {
+   "detail": "refused: ResumeDeniedError",
+   "name": "9_document_naming_another_durable_identity_refused",
+   "passed": true
+  },
+  {
+   "detail": "refused: ResumeDeniedError",
+   "name": "9_executor_identity_that_differs_refused",
+   "passed": true
+  },
+  {
+   "detail": "refused: ExecutionError",
+   "name": "10_modified_checkpoint_artifact_refused",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "10_material_integrity_failure_recorded_for_human_review",
+   "passed": true
+  },
+  {
+   "detail": "refused: ResumeDeniedError",
+   "name": "10_no_resume_after_the_failure_marker",
+   "passed": true
+  },
+  {
+   "detail": "refused: ExecutionError",
+   "name": "11_modified_sealed_predictions_refused",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "11_no_outcome_was_read_after_the_modified_seal",
+   "passed": true
+  },
+  {
+   "detail": "refused: LifecycleError",
+   "name": "12_second_independent_start_refused",
+   "passed": true
+  },
+  {
+   "detail": "refused: LifecycleError",
+   "name": "12_reset_to_authorized_refused",
+   "passed": true
+  },
+  {
+   "detail": "refused: RecoveryDeniedError",
+   "name": "12_r1_consumed_marker_cannot_be_reused",
+   "passed": true
+  },
+  {
+   "detail": "refused: ResumeDeniedError",
+   "name": "13_execution_after_completion_refused",
+   "passed": true
+  },
+  {
+   "detail": "NOTE,REPORTED,NOTE",
+   "name": "13_completed_state_is_unchanged",
+   "passed": true
+  },
+  {
+   "detail": "refused: RuntimeError",
+   "name": "14_material_failure_raises",
+   "passed": true
+  },
+  {
+   "detail": "NOTE,OUTCOMES_READ,FAILED_FOR_REVIEW",
+   "name": "14_material_failure_marks_the_execution_for_human_review",
+   "passed": true
+  },
+  {
+   "detail": "refused: ResumeDeniedError",
+   "name": "14_no_automatic_resume_after_a_material_failure",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "14_sealed_predictions_were_not_replaced_after_failure",
+   "passed": true
+  },
+  {
+   "detail": "{\"error\": \"ExecutionError\", \"message\": \"post-access structural acceptance failed (stop for review)\"}\n",
+   "name": "S1_frozen_assertion_stops_when_an_all5rds_record_is_ineligible",
+   "passed": true
+  },
+  {
+   "detail": "refused: ResumeDeniedError",
+   "name": "S2_changing_the_structural_mode_after_consumption_is_refused",
+   "passed": true
+  },
+  {
+   "detail": "{\"cohort\": 2707, \"shortfall\": 162, \"raw\": {\"all5rds_0_in_file\": 0, \"all5rds_1_in_file\": 2869, \"all5rds_1_weighted_population\": 26463588.835231, \"total_in_file\": 3269}}",
+   "name": "S3_clarified_assertion_verifies_the_raw_population_and_reports_the_cohort",
+   "passed": true
+  },
+  {
+   "detail": "",
+   "name": "S4_scientific_results_identical_under_either_assertion",
+   "passed": true
+  },
+  {
+   "detail": "{\"seal_digest_sha256\": \"e8b0de0f5f4d\", \"result_sha256\": \"443193addc92\"}",
+   "name": "I1_r3_path_seals_identical_predictions_and_results_to_the_r1_path",
+   "passed": true
+  }
+ ],
+ "data_scope": "synthetic records only; no HC-257 record was used",
+ "document": "phase7b_r3_synthetic_validation",
+ "n_checks": 56,
+ "n_failed": 0,
+ "passed": true,
+ "scenario": {
+  "process_termination": "real subprocesses ended by SIGKILL (and one handled SIGTERM) at each checkpoint, then resumed in new processes",
+  "structural_demo": {
+   "analytic_cohort_reported": {
+    "equals_documented_all5rds_population": false,
+    "population": "estimand A intersected with ALL5RDS = 1 (unchanged eligibility)",
+    "primary_bc_cases": 2707,
+    "primary_bc_weighted_population_millions": 25.8,
+    "shortfall_decomposition_sequential": {
+     "all5rds_1_candidates_outcome_not_applicable": 0,
+     "all5rds_1_first_year_expenditure_not_applicable": 0,
+     "all5rds_1_longwt_not_positive": 90,
+     "all5rds_1_not_in_both_years": 72,
+     "all5rds_1_other_predictor_stage_rules": 0
+    },
+    "shortfall_from_documented_all5rds_cases": 162
+   },
+   "documented_raw_expectations": {
+    "documented_all5rds_cases": 2869,
+    "documented_all5rds_weighted_population": 26463589.0,
+    "documented_total_records": 3269
+   }
+  },
+  "synthetic_source_key": "HC-244",
+  "uninterrupted_digests_prefix": {
+   "result_sha256": "443193addc92",
+   "seal_digest_sha256": "e8b0de0f5f4d"
+  },
+  "world": {
+   "n_dev_households": 600,
+   "n_hold_households": 1500
+  }
+ },
+ "schema_version": 1
+}

@@ -1,0 +1,74 @@
+{
+ "distinction": {
+  "analytic_cohort": "estimand A (both years' eligibility rules: in scope in both years, positive longitudinal weight, applicable first-year expenditure, applicable outcome) intersected with ALL5RDS=1",
+  "documented_all5rds_population": "records with ALL5RDS=1 in the raw file (8,389), a property of the AHRQ file",
+  "observable_without_holdout_records": "not assessable: the overlap of ALL5RDS=1 with the eligibility rules requires reading HC-257 records, which this review did not do",
+  "relationship": "the analytic cohort is a subset of the documented ALL5RDS=1 population; it equals it only if every ALL5RDS=1 record passes every eligibility rule, which the documentation alone does not establish"
+ },
+ "document": "phase7b_r3_structural_assertion_review",
+ "documented_populations": {
+  "all5rds_0_records": 483,
+  "all5rds_0_weighted_population": 22116533,
+  "all5rds_1_records": 8389,
+  "all5rds_1_weighted_population": 321415177,
+  "all5rds_meaning": "ALL5RDS=1: in scope and data collected in all five rounds of the panel; ALL5RDS=0 is the remainder",
+  "internally_consistent": true,
+  "note_on_8389": "8,389 is the ALL5RDS=1 record count; the raw file has 8,872 records",
+  "source": "https://meps.ahrq.gov/mepsweb/data_stats/download_data/pufs/h257/h257doc.shtml and the HC-257 codebook, variable ALL5RDS",
+  "total_records": 8872,
+  "total_weighted_population": 343531710
+ },
+ "finding": "the frozen assertion conflates two populations; if any ALL5RDS=1 record fails an unchanged eligibility rule it would stop the run for human review after the outcomes were read, which no automatic resume can undo",
+ "frozen_assertion": {
+  "implicit_assumption": "the analytic B/C cohort and the documented ALL5RDS=1 population are the same set of persons",
+  "location": "src/healthcare_cost/final_holdout/executor.py::_structural (unchanged)",
+  "rule": "the number of primary B/C cases must equal the documented ALL5RDS=1 record count, and the B/C weighted population must equal the documented ALL5RDS=1 weighted population to 0.1 million",
+  "stage": "after outcomes were read, on the evaluated cohort"
+ },
+ "no_holdout_record_accessed": true,
+ "proposed_mechanical_clarification": {
+  "analytic_cohort_reporting": [
+   "the analytic B/C cohort size and weighted population are reported with a sequential decomposition of any shortfall from the ALL5RDS=1 population, as aggregates under the small-cell rule",
+   "the check that the cohort is not larger than the ALL5RDS=1 population is retained"
+  ],
+  "changes_no_scientific_procedure": true,
+  "mode": "proposed_clarification_raw_population_and_analytic_cohort",
+  "raw_population_checks": [
+   "total records (8,872), ALL5RDS=1 records (8,389), ALL5RDS=0 records (483) and the ALL5RDS=1 weighted population (321,415,177) are verified from predictor-stage fields, before any prediction or outcome access"
+  ],
+  "removes_no_frozen_condition": "every documented count and weighted population is still checked; the only change is the population each check is applied to",
+  "requires_explicit_human_review": true,
+  "selection": "chosen explicitly in the authorization (structural_assertion_mode) and recorded in the consumption receipt; it cannot change after consumption",
+  "status": "PROPOSED, opt-in; the frozen assertion remains the default"
+ },
+ "recommendation": "the human reviewer chooses the mode; if the frozen assertion is kept, a mismatch after outcome access is a stop-for-review event with no automatic recovery",
+ "schema_version": 1,
+ "synthetic_fixture": {
+  "clarified_mode_verifies_raw_and_reports_cohort": true,
+  "demonstration": {
+   "analytic_cohort_reported": {
+    "equals_documented_all5rds_population": false,
+    "population": "estimand A intersected with ALL5RDS = 1 (unchanged eligibility)",
+    "primary_bc_cases": 2707,
+    "primary_bc_weighted_population_millions": 25.8,
+    "shortfall_decomposition_sequential": {
+     "all5rds_1_candidates_outcome_not_applicable": 0,
+     "all5rds_1_first_year_expenditure_not_applicable": 0,
+     "all5rds_1_longwt_not_positive": 90,
+     "all5rds_1_not_in_both_years": 72,
+     "all5rds_1_other_predictor_stage_rules": 0
+    },
+    "shortfall_from_documented_all5rds_cases": 162
+   },
+   "documented_raw_expectations": {
+    "documented_all5rds_cases": 2869,
+    "documented_all5rds_weighted_population": 26463589.0,
+    "documented_total_records": 3269
+   }
+  },
+  "design": "a synthetic cohort with an ALL5RDS=1 record that is analytically ineligible",
+  "frozen_mode_stops_for_review": true,
+  "mode_cannot_change_after_consumption": true,
+  "scientific_results_identical": true
+ }
+}

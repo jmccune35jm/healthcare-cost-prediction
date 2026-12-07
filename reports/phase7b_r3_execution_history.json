@@ -1,0 +1,120 @@
+{
+ "checkpoint_commit": "81358eae37677f76ce9e04c1b759e1423398066a",
+ "document": "phase7b_r3_execution_history",
+ "extracted_file_metadata_only": {
+  "content_read": false,
+  "matches_documented_member_size": true,
+  "path": "data/processed/meps_holdout/h257/h257.dat",
+  "size_bytes": 72244696
+ },
+ "holdout_status": {
+  "classification": "ACCESSED; PREDICTORS READ; NO PREDICTIONS SEALED; OUTCOMES NOT RECORDED AS READ",
+  "lock_file_present": false,
+  "never_described_as_sealed_or_untouched": true,
+  "outputs_directory_present": false,
+  "sealed_directory_present": false,
+  "unpublished_temporary_receipts": []
+ },
+ "identity": {
+  "archive_sha256": "07727bb87e8400cbf735ee539b738e5eee668ebe010668f3eb3031561b526cb8",
+  "durable_execution_id_sha256": "7391bf6249c7bfdacb742a3e798946f0239350500e504b25e13370593143f07f",
+  "extracted_file_sha256": "6cbdb5e8939d8cbe78acfb0bd01a263fd0f1974682178f088548ee9a9a3b6676",
+  "failed_execution_digest_sha256": "a8860cee8477a743cdb651d532f81c87a88788d2bd1e166b5a9dad10be3b9441",
+  "last_verified_checkpoint": {
+   "chain_head_sequence": 6,
+   "chain_head_sha256": "0667a8c5f30b278b6b622797a205aaf0989ea80ed9788cbe44b9a3aed6cfb40c",
+   "lifecycle_receipt_sequence": 4,
+   "lifecycle_receipt_sha256": "27d93365336a81c7290a1fd720dc263acc4a64414f8d2120e44729c8f42f23f5",
+   "lifecycle_state": "PREDICTORS_READ"
+  },
+  "original_authorization_digest_sha256": "50323c5eb0f2d1cd6da65b2d3141fc76179ceafec5458749e6adc2f9321e32d8",
+  "original_executor_modules_digest_sha256": "1c3a3b8dd7b744914d05409dcbfad2f3c1fa5ac87a301458053eefba074274ce",
+  "original_model_artifact_manifest_digest_sha256": "e09e8bbcfad3fefe35e4ee9ef50a4a10fba34c1cd6810842c090a40dd40bd3fe",
+  "original_protocol_digest_sha256": "0a9da030537c1df9d2748b49d6429fbccfc563bb9923230728117f1d327af3c0",
+  "predictor_stage_digest_sha256": "0722d11c52d96829f05428d129dbe8e491c074226ba8fc3d5806e363135ce0ed",
+  "r1_consumption_marker_sha256": "0667a8c5f30b278b6b622797a205aaf0989ea80ed9788cbe44b9a3aed6cfb40c",
+  "r1_corrected_executor_modules_digest_sha256": "231130120abec76475b6dc070bedc9fd81450dd75160071dfdaf8fd4e9d2a3de",
+  "r1_recovery_protocol_digest_sha256": "29241bdbdfc65ba588bb827809cfd8b1641660a1b57c830405c97d6c48ba1894",
+  "r1_replacement_authorization_digest_sha256": "f6d17560ac66a5545110f870ac56c9bf089d5e5f7884f44623638f395e17f1d4",
+  "receipt_chain_head_sha256": "0667a8c5f30b278b6b622797a205aaf0989ea80ed9788cbe44b9a3aed6cfb40c",
+  "six_receipt_chain_digest_sha256": "b92de0f498d6635ff14e654bdb2d40c43d46247c60c026c02cbd17679ac0df92"
+ },
+ "last_receipt_state": "NOTE",
+ "lifecycle_state": "PREDICTORS_READ",
+ "n_receipts": 6,
+ "no_holdout_record_accessed_by_this_report": true,
+ "r1_consumption_marker": {
+  "corrected_executor_modules_digest_sha256": "231130120abec76475b6dc070bedc9fd81450dd75160071dfdaf8fd4e9d2a3de",
+  "event": "RECOVERY_AUTHORIZED",
+  "failed_execution_digest_sha256": "a8860cee8477a743cdb651d532f81c87a88788d2bd1e166b5a9dad10be3b9441",
+  "holdout_status": "accessed; predictors read; outcomes not read before this continuation",
+  "never_reset_to_sealed": true,
+  "receipt_chain_head_sha256": "edca34d4114ae3665ef7ac954c9f4a799061431a37451f236c6cf55823385967",
+  "recovery_authorization_digest_sha256": "f6d17560ac66a5545110f870ac56c9bf089d5e5f7884f44623638f395e17f1d4",
+  "recovery_protocol_digest_sha256": "29241bdbdfc65ba588bb827809cfd8b1641660a1b57c830405c97d6c48ba1894"
+ },
+ "receipt_chain_verifies": true,
+ "receipts": [
+  {
+   "event": null,
+   "file": "receipt_0001_AUTHORIZED.json",
+   "file_sha256": "60b22090f752991b56c870dc381cc0a06357649fc9a23daa0faebcb0a795cd25",
+   "read_only": true,
+   "sequence": 1,
+   "size_bytes": 642,
+   "state": "AUTHORIZED",
+   "utc": "2026-12-07T00:32:13Z"
+  },
+  {
+   "event": null,
+   "file": "receipt_0002_ARCHIVE_VERIFIED.json",
+   "file_sha256": "63c803399dded6102ce104fb2e3bf54ba27cf4d67f6932aeff2d8c676dd61f30",
+   "read_only": true,
+   "sequence": 2,
+   "size_bytes": 389,
+   "state": "ARCHIVE_VERIFIED",
+   "utc": "2026-12-07T00:32:13Z"
+  },
+  {
+   "event": null,
+   "file": "receipt_0003_EXTRACTED.json",
+   "file_sha256": "e01659160d329bbc3300429fcc3ea27dc84685441e27cebfff0cb029014734c0",
+   "read_only": true,
+   "sequence": 3,
+   "size_bytes": 400,
+   "state": "EXTRACTED",
+   "utc": "2026-12-07T00:32:13Z"
+  },
+  {
+   "event": null,
+   "file": "receipt_0004_PREDICTORS_READ.json",
+   "file_sha256": "27d93365336a81c7290a1fd720dc263acc4a64414f8d2120e44729c8f42f23f5",
+   "read_only": true,
+   "sequence": 4,
+   "size_bytes": 1359,
+   "state": "PREDICTORS_READ",
+   "utc": "2026-12-07T00:32:14Z"
+  },
+  {
+   "event": null,
+   "file": "receipt_0005_FAILED_FOR_REVIEW.json",
+   "file_sha256": "edca34d4114ae3665ef7ac954c9f4a799061431a37451f236c6cf55823385967",
+   "read_only": true,
+   "sequence": 5,
+   "size_bytes": 544,
+   "state": "FAILED_FOR_REVIEW",
+   "utc": "2026-12-07T00:33:05Z"
+  },
+  {
+   "event": "RECOVERY_AUTHORIZED",
+   "file": "receipt_0006_NOTE.json",
+   "file_sha256": "0667a8c5f30b278b6b622797a205aaf0989ea80ed9788cbe44b9a3aed6cfb40c",
+   "read_only": true,
+   "sequence": 6,
+   "size_bytes": 850,
+   "state": "NOTE",
+   "utc": "2026-12-07T03:33:26Z"
+  }
+ ],
+ "schema_version": 1
+}

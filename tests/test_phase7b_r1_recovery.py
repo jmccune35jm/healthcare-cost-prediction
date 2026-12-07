@@ -18,6 +18,7 @@ from pathlib import Path
 import pytest
 
 from healthcare_cost.final_holdout import (
+    fit,
     guard,
     protocol,
     r1_evidence,
@@ -109,7 +110,14 @@ def test_12_recovery_without_authorization_is_refused(tmp_path):
         r1_executor.require_recovery_authorization(
             ROOT, led, executor_digest=digest, check_git=False
         )
-    assert not (ROOT / r1_executor.RECOVERY_AUTH_PATH).exists()
+    # since R2 the only replacement authorization is the CONSUMED R1 one (it can never
+    # authorize another execution: its marker is already in the real ledger)
+    assert (
+        _json(r1_executor.RECOVERY_AUTH_PATH)["integrity"][
+            "authorization_digest_sha256"
+        ]
+        == "f6d17560ac66a5545110f870ac56c9bf089d5e5f7884f44623638f395e17f1d4"
+    )
 
 
 def test_12_template_never_authorizes(tmp_path):
@@ -136,15 +144,30 @@ def test_12_execute_refuses_an_original_authorization_document(tmp_path):
     assert not (ctx.run_dir / "receipts").exists()
 
 
-def test_recovery_protocol_is_proposed_not_frozen_and_not_executable():
+def test_recovery_protocol_was_frozen_by_a_human_and_an_unfrozen_copy_is_refused(
+    tmp_path,
+):
+    """Updated in R3: the R1 protocol was frozen in R2 (digest unchanged by freezing)."""
     doc = _json(r1_executor.RECOVERY_PROTOCOL_PATH)
-    assert doc["status"] == "PROPOSED"
+    assert doc["status"] == "FROZEN"
+    assert doc["integrity"]["protocol_digest_sha256"] == (
+        "29241bdbdfc65ba588bb827809cfd8b1641660a1b57c830405c97d6c48ba1894"
+    )
+    assert (
+        doc["freeze"]["approved_protocol_digest_sha256"]
+        == (doc["integrity"]["protocol_digest_sha256"])
+    )
+    assert doc["freeze"]["approved_by"] != guard.PLACEHOLDER
     assert doc["nature"]["is_new_independent_evaluation"] is False
-    assert doc["freeze"]["approved_by"] == guard.PLACEHOLDER
+    digest = protocol.executor_modules_digest(ROOT)[0]
+    assert r1_executor.verify_recovery_binding(ROOT, executor_digest=digest)
+    # an unfrozen copy is still refused
+    mirror = _mirror(tmp_path)
+    path = mirror / r1_executor.RECOVERY_PROTOCOL_PATH
+    unfrozen = {**doc, "status": "PROPOSED"}
+    path.write_text(json.dumps(unfrozen, indent=1, sort_keys=True) + "\n", "utf-8")
     with pytest.raises(r1_executor.RecoveryDeniedError):
-        r1_executor.verify_recovery_binding(
-            ROOT, executor_digest=protocol.executor_modules_digest(ROOT)[0]
-        )
+        r1_executor.verify_recovery_binding(mirror, executor_digest=digest)
 
 
 # ----------------------------- 13. an incorrect replacement authorization refused
@@ -318,8 +341,10 @@ def test_15_real_receipt_chain_is_preserved():
     ident = r1_executor.failed_execution_identity(led)
     first5 = dict(list(ident["receipt_file_sha256"].items())[:5])
     assert first5 == ev["receipt_chain"]["receipt_file_sha256"]
+    # updated in R3: the chain now also holds the consumed recovery marker (receipt 6),
+    # so the failed-execution identity is that of the first five receipts only
     assert (
-        ident["failed_execution_digest_sha256"]
+        fit.digest_json({"receipt_file_sha256": first5})
         == ev["receipt_chain"]["failed_execution_digest_sha256"]
     )
     assert (
@@ -483,10 +508,12 @@ def test_freeze_command_writes_only_the_given_root(tmp_path):
     )
     assert frozen["status"] == "FROZEN"
     assert (ROOT / r1_executor.RECOVERY_PROTOCOL_PATH).read_bytes() == real_before
-    # the frozen copy still verifies as the same protocol and is not yet executable:
-    # no replacement authorization exists
+    # the frozen copy still verifies as the same protocol; the command never touches
+    # the replacement authorization (updated in R3: it is the consumed R1 one)
     assert r1_executor.recovery_protocol_digest(frozen) == digest
-    assert not (mirror / r1_executor.RECOVERY_AUTH_PATH).exists()
+    assert (mirror / r1_executor.RECOVERY_AUTH_PATH).read_bytes() == (
+        ROOT / r1_executor.RECOVERY_AUTH_PATH
+    ).read_bytes()
 
 
 def test_default_executor_identity_covers_corrected_modules():

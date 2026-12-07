@@ -1,0 +1,34 @@
+{
+ "conclusion": "prediction-invariant: the R3 resume wraps the unchanged frozen procedures with verification and ownership logic only",
+ "development_data_evidence": {
+  "r3_modifies_any_model_preprocessing_calibration_or_prediction_code": false,
+  "reference": "reports/phase7b_r1_invariance.json (HC-244/HC-252 fit reproduction, committed in R1)",
+  "statement": "R3 does not change the code that produced those results, so the R1 development-data invariance evidence applies unchanged"
+ },
+ "document": "phase7b_r3_prediction_invariance",
+ "dynamic_evidence_synthetic": {
+  "r3_resume_vs_uninterrupted_identical": true,
+  "r3_vs_r1_path_identical_seal_and_results": true,
+  "report": "reports/phase7b_r3_synthetic_validation.json",
+  "sealed_predictions_not_replaced_after_failure": true
+ },
+ "schema_version": 1,
+ "scope": "synthetic fixtures and previously reported authorized development data only; no HC-257 record was used",
+ "static_evidence": {
+  "baseline_commit": "81358eae37677f76ce9e04c1b759e1423398066a",
+  "dependency_files_match_original_protocol": true,
+  "frozen_identity_modules_changed_since_baseline": [],
+  "original_digest_equals_frozen_protocol": true,
+  "original_executor_modules_digest_sha256": "1c3a3b8dd7b744914d05409dcbfad2f3c1fa5ac87a301458053eefba074274ce",
+  "r1_corrected_executor_modules_digest_sha256": "231130120abec76475b6dc070bedc9fd81450dd75160071dfdaf8fd4e9d2a3de",
+  "r1_digest_equals_frozen_r1_protocol": true,
+  "r3_adds_only": [
+   "r3_ownership",
+   "r3_executor",
+   "r3_run"
+  ],
+  "r3_executor_modules_digest_sha256": "5981d36710cb4ca0ed8e1de2a9fed65960f06f6f94118f1a254a16e739e3ba2f",
+  "scientific_source_files_added_since_baseline": [],
+  "scientific_source_files_changed_since_baseline": []
+ }
+}

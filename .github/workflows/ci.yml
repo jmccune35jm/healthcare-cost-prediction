@@ -58,7 +58,12 @@ jobs:
         run: ruff format --check .
 
       - name: Tests
-        run: pytest -rfE --tb=short 2>&1 | tee "$RUNNER_TEMP/pytest.log"
+        # Explicit bash: the default shell has no pipefail, so without it the
+        # pipe through tee would hide a failing pytest exit status.
+        shell: bash
+        run: |
+          set -o pipefail
+          pytest -rfE --tb=short 2>&1 | tee "$RUNNER_TEMP/pytest.log"
 
       # Diagnostics only: surfaces the pytest result line (and any failure
       # summary) as a public check annotation, because job logs require sign-in.

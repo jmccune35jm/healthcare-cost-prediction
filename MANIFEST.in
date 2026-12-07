@@ -1,0 +1,14 @@
+# The source distribution carries the package source, license, README and the
+# hash-pinned dependency locks. The git repository (configs/, reports/, docs/,
+# notebooks/, tests/) is the distribution of record for the study; the tests and
+# verifiers need that tree and are deliberately not shipped in the sdist.
+include LICENSE README.md
+include requirements.lock requirements-phase3.lock requirements-phase4.lock
+prune tests
+prune docs
+prune configs
+prune reports
+prune notebooks
+prune data
+prune artifacts
+global-exclude *.py[cod] __pycache__

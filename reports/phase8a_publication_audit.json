@@ -1,0 +1,164 @@
+{
+ "blocking_findings_present": false,
+ "document": "phase8a_publication_audit",
+ "figures": {
+  "n_figures": 53,
+  "problems": {}
+ },
+ "history": {
+  "commit_messages_with_sensitive_patterns": [],
+  "forbidden_paths_ever_tracked": [],
+  "git_identity_summary": {
+   "all_github_noreply": true,
+   "distinct_addresses": 1,
+   "domains": [
+    "users.noreply.github.com"
+   ]
+  },
+  "n_commits": 46,
+  "non_test_files_with_credential_patterns": [],
+  "non_test_files_with_personal_paths": []
+ },
+ "human_review_items": [
+  "git author and committer metadata is a GitHub no-reply address that names the account; it is present in every commit and cannot be removed without rewriting history (not authorized)",
+  "authorization, protocol and approval records name the approver and carry free-text approval statements and UTC execution timestamps; they are historical governance records and were not altered"
+ ],
+ "ignore_rules": {
+  "publication_files_excluded_by_ignore_rules": [],
+  "publication_files_not_tracked": [],
+  "sample_paths_that_must_be_ignored_but_are_not": []
+ },
+ "no_holdout_record_accessed": true,
+ "notebooks": {
+  "notebooks/01_exploratory_analysis.ipynb": [],
+  "notebooks/02_model_development.ipynb": [],
+  "notebooks/03_predictive_uncertainty.ipynb": [],
+  "notebooks/04_financial_risk.ipynb": [],
+  "notebooks/05_final_holdout.ipynb": []
+ },
+ "schema_version": 1,
+ "tracked_files": {
+  "allowlisted_assertion_hits": [
+   {
+    "kind": "url_userinfo_fixture",
+    "length": 26,
+    "line": 66,
+    "path": "src/healthcare_cost/publication/audit.py"
+   },
+   {
+    "kind": "url_userinfo_fixture",
+    "length": 16,
+    "line": 66,
+    "path": "src/healthcare_cost/publication/audit.py"
+   },
+   {
+    "kind": "url_userinfo_fixture",
+    "length": 26,
+    "line": 67,
+    "path": "tests/test_acquisition.py"
+   },
+   {
+    "kind": "url_userinfo_fixture",
+    "length": 16,
+    "line": 68,
+    "path": "tests/test_acquisition.py"
+   },
+   {
+    "kind": "ten_digit_identifier",
+    "length": 10,
+    "line": 85,
+    "path": "tests/test_phase2b_structural.py"
+   },
+   {
+    "kind": "ten_digit_identifier",
+    "length": 10,
+    "line": 311,
+    "path": "tests/test_phase2b_structural.py"
+   },
+   {
+    "kind": "ten_digit_identifier",
+    "length": 10,
+    "line": 317,
+    "path": "tests/test_phase2b_structural.py"
+   },
+   {
+    "kind": "ten_digit_identifier",
+    "length": 10,
+    "line": 329,
+    "path": "tests/test_phase2b_structural.py"
+   },
+   {
+    "kind": "ten_digit_identifier",
+    "length": 10,
+    "line": 453,
+    "path": "tests/test_phase2b_structural.py"
+   },
+   {
+    "kind": "ten_digit_identifier",
+    "length": 10,
+    "line": 459,
+    "path": "tests/test_phase2b_structural.py"
+   },
+   {
+    "kind": "ten_digit_identifier",
+    "length": 10,
+    "line": 467,
+    "path": "tests/test_phase2b_structural.py"
+   },
+   {
+    "kind": "ten_digit_identifier",
+    "length": 10,
+    "line": 549,
+    "path": "tests/test_phase2b_structural.py"
+   },
+   {
+    "kind": "ten_digit_identifier",
+    "length": 10,
+    "line": 589,
+    "path": "tests/test_phase2b_structural.py"
+   },
+   {
+    "kind": "ten_digit_identifier",
+    "length": 10,
+    "line": 143,
+    "path": "tests/test_phase2c_cohorts_policies.py"
+   },
+   {
+    "kind": "email",
+    "length": 14,
+    "line": 199,
+    "path": "tests/test_phase8a_publication.py"
+   },
+   {
+    "kind": "ten_digit_identifier",
+    "length": 10,
+    "line": 200,
+    "path": "tests/test_phase8a_publication.py"
+   }
+  ],
+  "findings": [],
+  "largest_files": [
+   {
+    "bytes": 1274178,
+    "path": "reports/predictive_uncertainty.json"
+   },
+   {
+    "bytes": 786353,
+    "path": "reports/inference_amendment_validation.json"
+   },
+   {
+    "bytes": 565344,
+    "path": "reports/financial_risk.json"
+   },
+   {
+    "bytes": 554361,
+    "path": "reports/model_development.json"
+   },
+   {
+    "bytes": 549691,
+    "path": "reports/exploratory_analysis.json"
+   }
+  ],
+  "n_tracked_files": 418
+ }
+}

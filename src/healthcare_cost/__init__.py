@@ -1,7 +1,8 @@
-"""Healthcare cost prediction and financial risk modeling (research code).
+"""Healthcare expenditure prediction and financial risk modeling (research code).
 
-Phase 1 provides pure mathematical utilities only. No empirical estimator,
-dataset loader or fitted model exists in this package yet.
+The package holds the study's mathematical utilities, data pipeline, model
+development, predictive-distribution, aggregate-risk and final-holdout code, and the
+governance and verification tools. It contains no data and no fitted models.
 """
 
 # Must run before NumPy is imported anywhere in the process; see
@@ -10,4 +11,4 @@ from healthcare_cost.governance.runtime import apply_thread_limits
 
 apply_thread_limits()
 
-__version__ = "0.1.0"
+__version__ = "1.0.0"

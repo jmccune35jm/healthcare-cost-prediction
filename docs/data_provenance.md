@@ -193,3 +193,17 @@ price-index configuration, documentation checksums, data manifest, structural
 report, aggregate cohort counts, synthetic inference validation, the proposed
 specification and `requirements.lock`. HC-257 remains sealed; no holdout record
 was extracted, parsed or inspected.
+
+## 8. Phase 8A compliance review and attribution (2026-12-07)
+
+The data-use terms were re-read from the public AHRQ documentation pages for HC-244,
+HC-252 and HC-257 (documentation only; no records). The terms in section 2 are
+unchanged. The tracked tree and its git history were scanned for forbidden file
+types, person-level or identifier-like strings, credentials, e-mail addresses and
+personal absolute paths; see `reports/phase8a_publication_audit.json`. Dataset
+references, the suggested citation and the two-regime licensing summary are in
+`data_use_and_citation.md`.
+
+Status correction: the statements above that HC-257 "remains sealed" were true when
+written. HC-257 predictors were accessed during the Phase 7B attempts and its outcomes
+were read once in the final evaluation; see `execution_governance_and_recovery.md`.

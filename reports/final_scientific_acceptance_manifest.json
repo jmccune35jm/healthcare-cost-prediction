@@ -1,0 +1,576 @@
+{
+ "accepted_checkpoint_commit": "63fd02702bf833f18e0c5f4e0e39fb168bc19e60",
+ "accepted_identities": {
+  "durable_execution_id": "7391bf6249c7bfdacb742a3e798946f0239350500e504b25e13370593143f07f",
+  "final_chain_head": "afc5ac695e0a388b885736763fb756a4550ed8de683e201f6b7a95b9f85af532",
+  "model_artifact_manifest_digest": "e09e8bbcfad3fefe35e4ee9ef50a4a10fba34c1cd6810842c090a40dd40bd3fe",
+  "original_authorization_digest": "50323c5eb0f2d1cd6da65b2d3141fc76179ceafec5458749e6adc2f9321e32d8",
+  "original_executor_digest": "1c3a3b8dd7b744914d05409dcbfad2f3c1fa5ac87a301458053eefba074274ce",
+  "original_protocol_digest": "0a9da030537c1df9d2748b49d6429fbccfc563bb9923230728117f1d327af3c0",
+  "original_six_receipt_chain_digest": "b92de0f498d6635ff14e654bdb2d40c43d46247c60c026c02cbd17679ac0df92",
+  "original_six_receipt_head": "0667a8c5f30b278b6b622797a205aaf0989ea80ed9788cbe44b9a3aed6cfb40c",
+  "r1_authorization_digest": "f6d17560ac66a5545110f870ac56c9bf089d5e5f7884f44623638f395e17f1d4",
+  "r1_executor_digest": "231130120abec76475b6dc070bedc9fd81450dd75160071dfdaf8fd4e9d2a3de",
+  "r1_recovery_protocol_digest": "29241bdbdfc65ba588bb827809cfd8b1641660a1b57c830405c97d6c48ba1894",
+  "r3_authorization_digest": "932afb0789a09b0fd6a7dd72c3753ab15bcae35af81cf0d636acddc93d86a2e2",
+  "r3_executor_digest": "5981d36710cb4ca0ed8e1de2a9fed65960f06f6f94118f1a254a16e739e3ba2f",
+  "r3_recovery_protocol_digest": "2e99e763bb59e4bc50e5f261fdef98930aec485f00e41d3d22b98d4437cdc1fe",
+  "result_file_sha256": "41aae6cedfa51cd1ad43276b3b4a0463acc4e946b73d1039346d3da127565bf9"
+ },
+ "accepted_reports": {
+  "reports/exploratory_analysis.json": {
+   "file_sha256": "8139c39df2aa8c0f6677bf8acfb61dea276b6b146dfdcc0dda9763023ba835e8"
+  },
+  "reports/final_holdout_results.json": {
+   "file_sha256": "41aae6cedfa51cd1ad43276b3b4a0463acc4e946b73d1039346d3da127565bf9"
+  },
+  "reports/financial_risk.json": {
+   "file_sha256": "9c4efaf1c7eb9edfd8d582fb1613b98e92397cbe19290a5655c3509c255b238c"
+  },
+  "reports/model_development.json": {
+   "file_sha256": "7b00cbc184e28b36df613521e75b120881b71a3a28f0a35966c5f2fe8afbd632"
+  },
+  "reports/phase7b_final_execution_evidence.json": {
+   "file_sha256": "a3cf4f2870565a6f6dbcfa26632cad765c0469556ead3976b3c56c174723659e"
+  },
+  "reports/phase7b_r1_original_execution_evidence.json": {
+   "file_sha256": "4f90873e2ef2d06424d880f6c0c2e1d76942a89d047c0db470dc7987ba0f837c"
+  },
+  "reports/phase7b_r3_execution_history.json": {
+   "file_sha256": "4da4815133e58fa4713197240930b97be1dd5597a4c389b49e6147b32867021f"
+  },
+  "reports/phase7b_r3_process_termination.json": {
+   "file_sha256": "fc60039b3d07a9adf4e88fb840ca45d0ea44f58784e7c2ea6a7c05e8edb7739e"
+  },
+  "reports/phase7b_r3_structural_review.json": {
+   "file_sha256": "ae5ffe63ca042db26244775971073c096d260fa1994a6da12cc30f66a7721f18"
+  },
+  "reports/predictive_uncertainty.json": {
+   "file_sha256": "3c9590d6b9a5222aab797af3b0415e72e67df7fe4dc893eda5e5cf8165c0da3b"
+  },
+  "reports/structural_verification.json": {
+   "file_sha256": "edd3027e09d1ee2b306fd5bf06dc53ed5fe7d41419d8e7d2c917976f4845c685"
+  }
+ },
+ "authorizations": {
+  "configs/final_holdout_authorization_template.json": {
+   "file_sha256": "699e10f888cd6ed32019561535a667f240e749c34126d833e098aaa5e5b63e29",
+   "recorded_digests": {
+    "authorization_digest_sha256": "dbe246aefadb8574f0e76f8f2d04a899ba31e225ab757448e909340e2cc2567f"
+   }
+  },
+  "configs/phase4b_authorization.json": {
+   "file_sha256": "fd41ac1722f85e9c9cef8bd3913222a20c9b78f390be11a09bbbfb52cea8853a",
+   "recorded_digests": {
+    "authorization_digest_sha256": "3838a1731c50c4d27a431b05d958776a27eb6ae909ef529cc2cca92b5bab9e51"
+   }
+  },
+  "configs/phase5_authorization.json": {
+   "file_sha256": "12b84098b34cfd1d8e4111845e9415a40bf527e6bf0fa48c3eb807458bbcf43d",
+   "recorded_digests": {
+    "authorization_digest_sha256": "d3d47698dcb8cdd409108a87da24ebc5fb416ba16f3665a0c3b9047fcc5c20ec"
+   }
+  },
+  "configs/phase6_authorization.json": {
+   "file_sha256": "f90bb1620c6c7c9ac1375bbd24a0435599c847204f130538eaadd4b5335df3e2",
+   "recorded_digests": {
+    "authorization_digest_sha256": "6a88eb60209cdd79dd5b5c9e760d1f3a2c42d779958dd2b3b4c3447b6360f64e"
+   }
+  },
+  "configs/phase7_authorization.json": {
+   "file_sha256": "305c15aeeb430110998cea216b858a2a6e5b3bb6df8c8c94159fb8c3e5c01488",
+   "recorded_digests": {
+    "authorization_digest_sha256": "50323c5eb0f2d1cd6da65b2d3141fc76179ceafec5458749e6adc2f9321e32d8"
+   }
+  },
+  "configs/phase7b_r1_authorization.json": {
+   "file_sha256": "db1982315f09300d159e6dbdaff5546ab2862d6f445e15c13304fba335a91e20",
+   "recorded_digests": {
+    "authorization_digest_sha256": "f6d17560ac66a5545110f870ac56c9bf089d5e5f7884f44623638f395e17f1d4"
+   }
+  },
+  "configs/phase7b_r1_authorization_template.json": {
+   "file_sha256": "863c91d023520980d981aeaaf26163c6f610cf86f49d987be664d17a5bac0361",
+   "recorded_digests": {
+    "authorization_digest_sha256": "ba9fec7b9bfb997cc950bb1f7b14b54660712901ba34f79874a562c8ab4899cc"
+   }
+  },
+  "configs/phase7b_r3_authorization.json": {
+   "file_sha256": "575c994c8e7737c07addc752499aaa4998811a885c255a3e2ac2c13f465652d5",
+   "recorded_digests": {
+    "authorization_digest_sha256": "932afb0789a09b0fd6a7dd72c3753ab15bcae35af81cf0d636acddc93d86a2e2"
+   }
+  },
+  "configs/phase7b_r3_authorization_template.json": {
+   "file_sha256": "e9684255f8975cf6c16b01f44aeaec17191922331b299a61c86500a6c5e946d4",
+   "recorded_digests": {
+    "authorization_digest_sha256": "d331fa58137edaf95d758248e44fd5610e22a9f1cbe33deadc45c8d105927f3e"
+   }
+  }
+ },
+ "document": "final_scientific_acceptance_manifest",
+ "executor_identities": {
+  "original": {
+   "digest_sha256": "1c3a3b8dd7b744914d05409dcbfad2f3c1fa5ac87a301458053eefba074274ce",
+   "modules": {
+    "artifacts.py": "bc1be754a925baf2a611cd0e8ffcd414feee9b1c7538d42857b91856bc9971ae",
+    "evaluate.py": "78fe0c422055c153488c2eb9f0ef1e01785fc2f74dbe51a47d420db75758b1db",
+    "executor.py": "c9f6fc263ca91c2ebfd7a586fa9692039329d76d513aadeed4bb5cb5188dd5bd",
+    "fit.py": "49f77785eff7f00cfc3f3e00c27969442396b5630b0b2b2632876ec190624835",
+    "frame.py": "ada5e99e51856a292c24b97261669ca647ca11eae7f8cc7aa3f9aae77ab3841e",
+    "guard.py": "8557cc86ea3304d7cb98801b8a9bf2134f5aa2e9f3c9175bbfc02636c0c51b2c",
+    "receipts.py": "9b3fc3c3fb9574af5adf412cc779ccf880466782992866a356d1d9e50f0ec19a",
+    "run.py": "008d77015e3ee4fa0f7394b14c4a8a7b11419fd4291d8699023a48e1c5919508",
+    "spec.py": "b1984675cc8bf6e8da48d92928a941da23b25143608bfea8b499f0cf2175a647"
+   }
+  },
+  "r1_corrected": {
+   "digest_sha256": "231130120abec76475b6dc070bedc9fd81450dd75160071dfdaf8fd4e9d2a3de",
+   "modules": {
+    "artifacts.py": "bc1be754a925baf2a611cd0e8ffcd414feee9b1c7538d42857b91856bc9971ae",
+    "evaluate.py": "78fe0c422055c153488c2eb9f0ef1e01785fc2f74dbe51a47d420db75758b1db",
+    "executor.py": "c9f6fc263ca91c2ebfd7a586fa9692039329d76d513aadeed4bb5cb5188dd5bd",
+    "fit.py": "49f77785eff7f00cfc3f3e00c27969442396b5630b0b2b2632876ec190624835",
+    "frame.py": "ada5e99e51856a292c24b97261669ca647ca11eae7f8cc7aa3f9aae77ab3841e",
+    "guard.py": "8557cc86ea3304d7cb98801b8a9bf2134f5aa2e9f3c9175bbfc02636c0c51b2c",
+    "r1_executor.py": "a850c06e630044c05cc88be76f4951f00b0942d054c6aec9993fe8bc80b5da62",
+    "r1_fingerprint.py": "16a20f2fdf8e98c63fa5b313f7541258f14eeab9f7f5dc1a5ad464b30d325028",
+    "r1_manifest.py": "bc479b29b98e98216dd2d1a22cc86fed999ad1f283831e46bb7a75b75e33d609",
+    "r1_run.py": "782b2c40e8cd19abf1d8535a0d16fbd78f7ff3a589ab8dbaa13a9edda6bcb7eb",
+    "receipts.py": "9b3fc3c3fb9574af5adf412cc779ccf880466782992866a356d1d9e50f0ec19a",
+    "run.py": "008d77015e3ee4fa0f7394b14c4a8a7b11419fd4291d8699023a48e1c5919508",
+    "spec.py": "b1984675cc8bf6e8da48d92928a941da23b25143608bfea8b499f0cf2175a647"
+   }
+  },
+  "r3": {
+   "digest_sha256": "5981d36710cb4ca0ed8e1de2a9fed65960f06f6f94118f1a254a16e739e3ba2f",
+   "modules": {
+    "artifacts.py": "bc1be754a925baf2a611cd0e8ffcd414feee9b1c7538d42857b91856bc9971ae",
+    "evaluate.py": "78fe0c422055c153488c2eb9f0ef1e01785fc2f74dbe51a47d420db75758b1db",
+    "executor.py": "c9f6fc263ca91c2ebfd7a586fa9692039329d76d513aadeed4bb5cb5188dd5bd",
+    "fit.py": "49f77785eff7f00cfc3f3e00c27969442396b5630b0b2b2632876ec190624835",
+    "frame.py": "ada5e99e51856a292c24b97261669ca647ca11eae7f8cc7aa3f9aae77ab3841e",
+    "guard.py": "8557cc86ea3304d7cb98801b8a9bf2134f5aa2e9f3c9175bbfc02636c0c51b2c",
+    "r1_executor.py": "a850c06e630044c05cc88be76f4951f00b0942d054c6aec9993fe8bc80b5da62",
+    "r1_fingerprint.py": "16a20f2fdf8e98c63fa5b313f7541258f14eeab9f7f5dc1a5ad464b30d325028",
+    "r1_manifest.py": "bc479b29b98e98216dd2d1a22cc86fed999ad1f283831e46bb7a75b75e33d609",
+    "r1_run.py": "782b2c40e8cd19abf1d8535a0d16fbd78f7ff3a589ab8dbaa13a9edda6bcb7eb",
+    "r3_executor.py": "721fdba31e7efb2b3fad815c64d5dc9d2710af90033074e7699f9e4412dd1c54",
+    "r3_ownership.py": "7457f71f489dfb5430c005f034d15f90330d096a209b7a049bd759706624089d",
+    "r3_run.py": "aeb28bf1bba77526b02a17380cdca2455e9ebce7b104b95b3f4d24fa92243d4c",
+    "receipts.py": "9b3fc3c3fb9574af5adf412cc779ccf880466782992866a356d1d9e50f0ec19a",
+    "run.py": "008d77015e3ee4fa0f7394b14c4a8a7b11419fd4291d8699023a48e1c5919508",
+    "spec.py": "b1984675cc8bf6e8da48d92928a941da23b25143608bfea8b499f0cf2175a647"
+   }
+  }
+ },
+ "frozen_dependency_code": {
+  "final_holdout_dependency_dirs": {
+   "src/healthcare_cost/analysis/__init__.py": "9b0982713fa036dba3c7c83f322390f8090d41aec6a5e5acd17dae1a45facbef",
+   "src/healthcare_cost/analysis/associations.py": "cd20a5925982c0d2244e48b71fca7dd6eff584faf4634e6ce9128a82d7865837",
+   "src/healthcare_cost/analysis/composition.py": "b99faa3a9bf2e72cd97957e6e4f80c9f55b4952754eb5aa55a9ab28a20ac786f",
+   "src/healthcare_cost/analysis/diagnostics.py": "1a4a7aeb42121379372e4418288c3969025dbe1ed334e9550d9f19989ffea664",
+   "src/healthcare_cost/analysis/disclosure.py": "9bb179740a959e333e7390b472a6ee43f6477941cdc13be3cc89031b003d7269",
+   "src/healthcare_cost/analysis/dynamics.py": "5d46e26a1a05f326e1c7c6aa90eeb90ceb3ce480d8861d5473e49c82af56cad8",
+   "src/healthcare_cost/analysis/figures.py": "146b421e09f70d43d436b4aae828e2bfe8006a181313cd155456d3d6beca2994",
+   "src/healthcare_cost/analysis/markdown.py": "b5fc2321d69d449a7880954dd0a9744b848946996a1949d74d9931f67a8d99f5",
+   "src/healthcare_cost/analysis/protocol.py": "927eac6f299bdd241c08430f943915d8dd0be5be884b50a62e3fb0e00fe2f40b",
+   "src/healthcare_cost/analysis/report.py": "1a252514a0104a80a70b99383840716ef1d37e8afa8d7fd96c7c5ef4b8eb24b1",
+   "src/healthcare_cost/analysis/run.py": "9c17bc2f5b1b11f8154df73a1dfa338ab13e3172656bd44598d9106b29a4ad27",
+   "src/healthcare_cost/analysis/summaries.py": "ec84721e81b6b69c1d8a433ec3e6b70afe63b851c763104959ac495826d44ede",
+   "src/healthcare_cost/analysis/weighted.py": "32dc10cc0b4398f09e709ef1d82a378a2072d41c8b6577e671c63036f7823b93",
+   "src/healthcare_cost/data/__init__.py": "6a916e0540c86206fd09f854d13b431426f38c1d8c8b81488ac59cd6e95e1873",
+   "src/healthcare_cost/data/access.py": "020ac6fa1391008582e0b5aa82c3f3f93a86cf8f4d44e85ef64e70d5fd296b57",
+   "src/healthcare_cost/data/acquisition.py": "77f6a5309b6cf87132248dce22fc8f4e5c0842ed99d5cf278b9c55f37ef59a5a",
+   "src/healthcare_cost/data/amendment_001.py": "9a2bbb4fcccf2b40c57f1234ec4355842014a02916bd5bc6f20b2af1da8ebb83",
+   "src/healthcare_cost/data/cohort_counts.py": "64e828e28ecc565748820505304354f180227a8eceb35a0172d2ca6f1c249472",
+   "src/healthcare_cost/data/cohort_counts_amendment.py": "c1f70f67c64ca309f647066f65e975eec2b99d0a0827d044baa852418567241c",
+   "src/healthcare_cost/data/cohorts.py": "c30501fc451b51482b764234ebb879de28af6fe76b7dbdf35ec4fcbc44a47999",
+   "src/healthcare_cost/data/cohorts_amendment.py": "a68af6256b4ea88e14cdb98a49accfe189870f95cd43d85b18d53ca7c03b327c",
+   "src/healthcare_cost/data/dev_frame.py": "89bc0b5ab2d9dc6cb1a5c8686589e21514fbdd2c4e1d23475fbab9261ebb2e29",
+   "src/healthcare_cost/data/eligibility.py": "aa55395f0223249c23c714d96e17d9ad1d8f0f6b12f67118d1c68487df30774e",
+   "src/healthcare_cost/data/households.py": "45a59d14728e31d421ad89eddb2e7885b1dc661a4ff677cc5ffa2d4ee00f6b38",
+   "src/healthcare_cost/data/ingest.py": "882ad027c49ebef51987c8c37511f59b492d9db44cc95c24349e3e6be67fdbc3",
+   "src/healthcare_cost/data/layout.py": "69f73c63fb287643b04ab26ff2b58fec2a16f2de1ed4c97922601bfaa7804021",
+   "src/healthcare_cost/data/price_index.py": "b981f0205abdb490234534c3d36668962153baa0208b2bf9fdaf92b2d08c74a6",
+   "src/healthcare_cost/data/psu_folds.py": "0f8e577fd8fba2d49f413a85db1c19d170b182b8f63d8da49bf28dceb7a8131a",
+   "src/healthcare_cost/data/registry.py": "939a5755c2bc8674a920613bf10bd1a76d5f3c07503ffc17703d8008c2f25e04",
+   "src/healthcare_cost/data/registry_spec.py": "dfcff0846c1123d7de564efc9a76dcdf68e0d12044c91e5601bce3130f413248",
+   "src/healthcare_cost/data/specification.py": "73e3b6186d95118a831847df9398b7ecfc848d53c2d82f0b36bb7371ac487e0e",
+   "src/healthcare_cost/data/specification_v1.py": "c34e4cda5c009a9c95bd45f584d9502735214f5b1f5425a9765ca700eb974c76",
+   "src/healthcare_cost/data/structural.py": "73d392b20e6b2e5247f9f4824f0ab00ab25bb779aca58b761cccbcef6b98caba",
+   "src/healthcare_cost/data/structural_markdown.py": "3ddb5e1ee32a4c209c7197bcc053276602c93b4755cf7fbf09dd20d741a4a2b6",
+   "src/healthcare_cost/data/structural_report.py": "a05df4849854e0b832d625826c1e7b4b86037c94ecc80256c0dfcb387b3e0a37",
+   "src/healthcare_cost/evaluation/__init__.py": "17524e1da4cec8c00f28895b625c10df3e368eeef3fd386e74e586b42658f71f",
+   "src/healthcare_cost/evaluation/high_cost.py": "933aa24d315a40d0e7307d37ac3d2ca2a6ff1d267ad9491ba9f39da501101dab",
+   "src/healthcare_cost/evaluation/intervals.py": "956ddbdffaf90d4320736f9116757b86d09078cf17089083b8407b77f1fe6cb5",
+   "src/healthcare_cost/evaluation/metrics.py": "cf4186799f2fc8456c2eb9384d837128f0823d385131429719c9b87ce82b9c52",
+   "src/healthcare_cost/evaluation/pooling.py": "3fdad2d0a0a3ff0066641d5946344ec2adb67ba46adc92d67a80e4fcc8cddc72",
+   "src/healthcare_cost/inference/__init__.py": "dd8dc6db57f26855b5ebbeafa6eb94490efe0fe63ac064e2351a8d032211a701",
+   "src/healthcare_cost/inference/amendment_diagnostics.py": "a6c265c0b55ea2c01dc95c231279d3a3121af97a9ab5f638ccdf0dfda7cfbf10",
+   "src/healthcare_cost/inference/amendment_methods.py": "00c4ce88cb4ff8c90e8cc89614394e4544c2893a610a6ab14ecd432f1b52040a",
+   "src/healthcare_cost/inference/amendment_sim.py": "3375582e2d383841f657401254a215ae7a49877f2eba0d2c0e7f2fc0e3126909",
+   "src/healthcare_cost/inference/amendment_validation.py": "fac07187147e50545c499fdc48d1a47432718e17bf90d1e3315f329f093c113c",
+   "src/healthcare_cost/inference/bootstrap.py": "246d6c93a08638732a828776961c85387ed733b021f10d19b740d4f599d180a9",
+   "src/healthcare_cost/inference/conditions.py": "5b7776c84b0fc3f44df8f20b6e376324d2f8247e5ad3f55a9f657e5fc6add8af",
+   "src/healthcare_cost/inference/confirmatory.py": "31e170f8d703cce7e7e10aa792fd637fd3fe99e95f7bb8f161d2f6269ae9aa95",
+   "src/healthcare_cost/inference/lonely_psu.py": "2f2ced20a14a32067d2c233b6984d43f9dd0b70f09e1d29532674d4c970116a4",
+   "src/healthcare_cost/inference/multiplicity.py": "0c06059d229943b81cba83481f563aaae5371142d3e9a98330890a140810a3a4",
+   "src/healthcare_cost/inference/synthetic.py": "cbb47d04686daf12b274823f82c0954cce6b9aeccca2c92808cd2980a9984e73",
+   "src/healthcare_cost/inference/validation.py": "a552a52d33ba41ec5062cebc8d1f6a220dcbbfdb3e1f17fe225863729f3e0191",
+   "src/healthcare_cost/modeling/__init__.py": "22093f2fa0d5f4054065ecfe3f637d4139b68bdffe469e17c478eedaa64f7023",
+   "src/healthcare_cost/modeling/artifacts.py": "2b7f6bbe138e709b92a113caf4371387847fac878a5aeedd5fd45acbee591fec",
+   "src/healthcare_cost/modeling/assemble.py": "b3f31c3adc52fd65f396815681bbda610ec2aeeb0a3fab4042d615685b1ac7ad",
+   "src/healthcare_cost/modeling/budget.py": "8531ede3d80804d7a04d2b1a8bb2f2f8f46e8f10987cd5cb3500662c2236df93",
+   "src/healthcare_cost/modeling/cv.py": "8d463c58f74a6fa3d5957ca1a6c48d57e04f1ab8ed2e0a0d7d9c4ff01a26ac1b",
+   "src/healthcare_cost/modeling/data.py": "1604b669fed062540aec26301a73e845b0ee5b9db0fddad47095eb19b1132612",
+   "src/healthcare_cost/modeling/develop.py": "959db132d81be5a8043655fb87ce895bd3d19b48a02e454d1e27291de3bd037e",
+   "src/healthcare_cost/modeling/estimators.py": "96997246c6c5631593941de3de7959c6e32db6d55daf2fedff4287df618970c3",
+   "src/healthcare_cost/modeling/evaluation.py": "3715f7821e7509f206e55929f483dcf2c2e96b9df62c66368b10ba9c0d202173",
+   "src/healthcare_cost/modeling/execute.py": "1543ce97be95618bf447c449699e7aec1be73a5434873b4f74deb172d1cc4251",
+   "src/healthcare_cost/modeling/guard.py": "9a16eb8cd8fb266fef7873529f97c68f57ad072a5f57fbc86ba374625936b06f",
+   "src/healthcare_cost/modeling/hypotheses.py": "ef2b202b5aa9e95115bb3d834485cf604c3a4f4bfc9d7d3162d00cdfd96a7eb3",
+   "src/healthcare_cost/modeling/loader.py": "e9c16a2dab8f41e2f945ce2871bdf98fd1c1d3723bbc187eac5cf632b61e9ef4",
+   "src/healthcare_cost/modeling/metrics.py": "64122b4f595ef6ed00e1e14722af614a7f8e92b1ec2216bbbcb41977e807fdab",
+   "src/healthcare_cost/modeling/preflight.py": "7545540e482e9bdfa579f11ec86f9ae090af5654bd7298977f23f016788b2727",
+   "src/healthcare_cost/modeling/preprocess.py": "e5d9caf26fcd84a1961ac24cde0f90e401fb4ba3f428a6dc6c9a936fba3517bd",
+   "src/healthcare_cost/modeling/protocol.py": "6b77fbb7e9f51eb3d83771a0c5145d9434c3a62338c0abcdbbf02696b80ccb1e",
+   "src/healthcare_cost/modeling/reconcile.py": "b2fdf4f06c99ce8b42d546dcea7a7836326fd34c48a265325998dc80908738b1",
+   "src/healthcare_cost/modeling/reportgen.py": "edf85699f1ea28d3c0003fa24724e9ef49fbb3e7fbab6d3ef2960521b7faede7",
+   "src/healthcare_cost/modeling/run.py": "0bd13ff17e946ae019ad959f791c56defa74ffa96981930d8f42ca8843b1d970",
+   "src/healthcare_cost/modeling/runner.py": "61c81afb87345042eb5efa7f878eda9042b362b419d5bb64ba44252b6685ebfb",
+   "src/healthcare_cost/modeling/selection.py": "59c36e0b742a3f304fba82fec5fe34e5431ec9dd33cfe3704098e39313b09780",
+   "src/healthcare_cost/modeling/spec.py": "4b8000f5cec38c8f3354048392cf92992498099cda6eeac0984ec5e441ca1105",
+   "src/healthcare_cost/modeling/synthetic.py": "142fd3a0e43224653fa0a9f1bebf9892105a4e189b9aa4ae29503f8f8025e51b",
+   "src/healthcare_cost/modeling/synthetic_validation.py": "a8fa7c8bf34e721e2bb95cdc528f96ad463d71cac27d5c465093ebdcb9a5eea4",
+   "src/healthcare_cost/statistics/__init__.py": "b58912ea95d8fd38b7aa3960513c912dd8788c5e399de54802afbbaec7a3afef",
+   "src/healthcare_cost/statistics/concentration.py": "6fc53d66a1a4de973a5e226d9b9e8a9a5ee9df97d665380b1780916c8ab6961e",
+   "src/healthcare_cost/uncertainty/__init__.py": "4b48916e8356405a2dbeebb116bf4c0d5882f09c71f8b5d0d4f33f9ba761f9a9",
+   "src/healthcare_cost/uncertainty/calibration.py": "5245bae117bd72165e9f1f016e96906cd6c6b278ddc2e3b01637ed1c986f13f4",
+   "src/healthcare_cost/uncertainty/dists.py": "575d9bade89cc65d520afdd0fa0eff5facfb5f5aefd7bb95fb80fb5d24beb6a2",
+   "src/healthcare_cost/uncertainty/evaluate.py": "3b727d9a5e369a06c7711b4299206871f45796829e48def943911a1b5a4a85cf",
+   "src/healthcare_cost/uncertainty/executor.py": "581f3e55bc910c7324b9a786040d84b9f46e4e295da3140def37a4fc8940fb13",
+   "src/healthcare_cost/uncertainty/fitters.py": "b3e6d0b83562df9cd502f57cf250c3a8022a43436965c1f2853cb97d966742c5",
+   "src/healthcare_cost/uncertainty/guard.py": "f0b6a339f724516be1b100246d00502b597141fc2fc5f909b9c67a820d1fcd72",
+   "src/healthcare_cost/uncertainty/manifest.py": "ecb1344826d4ed95d3053f98614a3db5a5415410203c42cb1422abe57515735d",
+   "src/healthcare_cost/uncertainty/nested.py": "4aaa3632383c218921446353770e5a6e7795af75aa8d1a3c799e721a3e3f4123",
+   "src/healthcare_cost/uncertainty/ols_stability.py": "4daba72f99e616db5e20089ef836601e497b0bc416ad591f9bad6b91d090960c",
+   "src/healthcare_cost/uncertainty/preflight.py": "392ed67ed797e9d5bd710fffc47ca8968474f9f25fc82f0bc28494d448ec57ac",
+   "src/healthcare_cost/uncertainty/protocol.py": "f3d80ac5b5d2fb408886213f6bb74416fb337a954edf5152e9a059c1d4ae542e",
+   "src/healthcare_cost/uncertainty/reconcile4b.py": "111310da7a1c43ef4202c567c536293d2ecb60144e1d034c5aabc1264bdf00f8",
+   "src/healthcare_cost/uncertainty/render.py": "56fd60cf8614e59935c0cf04516aa6182f03ea12f306a35c9966fc78b0b1ab48",
+   "src/healthcare_cost/uncertainty/report.py": "a47f0e1a77512013ca86292cea538bbb9325a76b0d9a029a134fb3e811fa3142",
+   "src/healthcare_cost/uncertainty/rerun_check.py": "feb75d1fb179e42490b224e3a507180294eae932071f5874d510e4515404089a",
+   "src/healthcare_cost/uncertainty/run.py": "6db2bf9c5ceddfa7901911826ac2c9170874bc1a9baa71a423107b9a03049d90",
+   "src/healthcare_cost/uncertainty/run_report.py": "c090fa2e52abd8713ccc0807b5f85f47d43b36b9d701dfb4bc9352568898ac1e",
+   "src/healthcare_cost/uncertainty/scoring.py": "d4e4a852626324bd9095cf988e2329e830ea368548cd886ee2b790eed76c8769",
+   "src/healthcare_cost/uncertainty/spec.py": "bb90a9e7d9478b5f858cbd9da5e9d446e234adee1d542963d6aface53a7bcec3",
+   "src/healthcare_cost/uncertainty/store.py": "4236a89fd68fef99dc26270a1ca7e95dac1c593f2f1260c94aaef905f44b4662",
+   "src/healthcare_cost/uncertainty/synthetic_validation.py": "900e07ae82fc9202588162363d22f3485f7e11782bee9e3dd58a2d97189f04d2"
+  },
+  "protocol_pinned_code_dirs": {
+   "src/healthcare_cost/financial_risk": {
+    "src/healthcare_cost/financial_risk/__init__.py": "165274e483c6e66c71c1c64234be581a9bdded8158f5811cdd457e6fd5d4bdaa",
+    "src/healthcare_cost/financial_risk/anchor_validation.py": "fc0bc25ca90694111bcc2b83a0da94cd44dc6874da4351575907f63ea6972da3",
+    "src/healthcare_cost/financial_risk/anchoring.py": "0956ce5721844627da5ee3c7946a1559dd589ccdd569ec43e8851c4b4f77f80e",
+    "src/healthcare_cost/financial_risk/dependence.py": "faf91fbb1f3e7f9ae04e63fb832f63456f501011b8907e8703503d02d0df8e36",
+    "src/healthcare_cost/financial_risk/executor.py": "e562a820678014ee9505a16667829e1b174ae6ea5fa30e8ccea245ab4fe4c77d",
+    "src/healthcare_cost/financial_risk/guard.py": "dbf7f0d712e65243184140a201b974a22f38a1ad1a44a5a576584e929d6b74bb",
+    "src/healthcare_cost/financial_risk/inputs.py": "b49b8537d920f63d49c4eb8fa43f52b33e6faa019fee54d2ddf2a4c973ba58ed",
+    "src/healthcare_cost/financial_risk/marginals.py": "5d403a694909cd2f37c70fd80816fe0bd9a8a7dad10756397eb2e880f8765168",
+    "src/healthcare_cost/financial_risk/measures.py": "3279c0af70ad34f653766eda8d983c7f92bd9250535f502d2ab828e6f3ff57f4",
+    "src/healthcare_cost/financial_risk/population.py": "5941fdbecaa19206ea52b639e75ee53a7f24f16940df854bf6003d4665164fd3",
+    "src/healthcare_cost/financial_risk/preflight.py": "ea8dfeeeebed763dadc16b0d7715e16d52292e90e92f316a604d2845a2124a4f",
+    "src/healthcare_cost/financial_risk/protocol.py": "85daeeda94b36c503f0dbe60bb9f34a00cd2da1935920ff277d7245b1b1d071e",
+    "src/healthcare_cost/financial_risk/reconcile5.py": "0f7ebe439e242170a242679a56d69eb1b855793576aee7da0063e1ef8d09cf04",
+    "src/healthcare_cost/financial_risk/refit.py": "54e013f1c0d4ff32b43aecab008b45295d1107299525001defc44208c7149739",
+    "src/healthcare_cost/financial_risk/render.py": "3a29cbae93f28ccb541184f02c3e4821c4daf5020a56247ed90e27fff9fa375e",
+    "src/healthcare_cost/financial_risk/report.py": "81606726ffcc589d630c4da089f2096ed532e2025c966821f1617b11d9ce6174",
+    "src/healthcare_cost/financial_risk/rerun_check.py": "1758c1820cf0bb3dd244f67315cc548fd288b5b7625ba12cf8e4dd0157951bb5",
+    "src/healthcare_cost/financial_risk/run.py": "0e835f78b44f29d2efebef6edda672d72a8e4626b78f8432dd0101e39baa24c5",
+    "src/healthcare_cost/financial_risk/simulate.py": "f1bf6e78cf4208a6e9ef0044d39adb3a950260e7d0c1e5e340d4b84e391af299",
+    "src/healthcare_cost/financial_risk/spec.py": "db398e8fe5dd0516ff2b40cb4917b69642a324666a6cf3c90122ddc763ef6e1e",
+    "src/healthcare_cost/financial_risk/store.py": "58852f0981aa420828b0a8d8dfb45a65469f74690ee3f8e53396c5fce1eba979",
+    "src/healthcare_cost/financial_risk/synthetic_validation.py": "8be6d9498b47bacd960a09006241901227df6bbc9c7051627edc37e7a86a185c"
+   },
+   "src/healthcare_cost/modeling": {
+    "src/healthcare_cost/modeling/__init__.py": "22093f2fa0d5f4054065ecfe3f637d4139b68bdffe469e17c478eedaa64f7023",
+    "src/healthcare_cost/modeling/artifacts.py": "2b7f6bbe138e709b92a113caf4371387847fac878a5aeedd5fd45acbee591fec",
+    "src/healthcare_cost/modeling/assemble.py": "b3f31c3adc52fd65f396815681bbda610ec2aeeb0a3fab4042d615685b1ac7ad",
+    "src/healthcare_cost/modeling/budget.py": "8531ede3d80804d7a04d2b1a8bb2f2f8f46e8f10987cd5cb3500662c2236df93",
+    "src/healthcare_cost/modeling/cv.py": "8d463c58f74a6fa3d5957ca1a6c48d57e04f1ab8ed2e0a0d7d9c4ff01a26ac1b",
+    "src/healthcare_cost/modeling/data.py": "1604b669fed062540aec26301a73e845b0ee5b9db0fddad47095eb19b1132612",
+    "src/healthcare_cost/modeling/develop.py": "959db132d81be5a8043655fb87ce895bd3d19b48a02e454d1e27291de3bd037e",
+    "src/healthcare_cost/modeling/estimators.py": "96997246c6c5631593941de3de7959c6e32db6d55daf2fedff4287df618970c3",
+    "src/healthcare_cost/modeling/evaluation.py": "3715f7821e7509f206e55929f483dcf2c2e96b9df62c66368b10ba9c0d202173",
+    "src/healthcare_cost/modeling/execute.py": "1543ce97be95618bf447c449699e7aec1be73a5434873b4f74deb172d1cc4251",
+    "src/healthcare_cost/modeling/guard.py": "9a16eb8cd8fb266fef7873529f97c68f57ad072a5f57fbc86ba374625936b06f",
+    "src/healthcare_cost/modeling/hypotheses.py": "ef2b202b5aa9e95115bb3d834485cf604c3a4f4bfc9d7d3162d00cdfd96a7eb3",
+    "src/healthcare_cost/modeling/loader.py": "e9c16a2dab8f41e2f945ce2871bdf98fd1c1d3723bbc187eac5cf632b61e9ef4",
+    "src/healthcare_cost/modeling/metrics.py": "64122b4f595ef6ed00e1e14722af614a7f8e92b1ec2216bbbcb41977e807fdab",
+    "src/healthcare_cost/modeling/preflight.py": "7545540e482e9bdfa579f11ec86f9ae090af5654bd7298977f23f016788b2727",
+    "src/healthcare_cost/modeling/preprocess.py": "e5d9caf26fcd84a1961ac24cde0f90e401fb4ba3f428a6dc6c9a936fba3517bd",
+    "src/healthcare_cost/modeling/protocol.py": "6b77fbb7e9f51eb3d83771a0c5145d9434c3a62338c0abcdbbf02696b80ccb1e",
+    "src/healthcare_cost/modeling/reconcile.py": "b2fdf4f06c99ce8b42d546dcea7a7836326fd34c48a265325998dc80908738b1",
+    "src/healthcare_cost/modeling/reportgen.py": "edf85699f1ea28d3c0003fa24724e9ef49fbb3e7fbab6d3ef2960521b7faede7",
+    "src/healthcare_cost/modeling/run.py": "0bd13ff17e946ae019ad959f791c56defa74ffa96981930d8f42ca8843b1d970",
+    "src/healthcare_cost/modeling/runner.py": "61c81afb87345042eb5efa7f878eda9042b362b419d5bb64ba44252b6685ebfb",
+    "src/healthcare_cost/modeling/selection.py": "59c36e0b742a3f304fba82fec5fe34e5431ec9dd33cfe3704098e39313b09780",
+    "src/healthcare_cost/modeling/spec.py": "4b8000f5cec38c8f3354048392cf92992498099cda6eeac0984ec5e441ca1105",
+    "src/healthcare_cost/modeling/synthetic.py": "142fd3a0e43224653fa0a9f1bebf9892105a4e189b9aa4ae29503f8f8025e51b",
+    "src/healthcare_cost/modeling/synthetic_validation.py": "a8fa7c8bf34e721e2bb95cdc528f96ad463d71cac27d5c465093ebdcb9a5eea4"
+   },
+   "src/healthcare_cost/uncertainty": {
+    "src/healthcare_cost/uncertainty/__init__.py": "4b48916e8356405a2dbeebb116bf4c0d5882f09c71f8b5d0d4f33f9ba761f9a9",
+    "src/healthcare_cost/uncertainty/calibration.py": "5245bae117bd72165e9f1f016e96906cd6c6b278ddc2e3b01637ed1c986f13f4",
+    "src/healthcare_cost/uncertainty/dists.py": "575d9bade89cc65d520afdd0fa0eff5facfb5f5aefd7bb95fb80fb5d24beb6a2",
+    "src/healthcare_cost/uncertainty/evaluate.py": "3b727d9a5e369a06c7711b4299206871f45796829e48def943911a1b5a4a85cf",
+    "src/healthcare_cost/uncertainty/executor.py": "581f3e55bc910c7324b9a786040d84b9f46e4e295da3140def37a4fc8940fb13",
+    "src/healthcare_cost/uncertainty/fitters.py": "b3e6d0b83562df9cd502f57cf250c3a8022a43436965c1f2853cb97d966742c5",
+    "src/healthcare_cost/uncertainty/guard.py": "f0b6a339f724516be1b100246d00502b597141fc2fc5f909b9c67a820d1fcd72",
+    "src/healthcare_cost/uncertainty/manifest.py": "ecb1344826d4ed95d3053f98614a3db5a5415410203c42cb1422abe57515735d",
+    "src/healthcare_cost/uncertainty/nested.py": "4aaa3632383c218921446353770e5a6e7795af75aa8d1a3c799e721a3e3f4123",
+    "src/healthcare_cost/uncertainty/ols_stability.py": "4daba72f99e616db5e20089ef836601e497b0bc416ad591f9bad6b91d090960c",
+    "src/healthcare_cost/uncertainty/preflight.py": "392ed67ed797e9d5bd710fffc47ca8968474f9f25fc82f0bc28494d448ec57ac",
+    "src/healthcare_cost/uncertainty/protocol.py": "f3d80ac5b5d2fb408886213f6bb74416fb337a954edf5152e9a059c1d4ae542e",
+    "src/healthcare_cost/uncertainty/reconcile4b.py": "111310da7a1c43ef4202c567c536293d2ecb60144e1d034c5aabc1264bdf00f8",
+    "src/healthcare_cost/uncertainty/render.py": "56fd60cf8614e59935c0cf04516aa6182f03ea12f306a35c9966fc78b0b1ab48",
+    "src/healthcare_cost/uncertainty/report.py": "a47f0e1a77512013ca86292cea538bbb9325a76b0d9a029a134fb3e811fa3142",
+    "src/healthcare_cost/uncertainty/rerun_check.py": "feb75d1fb179e42490b224e3a507180294eae932071f5874d510e4515404089a",
+    "src/healthcare_cost/uncertainty/run.py": "6db2bf9c5ceddfa7901911826ac2c9170874bc1a9baa71a423107b9a03049d90",
+    "src/healthcare_cost/uncertainty/run_report.py": "c090fa2e52abd8713ccc0807b5f85f47d43b36b9d701dfb4bc9352568898ac1e",
+    "src/healthcare_cost/uncertainty/scoring.py": "d4e4a852626324bd9095cf988e2329e830ea368548cd886ee2b790eed76c8769",
+    "src/healthcare_cost/uncertainty/spec.py": "bb90a9e7d9478b5f858cbd9da5e9d446e234adee1d542963d6aface53a7bcec3",
+    "src/healthcare_cost/uncertainty/store.py": "4236a89fd68fef99dc26270a1ca7e95dac1c593f2f1260c94aaef905f44b4662",
+    "src/healthcare_cost/uncertainty/synthetic_validation.py": "900e07ae82fc9202588162363d22f3485f7e11782bee9e3dd58a2d97189f04d2"
+   }
+  }
+ },
+ "holdout_status": "accessed (predictor access occurred during earlier attempts); never described as untouched or sealed",
+ "integrity": {
+  "digest_convention": "sha256 of canonical JSON of every top-level field except 'integrity'",
+  "manifest_digest_sha256": "a21869d5bfe24b06d57b47ec9114d96c808a8d40fd84f1077d1ce76c018a1809"
+ },
+ "limitations": [
+  "SHA-256 digests detect change; they do not prove authorship or human identity, and no cryptographic signature is claimed",
+  "tags are unsigned annotated local tags",
+  "the receipt chain cannot reveal truncation of its tail by itself; the head is bound here and in the committed evidence",
+  "receipt files are git-ignored local evidence; their metadata is committed in reports/phase7b_final_execution_evidence.json"
+ ],
+ "lock_files": {
+  "requirements-phase3.lock": {
+   "file_sha256": "5ef48f6735a2dfd463b5c5eb47ffd401713e5bff6eed8832cf95e760e51f03a2"
+  },
+  "requirements-phase4.lock": {
+   "file_sha256": "82766de07db3c44cd5f4461b643f07f3b298f74a1e0fd42c35f01008f5c352ad"
+  },
+  "requirements.lock": {
+   "file_sha256": "829237ec3d726dad66191cb6c8db26f1a1d412c5c78fad809a6d2aec49790424"
+  }
+ },
+ "manifests": {
+  "configs/authorized_subsequent_tags.json": {
+   "file_sha256": "6cec187b755c35bab5155b79a97be28e3b7a71d86458a079b34cf2eb77749bdb",
+   "recorded_digests": {
+    "registry_digest_sha256": "a6af7b9a34e36d40d51af26fff336c5ea13f61217a03a1a0a7cd58e8f200fa44"
+   }
+  },
+  "configs/data_manifest.json": {
+   "file_sha256": "c4da222bb8b766224e7e8665235706895766fd3e3bdc7fe796ec696e634008cc"
+  },
+  "configs/data_sources.json": {
+   "file_sha256": "75fe3dcfe199f4dabdc23bcc06d3948c221e15e59450efd23a2a6e9c3a7edf77"
+  },
+  "configs/documentation_checksums.json": {
+   "file_sha256": "1f2c1c7d8347fbb7899a62770f70d14c268bb482dce14310b2e5c5e06af2c931"
+  },
+  "configs/final_model_artifact_manifest.json": {
+   "file_sha256": "c1b4e2f6dc95667e87abece8d6556aa110c6d11a317f551d9b9826ed750a1f4a",
+   "recorded_digests": {
+    "manifest_digest_sha256": "e09e8bbcfad3fefe35e4ee9ef50a4a10fba34c1cd6810842c090a40dd40bd3fe"
+   }
+  },
+  "configs/final_model_artifact_manifest_supplement_r1.json": {
+   "file_sha256": "be477affac2865a1286546e6f87e39e2ca484b06d17c6223b6baf8f95ed7f4b6",
+   "recorded_digests": {
+    "supplement_digest_sha256": "a9f823c714ef09629e02b8d112faa673573ef07033937ae9a723322fe8f4151d"
+   }
+  },
+  "configs/price_index.json": {
+   "file_sha256": "af1548205e20409e2257978360567d871d0e7598989ea0163bf1f06b9b871f8c"
+  },
+  "configs/specification_manifest.json": {
+   "file_sha256": "201e956e264cd99ba43f6d84ea58544d1be4bb0638175398751b676499941a68"
+  },
+  "configs/variable_registry.json": {
+   "file_sha256": "30d8291d71533e5af0afc6fbd32b63427e5add5201ca8b43fd915a1c2fb258fb"
+  }
+ },
+ "protocols": {
+  "configs/amendments/amendment_001_tag_record.json": {
+   "file_sha256": "d79ee2c7760415090aa5e78445d5912976d1b10ce789d86c136ed1d3e77fce8a"
+  },
+  "configs/amendments/amendment_002_tag_record.json": {
+   "file_sha256": "9a7d479f968a5ccc88ebccc108f275f9328959f8a3c15a10a8c12b1495b4b362"
+  },
+  "configs/amendments/amendment_manifest.json": {
+   "file_sha256": "fc982e9cc0a69e78907f95888d1398cd2210e88289271016597c58c2827e8a9f"
+  },
+  "configs/amendments/research_spec_v1_amendment_001.json": {
+   "file_sha256": "59bbc292be9c25431c8d7b27bba915afb67d96a6cebe029b25df658392ae13da",
+   "recorded_digests": {
+    "amendment_digest_sha256": "d47fe154ec96d8183c930a66d6a163d1751785b063f170ac47fb6b8fd1d8d74f",
+    "amends_spec_digest_sha256": "114f2a421ac0683a26de3322962b7c5978ca82485ec3d811aaa673cccc380846"
+   }
+  },
+  "configs/amendments/research_spec_v1_amendment_002.json": {
+   "file_sha256": "b174fe1e36af916292f0041be18265c83068b1f13b23b270965f8f4963f7778f",
+   "recorded_digests": {
+    "amendment_digest_sha256": "c5edc7fb6bcf71009a84f496eee7c27691b1cb66894399a188a3753f90365f2a",
+    "amends_spec_digest_sha256": "114f2a421ac0683a26de3322962b7c5978ca82485ec3d811aaa673cccc380846"
+   }
+  },
+  "configs/exploratory_analysis_protocol.json": {
+   "file_sha256": "ae80102f4ec06b2f8c62ba9c2ec00110a76c09cd6e16e82412784c637062bd68",
+   "recorded_digests": {
+    "protocol_digest_sha256": "671143be43baf6edc2d340b622650d7e3a351295d0a230dde5c8ef7e0e1f1675"
+   }
+  },
+  "configs/exploratory_analysis_protocol_addendum_001.json": {
+   "file_sha256": "1bf26815112dde220680705834ecaf5be0c8fa9410a5e0af36e2ec8a5face3b1",
+   "recorded_digests": {
+    "addendum_digest_sha256": "8abb8fbd8f8df419bbd5ca32d0c935b4eaf1847f1b8370d4f9a76e5d96121640"
+   }
+  },
+  "configs/final_holdout_protocol_v1.json": {
+   "file_sha256": "0fa62b310e5809785030da4a2791888b39dcb31dcc65237bf4aa072bcd2c0319",
+   "recorded_digests": {
+    "protocol_digest_sha256": "0a9da030537c1df9d2748b49d6429fbccfc563bb9923230728117f1d327af3c0"
+   }
+  },
+  "configs/financial_risk_protocol_v1.json": {
+   "file_sha256": "3db57a9a29d318c38af355b434bbfaa3c6da4d15e32502325ac6a1966071e20e",
+   "recorded_digests": {
+    "protocol_digest_sha256": "724a3996dad739b1d5645158b33e643f66f2b709d5b9221eb8abe9632a8ac37e"
+   }
+  },
+  "configs/model_development_protocol_v1.json": {
+   "file_sha256": "0068aa0ecac82c2cbe22c4cdbcb9b30b356a545c89336db71e71e3a2e24fae70",
+   "recorded_digests": {
+    "protocol_digest_sha256": "fe5f63cdd1f806501cd3edbffc92066608a0eed0bbc015f003cef6028db30f2e"
+   }
+  },
+  "configs/ols_stability_diagnostic_protocol_v1.json": {
+   "file_sha256": "42b67d59bf8bc7f395d387401706be31300968286b67463af1f4e4c1057af9c4",
+   "recorded_digests": {
+    "protocol_digest_sha256": "ddb84e67a35aa8f2110ada43326904939be721914554d5dd8f93d85d6e9a0947"
+   }
+  },
+  "configs/phase7b_r1_recovery_protocol.json": {
+   "file_sha256": "d24cff0337a383a7ffc6481cd66a3fff74fb0f362fe9e22b3c712a0ea84a5261",
+   "recorded_digests": {
+    "protocol_digest_sha256": "29241bdbdfc65ba588bb827809cfd8b1641660a1b57c830405c97d6c48ba1894"
+   }
+  },
+  "configs/phase7b_r3_recovery_protocol.json": {
+   "file_sha256": "2ef787b1e439437673367edc21d5baa255d1a375b49586102e97f0946acae052",
+   "recorded_digests": {
+    "protocol_digest_sha256": "2e99e763bb59e4bc50e5f261fdef98930aec485f00e41d3d22b98d4437cdc1fe"
+   }
+  },
+  "configs/predictive_uncertainty_protocol_v1.json": {
+   "file_sha256": "21d6c476c487993616af1382879931043a5816088b45c89b337066cefb44bd6a",
+   "recorded_digests": {
+    "protocol_digest_sha256": "30f86187d6189d785392cb93e3de6f91162095e0a124f3b1793fb275ae15686e"
+   }
+  },
+  "configs/research_specification_v1.json": {
+   "file_sha256": "aaca3d9755f12fa81ab34ca223147bfd9f8985e1849912395ed20851e1bad868",
+   "recorded_digests": {
+    "spec_digest_sha256": "114f2a421ac0683a26de3322962b7c5978ca82485ec3d811aaa673cccc380846"
+   }
+  }
+ },
+ "purpose": "binds the accepted scientific record of the healthcare-cost-prediction study; it records no new analysis and no human signature",
+ "receipt_chain": {
+  "authorization_consumption_count": 1,
+  "bound_resumes": 0,
+  "chain_head_sequence": 14,
+  "chain_head_sha256": "afc5ac695e0a388b885736763fb756a4550ed8de683e201f6b7a95b9f85af532",
+  "durable_execution_id_sha256": "7391bf6249c7bfdacb742a3e798946f0239350500e504b25e13370593143f07f",
+  "evaluated_receipt_result_sha256": "41aae6cedfa51cd1ad43276b3b4a0463acc4e946b73d1039346d3da127565bf9",
+  "invocation_count": 1,
+  "lifecycle_state": "REPORTED",
+  "n_receipts": 14,
+  "original_six_chain_digest_sha256": "b92de0f498d6635ff14e654bdb2d40c43d46247c60c026c02cbd17679ac0df92",
+  "original_six_head_sha256": "0667a8c5f30b278b6b622797a205aaf0989ea80ed9788cbe44b9a3aed6cfb40c",
+  "original_six_receipts": [
+   "receipt_0001_AUTHORIZED.json",
+   "receipt_0002_ARCHIVE_VERIFIED.json",
+   "receipt_0003_EXTRACTED.json",
+   "receipt_0004_PREDICTORS_READ.json",
+   "receipt_0005_FAILED_FOR_REVIEW.json",
+   "receipt_0006_NOTE.json"
+  ],
+  "prediction_sealing": {
+   "outcomes_read_sequence": 11,
+   "predictions_sealed_sequence": 10,
+   "seal_digest_sha256": "9f46255aca55961becdf9d048841e6ec423fb3dc5ca93f07ee8263a5c374a96b",
+   "sealed_before_outcomes": true
+  },
+  "receipt_file_sha256": {
+   "receipt_0001_AUTHORIZED.json": "60b22090f752991b56c870dc381cc0a06357649fc9a23daa0faebcb0a795cd25",
+   "receipt_0002_ARCHIVE_VERIFIED.json": "63c803399dded6102ce104fb2e3bf54ba27cf4d67f6932aeff2d8c676dd61f30",
+   "receipt_0003_EXTRACTED.json": "e01659160d329bbc3300429fcc3ea27dc84685441e27cebfff0cb029014734c0",
+   "receipt_0004_PREDICTORS_READ.json": "27d93365336a81c7290a1fd720dc263acc4a64414f8d2120e44729c8f42f23f5",
+   "receipt_0005_FAILED_FOR_REVIEW.json": "edca34d4114ae3665ef7ac954c9f4a799061431a37451f236c6cf55823385967",
+   "receipt_0006_NOTE.json": "0667a8c5f30b278b6b622797a205aaf0989ea80ed9788cbe44b9a3aed6cfb40c",
+   "receipt_0007_NOTE.json": "e72e2bd519e2a70e55c8c0d5babb65e31a3281d62adbdbc958f768d650737652",
+   "receipt_0008_NOTE.json": "138f99b4cfc06e3358ebd9beea3dc9282e3fdf4b68c20503e6e6399b0d5c73e4",
+   "receipt_0009_NOTE.json": "f7d23a58f58d099bc50174fea864e8c58e81a1bbccba72a0f4048994baa679d0",
+   "receipt_0010_PREDICTIONS_SEALED.json": "6e05f69eb761312f703b19ad12b4e9fc3bdfaece8d9dd85593460fe31c4a0d23",
+   "receipt_0011_OUTCOMES_READ.json": "d94269a836e5163f131c1bc24398983e6a395d5db058288b95ee149cfc0543b4",
+   "receipt_0012_EVALUATED.json": "bd015be7df3031fdd4ebc8fb81ee47151c83071684e584d0fbfc1206ea7f1c84",
+   "receipt_0013_REPORTED.json": "057f0644f75de4985254dea4db0c71a3e1ffbd173850afc2d5c5298fd4d9a122",
+   "receipt_0014_NOTE.json": "afc5ac695e0a388b885736763fb756a4550ed8de683e201f6b7a95b9f85af532"
+  },
+  "result_file_sha256": "41aae6cedfa51cd1ad43276b3b4a0463acc4e946b73d1039346d3da127565bf9",
+  "structural_assertion_mode": "proposed_clarification_raw_population_and_analytic_cohort"
+ },
+ "remote_policy": {
+  "publication": "not performed",
+  "remotes_expected": 0
+ },
+ "schema_version": 1,
+ "scientific_conclusion_bound": "one completed final holdout evaluation (HC-257); H1-H3 failed frozen validity conditions C7 and C8 and are descriptive only; no confirmatory rejection is supported",
+ "tags": {
+  "final-holdout-protocol-v1": {
+   "commit": "fb2882fd1cdd58328f9e89f18d48c1a42f6cd9c5",
+   "tag_object": "445136ef753c6b2989624e5839811c0f82365dbd"
+  },
+  "financial-risk-protocol-v1": {
+   "commit": "26a74c577800db6ed5adf3ec91af849f195df906",
+   "tag_object": "1b9a1070ecead68adc65dc32f3d916a2fc00e252"
+  },
+  "model-development-protocol-v1": {
+   "commit": "57c47c379ce61c24c71350928ba4786a2c4d6ef1",
+   "tag_object": "d33a26f7eb3a9d1823a2def73cd0bfcacfa5f698"
+  },
+  "predictive-uncertainty-protocol-v1": {
+   "commit": "94d1d174f26e226b9543d6ed071b7b48747a5bd7",
+   "tag_object": "5c04b7ab45962f2d709e31f404145864b3c8f38d"
+  },
+  "research-spec-v1": {
+   "commit": "7c0f3eb3188be33224992a7d5b60c6b1728d52ee",
+   "tag_object": "4e392b4e72e0a356b00fb5838681098054592bf6"
+  },
+  "research-spec-v1-amendment-001": {
+   "commit": "35b7cadde49edb9be98be439e51ffc2e209e86ef",
+   "tag_object": "6bed490d25565724157c4639274ab319c17cc5de"
+  },
+  "research-spec-v1-amendment-002": {
+   "commit": "4568279ff0a05d385d54377255608c3e9ebb7bcf",
+   "tag_object": "a0f10d1c5d2836041baaeb5a2472fed98b749aae"
+  }
+ }
+}

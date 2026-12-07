@@ -1,10 +1,16 @@
 # Roadmap
 
-Status: **PROVISIONAL.** Phases, ordering and scope may change by recorded
-decision. Each phase ends with a human review; no phase begins without approval.
-Hypothesis wording is in `research_protocol.md`; none has been tested. Nothing is
-FROZEN. Phase 1 was approved at checkpoint `acccb36`; Phase 2A at `7a2e0c3`; **Phase 2B
-is complete and awaiting human review.**
+Status (Phase 8A, 2026-12-07): **Phases 1–7B are complete; Phase 8A (documentation,
+packaging and publication readiness) is complete and awaits human review.** The
+roadmap below is the original planning table, preserved with its historical status
+text, followed by the record of what was actually done (see
+"Delivered phases and current status"). Phase 8B (repository creation, push, CI and
+release) has not begun and needs explicit approval.
+
+Historical header (Phase 2B): Status **PROVISIONAL.** Phases, ordering and scope
+could change by recorded decision. Each phase ends with a human review; no phase
+begins without approval. Phase 1 was approved at checkpoint `acccb36`; Phase 2A at
+`7a2e0c3`; Phase 2B was awaiting human review when this table was written.
 
 | Phase | Theme | Gate to leave the phase |
 |---|---|---|
@@ -108,3 +114,30 @@ verification, local annotated tag `research-spec-v1`. Not done by design: EDA,
 modeling, any holdout access, remote or push. Recommended Phase 3 (pipeline and
 features) starts with the model-development protocol freeze (grids, run order),
 development panels only.
+
+## Delivered phases and current status (added in Phase 8A)
+
+| Phase | What was delivered | Evidence class | Key artifact |
+|---|---|---|---|
+| 1–2C | Foundations, documentation verification, cohort design B′, frozen specification v1 | design | `research_protocol.md`, `specification_freeze_v1.md` |
+| 3–4B | Data pipeline, exploratory analysis, nested-CV model development (M0–M7), OLS stability | development | `reports/model_development.md`, `reports/ols_stability_diagnostics.md` |
+| 5 | Predictive distributions (D1–D4) and calibration | development | `reports/predictive_uncertainty.md` |
+| 6 | Aggregate financial-risk simulation | development, hypothetical | `reports/financial_risk.md` |
+| 7A | Final holdout protocol and model-artifact freeze, synthetic validation | design, synthetic | `final_holdout_protocol.md` |
+| 7B (R1–R4) | Single final holdout evaluation with governed recovery | holdout | `reports/final_holdout_results.md`, `execution_governance_and_recovery.md` |
+| 8A | Final documentation, packaging, publication readiness (no publication) | all | `index.md`, `release_preparation.md` |
+
+The final holdout was evaluated once. H1–H3 are descriptive only because validity
+conditions C7 and C8 failed. Superseded plans in the table above (for example the
+original Phase 4/5 theme names) are kept for history.
+
+## Not done, and open for a later decision
+
+* **Phase 8B:** create the remote repository, push history and tags (required for the
+  tag-and-ancestry tests to pass on a hosted runner), observe the first hosted CI run,
+  create a release. None of this was started.
+* **Possible research extensions (not planned or approved):** an independent
+  replication on a later MEPS panel; insurer-claims-based data for liability
+  questions; a complete distribution for the quantile-only D4; a design-robust
+  procedure for the PSU-influence problem. Each would require a new protocol and a
+  new, truly unseen evaluation set; HC-257 cannot serve as one.

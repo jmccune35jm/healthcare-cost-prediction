@@ -1,5 +1,12 @@
 # Reproducibility
 
+> **Phase 8A note (2026-12-07).** The tables and procedures below record the state
+> at the phase in which each was written and are preserved. For the current
+> release (1.0.0) the installation procedure is "Setup from scratch" below, the verifier
+> list and the data-free/local-artifact boundary are in "Phase 8A: release
+> verification" at the end of this document, and the documentation map is
+> [`index.md`](index.md).
+
 ## Environment
 
 | Component | Version | Notes |
@@ -296,3 +303,90 @@ Phase 2C added no dependency (numpy remains the only runtime dependency); scikit
 and statsmodels are approved for later phases but not installed. The inference
 validation is regenerated with `python -m healthcare_cost.inference.validation`
 (synthetic data only, seeds in the specification).
+
+## Phase 8A: release verification (version 1.0.0)
+
+### Installation (unchanged lock)
+
+```bash
+python3.12 -m venv .venv                       # CPython 3.12.6
+.venv/bin/python -m pip install --require-hashes -r requirements-phase4.lock
+.venv/bin/python -m pip install --no-deps --no-build-isolation -e .
+```
+
+`requirements.lock` and `requirements-phase3.lock` are preserved byte-for-byte as
+historical locks (their hashes are bound in the acceptance manifest); no dependency
+was upgraded in Phase 8A. The package builds with the hash-pinned `setuptools` backend
+(`setuptools.build_meta`) as a wheel and an sdist. The wheel holds package code only; the
+verifiers read `configs/`, `reports/` and git history and therefore run from a repository
+checkout.
+
+### Verification commands
+
+Run from the repository root with `PYTHONPATH=src` (or after the editable install).
+
+| Purpose | Command |
+|---|---|
+| Whole suite | `python -m pytest` |
+| Lint and format | `ruff check .` and `ruff format --check .` |
+| Dependency consistency | `python -m pip check` |
+| Current-state verification | `python -m healthcare_cost.governance.current_state verify` |
+| Final holdout protocol, with git | `python -m healthcare_cost.final_holdout.protocol verify --check-git` |
+| R3 recovery tooling | `python -m healthcare_cost.final_holdout.r3_tools verify` |
+| Earlier protocols | `python -m healthcare_cost.modeling.protocol verify`, `...uncertainty.protocol verify`, `...financial_risk.protocol verify`, `...governance.spec_integrity verify`, `...governance.amendment_integrity --check-git` |
+| Execution status (needs local receipts) | `python -m healthcare_cost.final_holdout.r3_run status` |
+| Accepted scientific record | `python -m healthcare_cost.publication.acceptance verify` (add `--require-clean` for a clean tree; `--post-publication` once a remote and later tags exist) |
+| Publication audit | `python -m healthcare_cost.publication.audit` (add `--write` to refresh the report) |
+| Regenerate the accepted report, figures and notebook from the committed result | `python -m healthcare_cost.final_holdout.render render`, then `render check` |
+
+Two historical verifiers report an expected, superseded assertion rather than a defect:
+`...governance.amendment_integrity --check-git` (`no_additional_freeze_tag`, from before the
+later authorized tags) and `...final_holdout.r1_tools verify` (a recovery continuation was
+already authorized, because the single-use R1 authorization was consumed). See
+[`phase8a_supplemental_clarifications.md`](phase8a_supplemental_clarifications.md) item 7.
+
+### Data-free tests versus tests that need local artifacts
+
+Phase 8A ran the suite twice: in the author's full local environment and in a clean local
+clone (fresh clone with tags, fresh CPython 3.12.6 virtual environment, hash-pinned install,
+no `data/` or `artifacts/` content, an `origin` remote present as on a hosted runner).
+
+* **Data-free (run in any clean clone, including CI):** synthetic-data unit tests, the
+  verifiers of every frozen protocol and manifest against committed files that do not
+  depend on private artifacts, notebook and figure checks, regeneration of committed
+  reports and figures from committed aggregate JSON, README and documentation consistency,
+  packaging builds (wheel and sdist inspection), and the acceptance manifest (git, tags and
+  ancestry included; the optional local-receipt check is skipped when no receipts exist).
+* **Needs git history and tags:** protocol, ancestry and acceptance tests. A clean clone has
+  the tags; a hosted checkout needs `fetch-depth: 0` and the seven tags pushed.
+* **Needs private local artifacts (never in a clean clone):**
+  * the development run outputs under `artifacts/model_runs/phase4b_run1/`, whose
+    sha256 values are bound by the frozen final-holdout manifest and protocol, and the HC-257
+    archive under `data/raw/` (verified unchanged): **16 historical tests** re-hash them. They
+    are listed in `tests/conftest.py` and are skipped, with an explicit reason, when the
+    artifacts are absent. They run and pass in the full local environment;
+  * the git-ignored execution receipts and run outputs under `artifacts/`: 12 tests are
+    skipped in a clean clone by their own guards.
+  Hosted CI therefore **cannot** verify these local empirical artifacts, and no document
+  claims it can. The tracked identities (protocols, authorizations, manifests, executor
+  identities, receipt-chain head, tags) are verified without them by the acceptance
+  manifest.
+* **Expected skip everywhere:** one test, `tests/test_phase7b_r3_resume.py` line 334, is
+  skipped with the reason "frozen by a human reviewer" because it asserts behavior of an
+  *unfrozen* R3 protocol.
+* **Recorded results (Phase 8A, 2026-12-07, commit of this document's release):**
+  full local environment, 1,471 passed and 1 skipped; clean local clone (fresh CPython 3.12.6
+  environment from the hash-pinned lock, no private artifacts), 1,443 passed, 29 skipped
+  (1 reviewer-dependent, 16 local-artifact tests, 12 guarded by their own checks) and 0 failed;
+  `ruff check`, `ruff format --check` and `pip check` clean in both. These counts describe
+  that run; later changes will change them.
+
+### Hosted CI
+
+`.github/workflows/ci.yml` pins `ubuntu-24.04`, CPython 3.12.6, SHA-pinned actions, `fetch-depth: 0`,
+read-only permissions and the hash-locked install; it downloads no data and has **never run
+on a hosted runner**. Phase 8A verified its steps in an isolated local clone and virtual
+environment, which is not equivalent to a hosted run. The two pinned action commits were
+checked against the upstream release tags (`actions/checkout` v7.0.1, `actions/setup-python`
+v7.1.0), and the wheel built from the clone installed into a fresh environment with all 171
+package modules importing.

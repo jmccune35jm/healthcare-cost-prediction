@@ -952,9 +952,25 @@ def _style() -> None:
     )
 
 
+HYPOTHETICAL_NOTE: Final = (
+    "Hypothetical aggregate simulation under fitted development-panel models "
+    "(not a forecast, price or observed outcome; constant 2024 USD)."
+)
+
+
 def _save(fig: Any, directory: Path, name: str) -> Path:
     directory.mkdir(parents=True, exist_ok=True)
     path = directory / f"{name}.png"
+    fig.text(
+        0.01,
+        -0.01,
+        HYPOTHETICAL_NOTE,
+        fontsize=7,
+        style="italic",
+        ha="left",
+        va="top",
+        transform=fig.transFigure,
+    )
     fig.savefig(path, format="png", metadata={"Software": None}, bbox_inches="tight")
     plt.close(fig)
     return path

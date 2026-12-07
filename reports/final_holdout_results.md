@@ -1,6 +1,6 @@
 # Phase 7B final holdout evaluation (HC-257)
 
-> Single confirmation panel (HC-257). The holdout predictors were accessed before the final evaluation (two earlier execution interruptions, documented); this is a continuation of the same one-time evaluation, not a second independent one. Total expenditure is not insurer-paid claims or employer liability. No pricing, underwriting, savings or causal claim is made.
+> Single confirmation panel (HC-257). The holdout predictors were accessed before the final evaluation, in earlier attempts (an original attempt that failed mechanically and a later one that was interrupted; whether the interrupted attempt re-read predictors was not recorded). The evaluation reported here is the one completed scientific evaluation, not a second independent one. Dollar amounts are constant 2024 dollars. Total expenditure is not insurer-paid claims or employer liability. No pricing, underwriting, savings or causal claim is made.
 
 ## Execution and recovery provenance
 
@@ -41,7 +41,7 @@ Analytical B/C cohort (estimand A intersected with ALL5RDS=1, unchanged eligibil
 
 ## H1-H3 confirmatory family and multiplicity
 
-The frozen rule makes a formal confirmatory claim only where every validity condition C1-C9 holds. C7 (maximum leave-one-PSU-out shift) and C8 (maximum PSU variance share) failed for H1, H2 and H3, so by the frozen rule these are reported **descriptively only**; the Holm slots are descriptive placeholders (p = 1, not tested). This is the pre-specified outcome of the frozen decision rule, not an execution failure. Unadjusted marginal values below are descriptive and must not be read as confirmatory.
+The frozen rule makes a formal confirmatory claim only where every validity condition C1-C9 holds. C7 (maximum leave-one-PSU-out shift) and C8 (maximum PSU variance share) failed for H1, H2 and H3, so by the frozen rule these are reported **descriptively only**; the Holm slots are descriptive placeholders (p = 1, not tested). This is the pre-specified outcome of the frozen decision rule, not an execution failure. Unadjusted marginal values below are descriptive and must not be read as confirmatory. RMSE difference is the baseline RMSE minus the candidate RMSE (positive favours the candidate): H2's negative difference means the actuarial candidate had the higher RMSE than primary OLS. The marginal one-sided p-values are descriptive, unadjusted and are not the Holm placeholder p-values used for multiplicity.
 
 | hypothesis | comparison | RMSE baseline | RMSE candidate | RMSE difference | marginal one-sided p | failed conditions | mode |
 |---|---|---|---|---|---|---|---|
@@ -135,13 +135,15 @@ no model, calibrator or baseline is selected after holdout access
 
 Anchoring: excluded: frozen AC4 criterion failed in Phase 6; no anchored distribution is evaluated; OLS means are never combined with D2 variances or quantiles.
 
-| model | role | pooled CRPS | pooled log score | aggregate pred/obs |
-|---|---|---|---|---|
-| D1_two_part_gamma | candidate | 6,589.4 | 9.021 | 0.865 |
-| D2_two_part_lognormal | candidate | 5,962.8 | 8.537 | 1.261 |
-| D3_tweedie_cpg | candidate | 6,717.0 | 21.306 | 0.955 |
-| B0_training_marginal | baseline | 7,510.3 | n/a | 0.900 |
-| B1_prior_year_group_empirical | baseline | 6,293.4 | n/a | 0.932 |
+| model | role | pooled CRPS | aggregate predicted/observed |
+|---|---|---|---|
+| D1_two_part_gamma | candidate | 6,589.4 | 0.865 |
+| D2_two_part_lognormal | candidate | 5,962.8 | 1.261 |
+| D3_tweedie_cpg | candidate | 6,717.0 | 0.955 |
+| B0_training_marginal | baseline | 7,510.3 | 0.900 |
+| B1_prior_year_group_empirical | baseline | 6,293.4 | 0.932 |
+
+Log scores are stored in the accepted result file but are not shown or ranked here: they are not on a common basis across constructions (the Tweedie mixed discrete-continuous log score differs in kind, and the empirical baselines have none). CRPS is descriptive; no distributional model is selected or ranked as a result of the holdout. Predicted/observed above 1 means the aggregate is overpredicted; the mean-accuracy table's observed/expected is the reciprocal.
 
 ## Financial-risk quantities
 
@@ -190,16 +192,17 @@ Secondary private-payment description (exploratory descriptive; no model, no hyp
 - `reports/figures/fig15_03_decile_calibration.png`: Calibration by predicted-mean decile
 - `reports/figures/fig15_04_h4_capture.png`: H4 capture of realized expenditure (descriptive)
 - `reports/figures/fig15_05_high_cost_discrimination.png`: High-cost discrimination (AUC)
-- `reports/figures/fig15_06_distribution_metrics.png`: Distributional scores (pooled)
+- `reports/figures/fig15_06_distribution_metrics.png`: Distributional CRPS and aggregate predicted/observed
 - `reports/figures/fig15_07_excess_over_expected.png`: Observed over expected excess by attachment
 
 ## Limitations
 
-- Single confirmation panel; no independent replication, and the holdout predictors were accessed before the final evaluation (two documented execution interruptions).
+- Single confirmation panel; no independent replication, and the holdout predictors were accessed in earlier attempts (an original attempt that failed mechanically and a later one that was interrupted; whether the interrupted attempt re-read predictors was not recorded); the holdout is not untouched.
 - H1-H3 failed the frozen validity conditions C7 and C8, so no formal confirmatory claim is made; the survey-design checks flag influential PSUs. Descriptive results do not establish superiority or equivalence.
 - Total expenditure is not insurer-paid claims; no pricing, underwriting, savings or causal interpretation is supported. Capture is not savings.
 - Heavy right tail (RMSE of about $26k against a mean near $9.7k): RMSE comparisons are dominated by few persons; the decile table shows strong lowest-decile miscalibration for the OLS family (negative predictions are floored in deviance scoring).
-- Frozen Phase 5 scoring emitted numerical warnings; results are reported unchanged.
+- Numerical-warning disclosure: the frozen distribution scoring ran under a warning recorder that captured no warnings (counts_by_category is empty in the accepted artifact); the explanatory note stored in the accepted artifact presupposes warnings that were not recorded and is superseded by this statement. No warning recorder covered the mean-metric, calibration-slope or other sections, so warnings there, if any, are unknown. Negative OLS-family and baseline predictions were floored before Gamma deviance scoring (primary OLS 662, prior-year persistence 972, ridge 637, reduced traditional 797 persons of 8,389); this affects only the deviance metrics.
+- Log scores are not ranked or compared across constructions: the Tweedie (mixed discrete-continuous) log score is not on a common basis with the other candidates, and the empirical baselines have none. CRPS and aggregate predicted/observed are descriptive and are not a model selection.
 - Receipt-chain tail truncation is not detectable by the chain alone; the receipt store is not tamper-proof; the ownership lock is local and advisory; hist-gradient-boosting has no parameter digest.
 - The clarified structural assertion was approved as an execution-governance change; it did not change the estimand or eligibility, and the analytical cohort equaled the documented ALL5RDS=1 population.
 

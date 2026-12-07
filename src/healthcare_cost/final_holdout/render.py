@@ -57,15 +57,27 @@ FIGURES: Final = (
     ("fig15_03_decile_calibration", "Calibration by predicted-mean decile"),
     ("fig15_04_h4_capture", "H4 capture of realized expenditure (descriptive)"),
     ("fig15_05_high_cost_discrimination", "High-cost discrimination (AUC)"),
-    ("fig15_06_distribution_metrics", "Distributional scores (pooled)"),
+    (
+        "fig15_06_distribution_metrics",
+        "Distributional CRPS and aggregate predicted/observed",
+    ),
     ("fig15_07_excess_over_expected", "Observed over expected excess by attachment"),
 )
 WARNING: Final = (
     "Single confirmation panel (HC-257). The holdout predictors were accessed before the "
-    "final evaluation (two earlier execution interruptions, documented); this is a "
-    "continuation of the same one-time evaluation, not a second independent one. Total "
+    "final evaluation, in earlier attempts (an original attempt that failed mechanically "
+    "and a later one that was interrupted; whether the interrupted attempt re-read "
+    "predictors was not recorded). The evaluation reported here is the one completed "
+    "scientific evaluation, not a second independent one. "
+    "Dollar amounts are constant 2024 dollars. Total "
     "expenditure is not insurer-paid claims or employer liability. No pricing, "
     "underwriting, savings or causal claim is made."
+)
+
+
+FIGURE_NOTE: Final = (
+    "Final holdout evaluation, HC-257 (Panel 28): descriptive; constant 2024 USD;\n"
+    "not a development result and not insurer-paid claims."
 )
 
 
@@ -268,7 +280,11 @@ def _hypothesis_text(doc: Mapping[str, Any]) -> str:
             "reported **descriptively only**; the Holm slots are descriptive placeholders "
             "(p = 1, not tested). This is the pre-specified outcome of the frozen decision "
             "rule, not an execution failure. Unadjusted marginal values below are "
-            "descriptive and must not be read as confirmatory.",
+            "descriptive and must not be read as confirmatory. RMSE difference is the baseline "
+            "RMSE minus the candidate RMSE (positive favours the candidate): H2's "
+            "negative difference means the actuarial candidate had the higher RMSE than "
+            "primary OLS. The marginal one-sided p-values are descriptive, unadjusted "
+            "and are not the Holm placeholder p-values used for multiplicity.",
             md_table(
                 [
                     "hypothesis",
@@ -419,7 +435,6 @@ def _distribution_text(doc: Mapping[str, Any]) -> str:
                     k,
                     group[:-1],
                     num(v["crps"]["pooled"], 1),
-                    num(v["log_score"]["pooled"], 3) if "log_score" in v else "n/a",
                     num(mm.get("aggregate_ratio_pred_over_obs"), 3) if mm else "n/a",
                 ]
             )
@@ -431,11 +446,17 @@ def _distribution_text(doc: Mapping[str, Any]) -> str:
                     "model",
                     "role",
                     "pooled CRPS",
-                    "pooled log score",
-                    "aggregate pred/obs",
+                    "aggregate predicted/observed",
                 ],
                 rows,
             ),
+            "Log scores are stored in the accepted result file but are not shown or ranked "
+            "here: they are not on a common basis across constructions (the Tweedie "
+            "mixed discrete-continuous log score differs in kind, and the empirical "
+            "baselines have none). CRPS is descriptive; no distributional model is "
+            "selected or ranked as a result of the holdout. Predicted/observed above 1 "
+            "means the aggregate is overpredicted; the mean-accuracy table's "
+            "observed/expected is the reciprocal.",
         ]
     )
 
@@ -544,7 +565,9 @@ def _execution_text(ev: Mapping[str, Any]) -> str:
 
 LIMITATIONS: Final = (
     "Single confirmation panel; no independent replication, and the holdout predictors were "
-    "accessed before the final evaluation (two documented execution interruptions).",
+    "accessed in earlier attempts (an original attempt that failed mechanically and a later "
+    "one that was interrupted; whether the interrupted attempt re-read predictors was not "
+    "recorded); the holdout is not untouched.",
     "H1-H3 failed the frozen validity conditions C7 and C8, so no formal confirmatory claim "
     "is made; the survey-design checks flag influential PSUs. Descriptive results do not "
     "establish superiority or equivalence.",
@@ -553,7 +576,18 @@ LIMITATIONS: Final = (
     "Heavy right tail (RMSE of about $26k against a mean near $9.7k): RMSE comparisons are "
     "dominated by few persons; the decile table shows strong lowest-decile "
     "miscalibration for the OLS family (negative predictions are floored in deviance scoring).",
-    "Frozen Phase 5 scoring emitted numerical warnings; results are reported unchanged.",
+    "Numerical-warning disclosure: the frozen distribution scoring ran under a warning "
+    "recorder that captured no warnings (counts_by_category is empty in the accepted "
+    "artifact); the explanatory note stored in the accepted artifact presupposes warnings "
+    "that were not recorded and is superseded by this statement. No warning recorder "
+    "covered the mean-metric, calibration-slope or other sections, so warnings there, if "
+    "any, are unknown. Negative OLS-family and baseline predictions were floored before "
+    "Gamma deviance scoring (primary OLS 662, prior-year persistence 972, ridge 637, "
+    "reduced traditional 797 persons of 8,389); this affects only the deviance metrics.",
+    "Log scores are not ranked or compared across constructions: the Tweedie "
+    "(mixed discrete-continuous) log score is not on a common basis with the other "
+    "candidates, and the empirical baselines have none. CRPS and aggregate predicted/"
+    "observed are descriptive and are not a model selection.",
     "Receipt-chain tail truncation is not detectable by the chain alone; the receipt store "
     "is not tamper-proof; the ownership lock is local and advisory; hist-gradient-boosting "
     "has no parameter digest.",
@@ -616,7 +650,17 @@ def _style() -> None:
 def _save(fig: Any, directory: Path, name: str) -> Path:
     directory.mkdir(parents=True, exist_ok=True)
     path = directory / f"{name}.png"
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0.07, 1, 1))
+    fig.text(
+        0.01,
+        0.01,
+        FIGURE_NOTE,
+        fontsize=7,
+        style="italic",
+        ha="left",
+        va="bottom",
+        transform=fig.transFigure,
+    )
     fig.savefig(path, metadata={"Software": None})
     plt.close(fig)
     return path
@@ -695,7 +739,8 @@ def _fig_capture(doc: Mapping[str, Any], d: Path) -> Path:
         ax.bar(x + (i - 1.5) * 0.2, [caps[k][field] for k in keys], 0.2, label=label)
     ax.set_xticks(x, keys)
     ax.set_ylabel("share of realized expenditure captured")
-    ax.legend()
+    ax.set_ylim(0, 0.78)
+    ax.legend(loc="upper center", ncol=4, fontsize=8)
     ax.set_title("H4 capture (descriptive; capture is not savings)")
     return _save(fig, d, FIGURES[3][0])
 
@@ -728,9 +773,13 @@ def _fig_dist(doc: Mapping[str, Any], d: Path) -> Path:
     fig, axes = plt.subplots(1, 2, figsize=(9, 4))
     axes[0].bar(range(len(names)), [items[k]["crps"]["pooled"] for k in names])
     axes[0].set_title("Pooled CRPS (lower is better)")
-    logs = [items[k].get("log_score", {}).get("pooled", np.nan) for k in names]
-    axes[1].bar(range(len(names)), logs)
-    axes[1].set_title("Pooled log score (lower is better)")
+    ratios = []
+    for k in names:
+        mm = items[k]["mean_prediction_metrics"]
+        ratios.append(mm.get("pooled", mm)["aggregate_ratio_pred_over_obs"])
+    axes[1].bar(range(len(names)), ratios)
+    axes[1].axhline(1.0, color="black", linewidth=1)
+    axes[1].set_title("Aggregate predicted / observed (1 = unbiased)")
     for ax in axes:
         ax.set_xticks(range(len(names)), names, rotation=35, ha="right", fontsize=7)
     return _save(fig, d, FIGURES[5][0])
@@ -744,12 +793,10 @@ def _fig_excess(doc: Mapping[str, Any], d: Path) -> Path:
             (a for a in v["attachments"] if not v["attachments"][a]["exploratory"]),
             key=int,
         )
-        ax.plot(
-            [int(a) for a in atts],
-            [v["attachments"][a]["observed_over_expected_excess"] for a in atts],
-            marker="o",
-            label=k,
-        )
+        ys = [v["attachments"][a]["observed_over_expected_excess"] for a in atts]
+        if not any(y is not None and np.isfinite(y) for y in ys):
+            continue  # a model without a defined excess has nothing to draw
+        ax.plot([int(a) for a in atts], ys, marker="o", label=k)
     ax.axhline(1, color="k", lw=0.8)
     ax.set_xscale("log")
     ax.set_xlabel("attachment point (dollars)")
@@ -785,7 +832,7 @@ _NB_CODE = [
     'pd.DataFrame(\n    {\n        k: {m: v[m] for m in ("rmse", "mae", "bias", "observed_over_expected")}\n        for k, v in doc["mean_metrics"]["models"].items()\n    }\n).T',
     'pd.concat(\n    {\n        k: pd.DataFrame(v).set_index("group")\n        for k, v in doc["calibration_and_subgroups"]["decile_calibration"].items()\n    },\n    axis=1,\n)',
     'pd.DataFrame(\n    {\n        (t, m): {"auc": x["auc"], "ap": x["average_precision"]}\n        for t, v in doc["high_cost_discrimination"]["thresholds"].items()\n        for m, x in v["models"].items()\n    }\n).T',
-    'sc = doc["distributions"]["distribution_scores"]\npd.DataFrame(\n    {\n        k: {\n            "crps": v["crps"]["pooled"],\n            "log_score": v.get("log_score", {}).get("pooled"),\n        }\n        for k, v in {**sc["candidates"], **sc["baselines"]}.items()\n    }\n).T',
+    'sc = doc["distributions"]["distribution_scores"]\nrows = {}\nfor k, v in {**sc["candidates"], **sc["baselines"]}.items():\n    mm = v["mean_prediction_metrics"]\n    ratio = mm.get("pooled", mm)["aggregate_ratio_pred_over_obs"]\n    rows[k] = {"crps": v["crps"]["pooled"], "aggregate_pred_over_obs": ratio}\npd.DataFrame(rows).T',
     'pd.DataFrame(\n    {\n        (m, a): x\n        for m, v in doc["financial_risk"]["models"].items()\n        for a, x in v["attachments"].items()\n    }\n).T',
 ]
 
@@ -840,6 +887,8 @@ def build_notebook() -> dict[str, Any]:
         ),
         md("## Limitations\n\n" + "\n".join(f"- {x}" for x in LIMITATIONS)),
     ]
+    for index, cell in enumerate(cells):
+        cell["id"] = f"phase7b-final-cell-{index:03d}"  # deterministic (nbformat 4.5)
     return {
         "cells": cells,
         "metadata": {

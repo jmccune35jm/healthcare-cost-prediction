@@ -1,5 +1,13 @@
 # Research Protocol
 
+> **Phase 8A status note (2026-12-07).** This document is preserved as written
+> through Phase 2C and is historical. The frozen specification and its later
+> amendments are in `specification_freeze_v1.md` and `research_spec_amendment_*`;
+> the final holdout protocol is `final_holdout_protocol.md`. The statements below that
+> "nothing is frozen" describe the state when they were written; the specification was
+> frozen in Phase 2C and the single final holdout evaluation was completed in Phase 7B.
+> Start from `index.md`.
+
 ## 0. Document control
 
 This protocol distinguishes three tiers. Every statement below carries one of the
